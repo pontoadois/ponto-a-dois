@@ -189,6 +189,7 @@
     if (r.who) card.who = r.who;
     if (r.tags && r.tags.length) card.tags = r.tags;
     if (r.for_gender && r.for_gender !== "ambos") card.forGender = r.for_gender;
+    if (r.art) card.art = r.art;
     return card;
   }
 

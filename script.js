@@ -25,6 +25,8 @@
     return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
   }
 
+  const ART_DEFAULT = "img/posicao.png"; // ilustração padrão das cartas de Posições
+
   function positionImageUrl(p) {
     if (!p.image) return "";
     if (/^https?:\/\//i.test(p.image)) return p.image; // URL completa
@@ -968,7 +970,22 @@
       const iconEl = $("#cardIcon");
       const isPosition = c.cat === "posicoes" && !!c.positionName;
       el.classList.toggle("card--compact", !isPosition);
-      if (isPosition) {
+      const artUrl = c.cat === "posicoes" && !isEnd ? (c.positionImage || c.art || ART_DEFAULT) : "";
+      iconEl.classList.toggle("has-art", !!artUrl);
+      if (artUrl) el.classList.remove("card--compact");
+      if (artUrl) {
+        iconEl.textContent = "";
+        const img = document.createElement("img");
+        img.className = "card-art";
+        img.alt = c.positionName || "Ilustração da posição";
+        img.decoding = "async";
+        img.addEventListener("error", () => {
+          iconEl.classList.remove("has-art");
+          iconEl.innerHTML = cat ? cat.icon : "";
+        }, { once: true });
+        img.src = artUrl;
+        iconEl.appendChild(img);
+      } else if (isPosition) {
         iconEl.textContent = "";
         const showPlaceholder = () => {
           iconEl.textContent = "";
