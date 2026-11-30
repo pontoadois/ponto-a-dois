@@ -42,6 +42,7 @@
     categories: [],   // nada vem marcado: quem joga escolhe
     catsVersion: 3,
     intensities: ["leve", "picante"],
+    depths: ["leve", "picante"],   // níveis de Fé e Família
     mode: "livre",   // "livre" | "noite"
     player1: "",   // Ele (o homem)
     player2: "",   // Ela (a mulher)
@@ -67,6 +68,7 @@
       if (!raw) return { ...defaultSettings };
       const parsed = JSON.parse(raw);
       const merged = { ...defaultSettings, ...parsed };
+      if (!Array.isArray(merged.depths) || !merged.depths.length) merged.depths = ["leve", "picante"];
       // Migração: categorias antigas "romance", "picante" e "surpresa" foram removidas
       if (Array.isArray(merged.categories)) {
         const removed = ["romance", "picante", "surpresa"];
@@ -260,7 +262,7 @@
   function renderSummary() {
     const el = $("#stSummary");
     if (!el) return;
-    const n = state.settings.categories.length;
+    const n = state.settings.categories.filter((c) => !prefHidden(c)).length;
     el.textContent = `${n} ${n === 1 ? "categoria" : "categorias"} · ${levelsLabel()}`;
     renderRecap();
   }
@@ -272,7 +274,8 @@
     const cats = state.settings.categories.map((id) => catById(id)).filter(Boolean);
     const levels = INT_ORDER.filter((i) => state.settings.intensities.includes(i));
     const usable = cats.filter((c) => isPremium || !PREMIUM_CATS.includes(c.id)).map((c) => c.id);
-    const total = ((D.cards) || []).filter((c) => usable.includes(c.cat) && levels.includes(c.int)).length;
+    const dps = allowedDepths();
+    const total = ((D.cards) || []).filter((c) => usable.includes(c.cat) && (isDeep(c.cat) ? dps : levels).includes(c.int)).length;
     const lvNames = levels.map((id) => INTENSITIES.find((i) => i.id === id).name);
     const chips = cats.map((c) => `<span class="recap-chip">${c.icon}${c.name}</span>`).join("") || '<span class="recap-empty">Nenhuma categoria marcada</span>';
     box.innerHTML =
@@ -292,38 +295,45 @@
 
   const CROWN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z M5 21h14"/></svg>';
 
-  function renderSetup() {
-    const catWrap = $("#categoryChips");
-    if (!catWrap) return;
-    // Categorias (a pessoa marca quantas quiser)
-    catWrap.innerHTML = "";
-    CATEGORIES.forEach((cat) => {
-      const on = state.settings.categories.includes(cat.id);
-      const locked = !isPremium && PREMIUM_CATS.includes(cat.id);
-      const art = (D.categoryArt || {})[cat.id] || "";
-      const tile = document.createElement("button");
-      tile.type = "button";
-      tile.className = "st-tile" + (on ? " is-selected" : "");
-      tile.dataset.cat = cat.id;
-      tile.setAttribute("aria-pressed", on ? "true" : "false");
-      tile.innerHTML = `<span class="st-check">${CHECK_SVG}</span>
-        ${locked ? `<span class="st-crown" title="Parte do conteúdo é premium">${CROWN_SVG}</span>` : ""}
-        <span class="st-tile-ico">${cat.icon}</span>
-        <span class="st-tile-name">${cat.name}</span>
-        <span class="st-tile-sub">${cat.sub || ""}</span>
-        ${art ? `<img class="tile-art" src="${art}" alt="" loading="lazy" decoding="async">` : ""}`;
-      if (art) tile.classList.add("has-art");
-      tile.addEventListener("click", () => toggleCategory(cat.id));
-      catWrap.appendChild(tile);
-    });
+  const prefHidden = (id) => { const P = window.EntreNosPrefs; return !!(P && P.hidden(id)); };
+  const prefComfort = () => { const P = window.EntreNosPrefs; return !!(P && P.comfort()); };
+  document.addEventListener("pad-prefs-change", () => renderSetup());
 
-    // Intensidade (a pessoa marca os níveis que quiser)
-    const on = INT_ORDER.filter((i) => state.settings.intensities.includes(i));
+  // Fé e Família têm níveis próprios (profundidade da conversa), separados da intensidade do casal
+  const DEEP_CATS = ["fe", "familia"];
+  const isDeep = (id) => DEEP_CATS.includes(id);
+  const DEPTHS = [
+    { id: "leve", name: "Leve", desc: "Conversa simples e acolhedora" },
+    { id: "picante", name: "Profundo", desc: "Mais pessoal e sincero" },
+    { id: "intenso", name: "Muito profundo", desc: "De coração aberto, sem pressa" },
+  ];
+
+  function catTile(cat, locked) {
+    const on = state.settings.categories.includes(cat.id);
+    const art = (D.categoryArt || {})[cat.id] || "";
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "st-tile" + (on ? " is-selected" : "");
+    tile.dataset.cat = cat.id;
+    tile.setAttribute("aria-pressed", on ? "true" : "false");
+    tile.innerHTML = `<span class="st-check">${CHECK_SVG}</span>
+      ${locked ? `<span class="st-crown" title="Parte do conteúdo é premium">${CROWN_SVG}</span>` : ""}
+      <span class="st-tile-ico">${cat.icon}</span>
+      <span class="st-tile-name">${cat.name}</span>
+      <span class="st-tile-sub">${cat.sub || ""}</span>
+      ${art ? `<img class="tile-art" src="${art}" alt="" loading="lazy" decoding="async">` : ""}`;
+    if (art) tile.classList.add("has-art");
+    tile.addEventListener("click", () => toggleCategory(cat.id));
+    return tile;
+  }
+
+  // Escala de níveis (3 passos): usada na intensidade do casal e na profundidade de Fé e Família
+  function buildScale(items, on, wrap, fillEl, helpEl, onToggle, prefix) {
     const idxs = on.map((i) => INT_ORDER.indexOf(i));
     const lo = Math.min(...idxs), hi = Math.max(...idxs);
-    const intWrap = $("#intensityGrid");
-    intWrap.innerHTML = "";
-    INTENSITIES.forEach((it, k) => {
+    wrap.innerHTML = "";
+    items.forEach((it, k) => {
+      if (prefComfort() && it.id === "intenso") return;
       const sel = on.includes(it.id);
       const opt = document.createElement("button");
       opt.type = "button";
@@ -334,18 +344,36 @@
       opt.innerHTML = `<span class="st-lv" aria-hidden="true">${[0, 1, 2].map((n) => `<i class="${n <= k ? "f" : ""}"></i>`).join("")}</span>
         <span class="st-ot"><b>${it.name}</b><small>${it.desc}</small></span>
         <span class="st-ck" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>`;
-      opt.addEventListener("click", () => toggleIntensity(it.id));
-      intWrap.appendChild(opt);
+      opt.addEventListener("click", () => onToggle(it.id));
+      wrap.appendChild(opt);
     });
-    const fill = $("#intFill");
-    if (fill) { fill.style.marginLeft = lo * 50 + "%"; fill.style.width = (hi - lo) * 50 + "%"; }
+    wrap.style.gridTemplateColumns = prefComfort() ? "repeat(2, 1fr)" : "";
+    if (fillEl) { fillEl.style.marginLeft = lo * 50 + "%"; fillEl.style.width = (hi - lo) * 50 + "%"; }
+    const names = on.map((id) => items.find((i) => i.id === id).name);
+    helpEl.textContent = names.length === 1 ? `Só cartas ${names[0]}.` : `Mistura as cartas de ${names.slice(0, -1).join(", ")} e ${names[names.length - 1]}.`;
+  }
+
+  function renderSetup() {
+    const catWrap = $("#categoryChips");
+    if (!catWrap) return;
+    // Categorias (a pessoa marca quantas quiser)
+    catWrap.innerHTML = "";
+    const faithWrap = $("#faithChips");
+    if (faithWrap) faithWrap.innerHTML = "";
+    let deepShown = 0;
+    CATEGORIES.filter((cat) => !prefHidden(cat.id)).forEach((cat) => {
+      const locked = !isPremium && PREMIUM_CATS.includes(cat.id);
+      if (isDeep(cat.id) && faithWrap) { faithWrap.appendChild(catTile(cat, locked)); deepShown++; }
+      else catWrap.appendChild(catTile(cat, locked));
+    });
+    const faithBlock = $("#faithBlock");
+    if (faithBlock) faithBlock.hidden = !deepShown;
+
+    // Intensidade do casal e profundidade de Fé e Família
+    buildScale(INTENSITIES, allowedInts(), $("#intensityGrid"), $("#intFill"), $("#intHelp"), toggleIntensity);
+    if ($("#depthGrid")) buildScale(DEPTHS, allowedDepths(), $("#depthGrid"), $("#depthFill"), $("#depthHelp"), toggleDepth);
     const lvlEl = $("#intLevel");
     if (lvlEl) lvlEl.textContent = "";
-    const onNames = on.map((id) => INTENSITIES.find((i) => i.id === id).name);
-    $("#intHelp").textContent =
-      onNames.length === 1
-        ? `Só cartas ${onNames[0]}.`
-        : `Mistura as cartas de ${onNames.slice(0, -1).join(", ")} e ${onNames[onNames.length - 1]}.`;
 
     renderSummary();
 
@@ -378,6 +406,18 @@
       list.push(id);
     }
     state.settings.intensities = INT_ORDER.filter((x) => list.includes(x));
+    saveSettings();
+    renderSetup();
+  }
+
+  function toggleDepth(id) {
+    const list = state.settings.depths.slice();
+    const i = list.indexOf(id);
+    if (i >= 0) {
+      if (list.length <= 1) { showToast("Escolha ao menos um nível de profundidade."); return; }
+      list.splice(i, 1);
+    } else list.push(id);
+    state.settings.depths = INT_ORDER.filter((x) => list.includes(x));
     saveSettings();
     renderSetup();
   }
@@ -415,7 +455,7 @@
 
   // Começa uma partida direto do Início. "cats" (opcional) vale só para esta partida.
   function play(mode, cats) {
-    if (mode !== "noite" && !(Array.isArray(cats) && cats.length) && !state.settings.categories.length) { showToast("Marque ao menos uma categoria para começar."); return; }
+    if (mode !== "noite" && !(Array.isArray(cats) && cats.length) && !state.settings.categories.filter((c) => !prefHidden(c)).length) { showToast("Marque ao menos uma categoria para começar."); return; }
     if (!namesOk()) return;
     state.preset = null;
     state.settings.mode = mode === "noite" ? "noite" : "livre";
@@ -472,7 +512,13 @@
 
   // Níveis escolhidos pela pessoa (qualquer combinação)
   function allowedInts() {
-    return INT_ORDER.filter((i) => state.settings.intensities.includes(i));
+    const l = INT_ORDER.filter((i) => state.settings.intensities.includes(i) && !(prefComfort() && i === "intenso"));
+    return l.length ? l : ["leve"];
+  }
+
+  function allowedDepths() {
+    const l = INT_ORDER.filter((i) => (state.settings.depths || ["leve", "picante"]).includes(i) && !(prefComfort() && i === "intenso"));
+    return l.length ? l : ["leve"];
   }
 
   function playerName(n) {
@@ -487,7 +533,7 @@
 
   // Categorias da partida: as da Noite de Encontro ignoram a seleção do jogo livre
   function activeCats() {
-    return state.playCats || state.settings.categories;
+    return state.playCats || state.settings.categories.filter((c) => !prefHidden(c));
   }
 
   // Ajusta "amado(a)" para "amado"/"amada" quando se sabe de quem o texto fala.
@@ -550,7 +596,8 @@
   }
 
   function cardPool(cats, ints) {
-    let pool = D.cards.filter((c) => cats.includes(c.cat) && ints.includes(c.int));
+    const depths = allowedDepths();
+    let pool = D.cards.filter((c) => cats.includes(c.cat) && (isDeep(c.cat) ? depths : ints).includes(c.int));
     if (cats.includes("posicoes")) pool = pool.concat(positionCards(ints));
     return pool;
   }

@@ -22,7 +22,8 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://www.pontoadois.com.br/img/og-ponto-a-dois.png?v=4" />
-  </head>
+  <script>try{var p=JSON.parse(localStorage.getItem("pad-prefs")||"{}");var r=document.documentElement;if(p.fs==="lg"||p.fs==="xl")r.dataset.fs=p.fs}catch(e){}</script>
+</head>
 
   <body>
     <!-- ===== Fundo animado ===== -->
@@ -508,6 +509,17 @@
                 <div class="st-steps" id="intensityGrid" role="group" aria-labelledby="lblInt"></div>
                 <p class="st-help" id="intHelp"></p>
               </div>
+            <div class="st-sub" id="faithBlock" hidden>
+              <span class="st-label" id="lblFaith">Fé e Família</span>
+              <p class="st-help st-help--lead">Conversas sobre fé, sonhos e futuro, com níveis próprios.</p>
+              <div class="st-tiles free-tiles" id="faithChips" role="group" aria-labelledby="lblFaith"></div>
+              <div class="st-row"><span class="st-label" id="lblDepth">Profundidade</span></div>
+              <div class="st-scale">
+                <div class="st-track" aria-hidden="true"><i id="depthFill"></i></div>
+                <div class="st-steps" id="depthGrid" role="group" aria-labelledby="lblDepth"></div>
+                <p class="st-help" id="depthHelp"></p>
+              </div>
+            </div>
             </div>
             <div class="st-block">
               <span class="st-label">Quem vai jogar</span>
@@ -588,6 +600,28 @@
         <div class="app">
           <h1 class="app-h2 screen-title">Configurações</h1>
 <button type="button" class="prof-head" id="rowProfile" aria-label="Gerenciar perfil"><span class="app-avatar app-avatar--lg" id="profAvatar">K</span><span class="prof-head-txt"><b id="profName">Perfil</b><span id="profPlan">Plano gratuito</span><small>Gerenciar perfil</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          <div class="pf-group">
+            <h2 class="pf-h">Aparência</h2>
+            <div class="pf-field"><span class="pf-lbl" id="pfThemeLbl">Tema</span>
+              <div class="seg" role="radiogroup" aria-labelledby="pfThemeLbl" id="segTheme">
+                <button type="button" role="radio" data-v="dark">Escuro</button>
+                <button type="button" role="radio" data-v="light">Claro</button>
+              </div></div>
+            <div class="pf-field"><span class="pf-lbl" id="pfSizeLbl">Tamanho do texto</span>
+              <div class="seg seg--3" role="radiogroup" aria-labelledby="pfSizeLbl" id="segSize">
+                <button type="button" role="radio" data-v="md">Normal</button>
+                <button type="button" role="radio" data-v="lg">Grande</button>
+                <button type="button" role="radio" data-v="xl">Maior</button>
+              </div>
+              <p class="pf-sample">Assim fica o texto do app. Ajuste até ficar confortável para os dois.</p></div>
+          </div>
+
+          <div class="pf-group">
+            <h2 class="pf-h">Jogo</h2>
+            <label class="sw-row" for="swComfort"><span class="sw-txt"><b>Modo conforto</b><small>Só os níveis mais leves: esconde o Intenso e o Muito profundo. Bom para os primeiros jogos.</small></span><input type="checkbox" class="sw" id="swComfort" role="switch"></label>
+            <details class="pf-det"><summary><span class="pf-lbl">Categorias que aparecem</span><small>Desligue as que vocês preferem não ver na tela de Jogos.</small></summary>
+              <div id="prefCats" class="sw-list"></div></details>
+          </div>
           <div class="menu-group"><span class="menu-label">Geral</span>
             <button class="menu-row" id="rowPlan" type="button"><span class="menu-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z M2 10h20"/></svg></span><span class="menu-txt"><span>Meu plano e assinatura</span><small></small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
             <button class="menu-row" id="rowSupport" type="button" data-open-modal="support"><span class="menu-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3 M12 17h.01"/></svg></span><span class="menu-txt"><span>Suporte</span><small></small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -1220,6 +1254,7 @@
     <script src="script.js"></script>
     <script src="auth.js"></script>
     <script src="app.js"></script>
+    <script src="prefs.js"></script>
     <script src="onboarding.js"></script>
 
   </body>
