@@ -3456,3 +3456,10 @@ body:not([data-screen="home"]) .lp-sticky { display: none; }
 
 /* Perfil aberto: a linha do usuário fica em destaque (e não "Configurações") */
 @media (min-width: 900px) { .appnav-user[aria-current="page"] { background: #fff7ff; color: #160713; font-weight: 600; } .appnav-user[aria-current="page"]:hover { background: #fff7ff; } }
+
+/* Celular/tablet: o círculo rosa envolve só o ícone da aba atual */
+@media (max-width: 899px) {
+  .appnav-item[aria-current="page"] { background: transparent; }
+  .appnav-item svg { box-sizing: content-box; padding: 7px; margin: -7px 0 -4px; border-radius: 50%; transition: background 0.2s ease; }
+  .appnav-item[aria-current="page"] svg { background: rgba(251, 22, 105, 0.22); }
+}
