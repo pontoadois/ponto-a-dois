@@ -3517,72 +3517,8 @@ html[data-theme="light"] .btn--primary, html[data-theme="light"] .btn--primary *
 html[data-theme="light"] input.sw { background: rgba(69, 2, 33, 0.28); } html[data-theme="light"] input.sw:checked { background: #fb1669; }
 
 
-/* =====================================================================
-   ESTILO DA APRESENTAÇÃO NAS TELAS DO APP (mais respiro, menos caixas)
-   Vale para Jogos, Sequência, Plano, Configurações e Perfil.
-   Não mexe na tela das cartas.
-   ===================================================================== */
-.screen--app:not(.screen--plans) .app { gap: 0; }
-.screen--app:not(.screen--plans) .app > * + * { margin-top: 28px; }
-.screen--app:not(.screen--plans) .app-h2, .screen--app:not(.screen--plans) .screen-title { margin: 0; font-size: 1.5rem; letter-spacing: -0.01em; }
-.screen--app:not(.screen--plans) .screen-title { font-size: 2rem; }
-
-/* Caixas viram áreas abertas, separadas por um fio e por espaço */
-.screen--app:not(.screen--plans) .app-card, .screen--app:not(.screen--plans) .heat-card, .screen--app:not(.screen--plans) .week-card,
-.screen--app:not(.screen--plans) .exp-card, .screen--app:not(.screen--plans) .secret-card, .screen--app:not(.screen--plans) .pm-banner,
-.screen--app:not(.screen--plans) .streak-hero, .screen--app:not(.screen--plans) .shield-card, .screen--app:not(.screen--plans) .oc-card,
-.screen--app:not(.screen--plans) .plan-card, .screen--app:not(.screen--plans) .prof-head, .screen--app:not(.screen--plans) .menu-row {
-  background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
-}
-.screen--app:not(.screen--plans) .heat-art, .screen--app:not(.screen--plans) .exp-art, .screen--app:not(.screen--plans) .secret-art { display: none; }
-.screen--app:not(.screen--plans) .heat-card, .screen--app:not(.screen--plans) .exp-card, .screen--app:not(.screen--plans) .secret-card,
-.screen--app:not(.screen--plans) .pm-banner, .screen--app:not(.screen--plans) .plan-card, .screen--app:not(.screen--plans) .shield-card {
-  padding: 28px 0 0; border-top: 1px solid var(--glass-brd);
-}
-.screen--app:not(.screen--plans) .week-card { padding: 0; }
-
-/* Início */
-.screen--app .exp-card { display: flex; flex-direction: column; gap: 14px; }
-.screen--app .exp-card--night .exp-btn, .screen--app .secret-card + .peek-btn { background: none; border: 0; box-shadow: none; padding-left: 0; color: #fb1669; justify-content: flex-start; }
-.screen--app .exp-card--night .exp-btn { min-height: 0; padding: 4px 0; font-weight: 600; }
-.screen--app .heat-levels { background: none; border: 0; padding: 0; min-height: 0; justify-content: flex-start; gap: 6px; color: #fb1669; font-weight: 600; }
-.screen--app .chip-st { background: none; border: 0; padding: 0; }
-.screen--app .heat-chips { gap: 18px 22px; }
-.screen--app .secret-card { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; color: inherit; cursor: pointer; }
-.screen--app .peek-btn { margin-top: 12px; background: none; border: 1px dashed var(--glass-brd-hi); }
-.screen--app .recent-item { background: none; border: 0; border-top: 1px solid var(--glass-brd); border-radius: 0; padding: 16px 0; }
-.screen--app .recent-list { gap: 0; }
-.screen--app .empty { border: 0; background: none; padding: 8px 0 0; }
-
-/* Sequência */
-.screen--app .streak-hero { padding: 4px 0 0; }
-.screen--app .stat-list { gap: 0; }
-.screen--app .stat { background: none; border: 0; border-top: 1px solid var(--glass-brd); border-radius: 0; padding: 16px 0; }
-.screen--app .oc-card { padding: 0; }
-
-/* Plano */
-.screen--app .plan-card--promo { border-top: 1px solid var(--glass-brd-hi); }
-
-/* Configurações e Perfil */
-.screen--app .prof-head { padding: 4px 0 24px; border-bottom: 1px solid var(--glass-brd); }
-.screen--app .menu-group { gap: 0; }
-.screen--app .menu-row { padding: 14px 0; min-height: 60px; border-top: 1px solid var(--glass-brd); }
-.screen--app .menu-row:hover { background: none; }
-.screen--app .menu-row--danger { border-top: 1px solid var(--glass-brd); }
-.screen--app .menu-ico { background: none; width: 32px; }
-.screen--app .sw-row, .screen--app .pf-det { background: none; border: 0; border-top: 1px solid var(--glass-brd); border-radius: 0; padding-left: 0; padding-right: 0; }
-.screen--app .pf-det > summary { padding-left: 0; padding-right: 0; }
-.screen--app .menu-label { margin: 0 0 6px; }
-
-.screen--app .app > .app-h2, .screen--app #recentWrap { margin-top: 48px; }
-.screen--app #recentWrap > .app-h2 { margin-bottom: 8px; }
-.screen--app .pm-banner .btn { background: none; box-shadow: none; border: 0; color: #fb1669; padding: 0; min-height: 0; justify-content: flex-start; width: auto; font-weight: 600; }
-
-.screen--app .btn--primary { box-shadow: none; }
-.screen--app .exp-card, .screen--app .heat-card { overflow: visible; }
-
-html[data-theme="light"] .screen--app:not(.screen--plans) .menu-row, html[data-theme="light"] .screen--app:not(.screen--plans) .app-card, html[data-theme="light"] .screen--app .sw-row { background: none; border-color: transparent; }
-html[data-theme="light"] .screen--app .menu-row, html[data-theme="light"] .screen--app .sw-row, html[data-theme="light"] .screen--app .pf-det { border-top: 1px solid rgba(69, 2, 33, 0.14); }
+/* Início: só a faixa da semana ficou aberta (sem caixa), com um fio embaixo */
+.screen--app .week-card--home { background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0 0 24px; border-bottom: 1px solid var(--glass-brd); }
 
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
