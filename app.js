@@ -1216,7 +1216,7 @@
 
   function hook(screen, fn) {
     return async () => {
-      markNav(screen === "profile" ? "perfil" : screen);
+      markNav(screen);
       await load();
       fn();
     };
