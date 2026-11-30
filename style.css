@@ -3431,6 +3431,28 @@ body:not([data-screen="home"]) .lp-sticky { display: none; }
 .exp-ico .jc-sw { animation: jg-sw 4.4s ease-in-out infinite; }
 @keyframes jg-l { 0%, 10% { transform: rotate(0) translateX(0); } 32%, 60% { transform: rotate(-17deg) translateX(-1.4px); } 84%, 100% { transform: rotate(0) translateX(0); } }
 @keyframes jg-r { 0%, 10% { transform: rotate(0) translateX(0); } 32%, 60% { transform: rotate(17deg) translateX(1.4px); } 84%, 100% { transform: rotate(0) translateX(0); } }
-@keyframes jg-f { 0%, 10% { transform: translateY(0) scaleX(1); } 32% { transform: translateY(-1.3px) scaleX(1); } 60% { transform: translateY(-1.3px) scaleX(1); } 66% { transform: translateY(-1.3px) scaleX(.04); } 72% { transform: translateY(-1.3px) scaleX(1); } 84%, 100% { transform: translateY(0) scaleX(1); } }
-@keyframes jg-sw { 0%, 72% { transform: translate(-12px, -12px); opacity: 0; } 76% { opacity: 1; } 90% { transform: translate(12px, 12px); opacity: 1; } 92%, 100% { transform: translate(12px, 12px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .exp-ico .jc-l, .exp-ico .jc-r, .exp-ico .jc-f, .exp-ico .jc-sw { animation: none; } .exp-ico .jc-l { transform: rotate(-12deg); } .exp-ico .jc-r { transform: rotate(12deg); } .exp-ico .jc-sw { opacity: 0; } }
+
+.exp-ico .jc-ff, .exp-ico .jc-fb { transform-box: fill-box; transform-origin: center; }
+.exp-ico .jc-f { animation: jg-f 4.4s ease-in-out infinite; }
+.exp-ico .jc-ff { animation: jg-ff 4.4s ease-in-out infinite; }
+.exp-ico .jc-fb { transform: scaleX(0); animation: jg-fb 4.4s ease-in-out infinite; }
+@keyframes jg-f { 0%, 10% { transform: translateY(0); } 32%, 84% { transform: translateY(-1.3px); } 100% { transform: translateY(0); } }
+@keyframes jg-ff { 0%, 52% { transform: scaleX(1); } 58%, 84% { transform: scaleX(0); } 90%, 100% { transform: scaleX(1); } }
+@keyframes jg-fb { 0%, 58% { transform: scaleX(0); } 64%, 78% { transform: scaleX(1); } 84%, 100% { transform: scaleX(0); } }
+@keyframes jg-sw { 0%, 90% { transform: translate(-12px, -12px); } 100% { transform: translate(12px, 12px); } }
+@media (prefers-reduced-motion: reduce) { .exp-ico .jc-f, .exp-ico .jc-ff, .exp-ico .jc-fb { animation: none; } .exp-ico .jc-fb { transform: scaleX(0); } }
+
+/* Jogo livre: versão simples — só a carta da frente gira */
+.exp-ico .jc-l { animation: none; transform: rotate(-9deg) translateX(-1px); }
+.exp-ico .jc-r { animation: none; transform: rotate(9deg) translateX(1px); }
+.exp-ico .jc-sw { display: none; }
+.exp-ico .jc-f { animation: jh-f 3.6s ease-in-out infinite; }
+.exp-ico .jc-ff { animation: jh-ff 3.6s cubic-bezier(.45, 0, .55, 1) infinite; }
+.exp-ico .jc-fb { transform: scaleX(0); animation: jh-fb 3.6s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes jh-f { 0%, 100% { transform: translateY(0); } 25%, 75% { transform: translateY(-.8px); } }
+@keyframes jh-ff { 0%, 36% { transform: scaleX(1); } 44%, 86% { transform: scaleX(0); } 94%, 100% { transform: scaleX(1); } }
+@keyframes jh-fb { 0%, 44% { transform: scaleX(0); } 52%, 78% { transform: scaleX(1); } 86%, 100% { transform: scaleX(0); } }
+
+/* Perfil aberto: a linha do usuário fica em destaque (e não "Configurações") */
+@media (min-width: 900px) { .appnav-user[aria-current="page"] { background: #fff7ff; color: #160713; font-weight: 600; } .appnav-user[aria-current="page"]:hover { background: #fff7ff; } }
