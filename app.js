@@ -145,7 +145,9 @@
     renderHeat();
 
     const recents = app().getRecent();
-    $("#recentWrap").hidden = !recents.length;
+    $("#recentWrap").hidden = false;
+    $("#recentEmpty").hidden = !!recents.length;
+    $("#recentList").hidden = !recents.length;
     const list = $("#recentList");
     list.innerHTML = "";
     recents.forEach((r) => {
@@ -491,6 +493,7 @@
     $("#doneHeatTxt").textContent = granted && from !== to ? `${from}% → ${to}%` : `${to}%`;
     $("#doneHeatFill").style.width = from + "%";
     app().openModal("done");
+    if (granted && window.EntreNosFx) window.EntreNosFx.celebrate();
     requestAnimationFrame(() => requestAnimationFrame(() => { $("#doneHeatFill").style.width = to + "%"; }));
   }
 
@@ -605,6 +608,10 @@
       buy.textContent = `Comprar · ${game.cfg.freeze_cost} moedas`;
       buy.disabled = game.freezes >= game.cfg.freeze_max;
     }
+    const noPlays = !((streak && streak.total_days) || 0);
+    $("#streakEmpty").hidden = !noPlays;
+    $("#statHead").hidden = noPlays;
+    $("#statList").hidden = noPlays;
     $("#statList").innerHTML = stats.map(([v, l, k]) => `<div class="stat"><span class="stat-ico">${AXMAP[k] ? AXI(AXMAP[k], 34) : svg(k, 24)}</span><span class="stat-lbl">${l}</span><span class="stat-val">${v}</span></div>`).join("");
   }
 
