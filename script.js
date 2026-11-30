@@ -1362,4 +1362,30 @@
       new IntersectionObserver((es) => { const on = !es[0].isIntersecting; sticky.classList.toggle("is-on", on); sticky.tabIndex = on ? 0 : -1; sticky.setAttribute("aria-hidden", on ? "false" : "true"); }, { root: home, threshold: 0 }).observe(cta);
     }
   })();
+
+  /* Termômetro de exemplo: números sobem quando aparece na tela */
+  (function () {
+    const box = document.getElementById("lpHeat");
+    const home = document.querySelector(".screen--home");
+    if (!box || !home) return;
+    const g = document.getElementById("lpGauge"), gn = document.getElementById("lpGaugeNum"), pts = document.getElementById("lpPts"), bar = document.getElementById("lpBar");
+    const st = document.getElementById("lpStreak"), sr = document.getElementById("lpStars"), co = document.getElementById("lpCoins");
+    const T = { p: 68, pts: "340 / 500", bar: 68, streak: 7, stars: 340, coins: 45 };
+    const set = (k) => {
+      g.style.setProperty("--p", T.p * k); gn.textContent = Math.round(T.p * k) + "%";
+      bar.style.width = T.bar * k + "%"; pts.textContent = Math.round(340 * k) + " / 500";
+      st.textContent = Math.round(T.streak * k); sr.textContent = Math.round(T.stars * k); co.textContent = Math.round(T.coins * k);
+    };
+    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) { set(1); return; }
+    set(0);
+    const io = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now(), D = 1800;
+      const tick = (t) => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); set(e); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }, { root: home, threshold: 0.4 });
+    io.observe(box);
+  })();
 })();
