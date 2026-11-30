@@ -1209,6 +1209,9 @@
 
   /* ---------- Barra de navegação: item atual ---------- */
   function markNav(screen) {
+    /* no celular não há linha do perfil: o perfil fica dentro de Configurações */
+    const u = document.querySelector("#appNav .appnav-user");
+    if (screen === "profile" && u && u.offsetParent === null) screen = "perfil";
     $$("#appNav [data-nav]").forEach((b) => {
       if (b.dataset.nav === screen) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
