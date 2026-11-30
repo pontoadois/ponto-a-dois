@@ -1167,6 +1167,7 @@
       setEndUi(false);
       goTo("inicio");
       showToast("Que a noite continue por aí.");
+      if (window.EntreNosFx) window.EntreNosFx.celebrate();
       return;
     }
     if (state.preset && state.drawIndex >= state.deck.length) { finishPreset(); return; }
