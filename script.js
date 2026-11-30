@@ -39,7 +39,7 @@
   const STORAGE_KEY = "entre-nos-settings-v1";
 
   const defaultSettings = {
-    categories: ["conexao", "diversao", "verdade", "carinho", "intimidade", "posicoes"],
+    categories: [],   // nada vem marcado: quem joga escolhe
     catsVersion: 3,
     intensities: ["leve", "picante"],
     mode: "livre",   // "livre" | "noite"
@@ -359,7 +359,6 @@
     const list = state.settings.categories;
     const idx = list.indexOf(id);
     if (idx >= 0) {
-      if (list.length <= 1) { showToast("Escolha ao menos uma categoria."); return; }
       list.splice(idx, 1);
     } else {
       list.push(id);
@@ -416,6 +415,7 @@
 
   // Começa uma partida direto do Início. "cats" (opcional) vale só para esta partida.
   function play(mode, cats) {
+    if (mode !== "noite" && !(Array.isArray(cats) && cats.length) && !state.settings.categories.length) { showToast("Marque ao menos uma categoria para começar."); return; }
     if (!namesOk()) return;
     state.preset = null;
     state.settings.mode = mode === "noite" ? "noite" : "livre";

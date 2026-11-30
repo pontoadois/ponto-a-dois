@@ -9,7 +9,7 @@
    Carta:
    {
      id:       "conexao-001"   (gerado automaticamente, estável)
-     cat:      "conexao" | "diversao" | "carinho" | "intimidade" | "posicoes"
+     cat:      "conexao" | "diversao" | "carinho" | "intimidade" | "posicoes" | "fe" | "familia"
      int:      "leve" | "picante" | "intenso"
      fmt:      formato (veja FORMATS)
      text:     texto principal (aceita {atual} e {outro} = nomes)
@@ -50,6 +50,18 @@
       icon: svg('<rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/>'),
     },
     {
+      id: "fe",
+      name: "Fé",
+      sub: "Gratidão e oração",
+      icon: svg('<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>'),
+    },
+    {
+      id: "familia",
+      name: "Família e Futuro",
+      sub: "Sonhos e planos",
+      icon: svg('<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
+    },
+    {
       id: "carinho",
       name: "Carinho",
       sub: "Toques e beijos",
@@ -84,6 +96,8 @@
   const intLabels = {
     conexao:  { leve: "Leve", picante: "Profundo", intenso: "Muito profundo" },
     diversao: { leve: "Leve", picante: "Animado",  intenso: "Ousado" },
+    fe:       { leve: "Leve", picante: "Profundo", intenso: "Muito profundo" },
+    familia:  { leve: "Leve", picante: "Profundo", intenso: "Muito profundo" },
   };
 
   /* ---------- Formatos ---------- */
