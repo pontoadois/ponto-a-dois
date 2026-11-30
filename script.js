@@ -1296,4 +1296,97 @@
   window.EntreNosApp = { goTo, navigate, showToast, openModal, closeModal, applyPlay, getRecent, play, playPreset, namesOk, prefillPlayers, setPremium, applyPersonalization };
 
   document.addEventListener("DOMContentLoaded", init);
+
+  /* Menu lateral recolhível (notebook e monitor) */
+  (function () {
+    const root = document.documentElement;
+    const btn = document.getElementById("navToggle");
+    if (!btn) return;
+    let saved = null;
+    try { saved = localStorage.getItem("pad-nav-collapsed"); } catch (e) { /* sem armazenamento */ }
+    const set = (c) => { root.classList.toggle("nav-collapsed", c); btn.setAttribute("aria-expanded", String(!c)); btn.setAttribute("aria-label", c ? "Expandir menu" : "Recolher menu"); };
+    set(saved === "1");
+    btn.addEventListener("click", () => {
+      const c = !root.classList.contains("nav-collapsed");
+      set(c);
+      try { localStorage.setItem("pad-nav-collapsed", c ? "1" : "0"); } catch (e) { /* ok */ }
+    });
+  })();
+
+  /* Página de apresentação: versos das cartas, carta que vira, entrada ao rolar e botão fixo */
+  (function () {
+    const home = document.querySelector('.screen--home');
+    if (!home) return;
+    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // versos das cartas (mesmos do jogo)
+    const backs = window.CARD_BACKS || {};
+    home.querySelectorAll("[data-back]").forEach((el) => {
+      const svg = backs[el.dataset.back];
+      if (!svg) return;
+      el.innerHTML = svg;
+    });
+    // carta que vira
+    const flip = document.getElementById("lpFlip");
+    const samples = [
+      ["Conexão", "O que você mais gosta de fazer ao meu lado?", "Pergunta"],
+      ["Carinho", "Troquem um abraço de um minuto, sem pressa.", "Ação"],
+      ["Diversão", "Qual foi o momento em que vocês mais riram juntos?", "Pergunta"],
+    ];
+    if (flip) {
+      const cat = document.getElementById("lpFlipCat"), txt = document.getElementById("lpFlipTxt"), fmt = document.getElementById("lpFlipFmt");
+      let i = 0;
+      const fill = () => { const s = samples[i % samples.length]; cat.textContent = s[0]; txt.textContent = s[1]; fmt.textContent = s[2]; };
+      fill();
+      if (reduce) flip.classList.add("is-front");
+      else {
+        const step = () => {
+          if (document.body.dataset.screen && document.body.dataset.screen !== "home") return;
+          if (flip.classList.contains("is-front")) { flip.classList.remove("is-front"); i++; setTimeout(fill, 600); }
+          else flip.classList.add("is-front");
+        };
+        setTimeout(step, 1600);
+        setInterval(step, 3600);
+      }
+    }
+    // entrada ao rolar
+    const items = home.querySelectorAll(".lp-rv");
+    if (!reduce && "IntersectionObserver" in window) {
+      home.classList.add("lp-js");
+      items.forEach((el) => { const sib = [...el.parentElement.children].indexOf(el); el.style.setProperty("--d", Math.min(sib, 6) * 0.08 + "s"); });
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { root: home, threshold: 0.15 });
+      items.forEach((el) => io.observe(el));
+    }
+    // botão fixo depois da abertura
+    const cta = document.getElementById("lpCta"), sticky = document.getElementById("lpSticky");
+    if (cta && sticky && "IntersectionObserver" in window) {
+      new IntersectionObserver((es) => { const on = !es[0].isIntersecting; sticky.classList.toggle("is-on", on); sticky.tabIndex = on ? 0 : -1; sticky.setAttribute("aria-hidden", on ? "false" : "true"); }, { root: home, threshold: 0 }).observe(cta);
+    }
+  })();
+
+  /* Termômetro de exemplo: números sobem quando aparece na tela */
+  (function () {
+    const box = document.getElementById("lpHeat");
+    const home = document.querySelector(".screen--home");
+    if (!box || !home) return;
+    const g = document.getElementById("lpHeart"), gn = document.getElementById("lpGaugeNum"), pts = document.getElementById("lpPts"), bar = document.getElementById("lpBar");
+    const st = document.getElementById("lpStreak"), sr = document.getElementById("lpStars"), co = document.getElementById("lpCoins");
+    const T = { p: 68, pts: "340 / 500", bar: 68, streak: 7, stars: 340, coins: 45 };
+    const set = (k) => {
+      gn.textContent = Math.round(T.p * k) + "%";
+      bar.style.width = T.bar * k + "%"; pts.textContent = Math.round(340 * k) + " / 500";
+      st.textContent = Math.round(T.streak * k); sr.textContent = Math.round(T.stars * k); co.textContent = Math.round(T.coins * k);
+    };
+    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) { g.style.setProperty("--p", T.p); set(1); return; }
+    set(0);
+    const io = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      g.style.setProperty("--p", T.p); // o coração enche com a mesma onda do app
+      const t0 = performance.now(), D = 1600;
+      const tick = (t) => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); set(e); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }, { root: home, threshold: 0.4 });
+    io.observe(box);
+  })();
 })();

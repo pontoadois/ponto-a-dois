@@ -127,12 +127,7 @@
       out.addEventListener("click", signOut);
       el.append(hi, out);
     } else {
-      const inn = document.createElement("button");
-      inn.type = "button";
-      inn.className = "au-link";
-      inn.textContent = "Entrar";
-      inn.addEventListener("click", () => app().goTo("login"));
-      el.appendChild(inn);
+      el.hidden = true; // quem não está logado entra pelo botão "Começar Jogo"
     }
   }
 
