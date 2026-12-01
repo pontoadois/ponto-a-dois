@@ -26,18 +26,17 @@
   let editing = null;  // id da roleta em edição, ou null para nova
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const views = ["#rtList", "#rtPlay", "#rtForm"];
+  const views = ["#rtPlay", "#rtForm"];
   function show(v, title) {
     views.forEach((s) => { const e = $(s); if (e) e.hidden = s !== v; });
     $("#rtTitle").textContent = title || "Roleta";
     window.scrollTo(0, 0);
   }
 
-  function renderList() {
-    const card = (r, mineFlag) =>
-      `<button type="button" class="rt-pick" data-id="${esc(r.id)}" data-mine="${mineFlag ? 1 : 0}"><b>${esc(r.name)}</b><small>${r.opts.length} opções${r.tag ? ` · ${esc(r.tag)}` : ""}</small></button>`;
-    $("#rtPresets").innerHTML = PRESETS.map((r) => card(r, false)).join("");
-    $("#rtMine").innerHTML = mine.length ? mine.map((r) => card(r, true)).join("") : '<p class="rt-empty">Ainda não há roletas suas. Criem a primeira!</p>';
+  function chips() {
+    const all = PRESETS.map((r) => ({ r, m: false })).concat(mine.map((r) => ({ r, m: true })));
+    $("#rtChips").innerHTML = all.map(({ r, m }) => `<button type="button" role="tab" class="rt-chip${cur && cur.id === r.id ? " is-on" : ""}" data-id="${esc(r.id)}" data-mine="${m ? 1 : 0}" aria-selected="${cur && cur.id === r.id}">${esc(r.name)}</button>`).join("") + '<button type="button" class="rt-chip rt-chip--add" id="rtNew">+ Criar</button>';
+    const on = $("#rtChips .is-on"); if (on && on.scrollIntoView) on.scrollIntoView({ inline: "center", block: "nearest" });
   }
 
   function wheel() {
@@ -50,10 +49,10 @@
       const fill = n > 1 && i === n - 1 && n % COLORS.length === 1 ? COLORS[2] : c;
       const dark = LIGHT[fill] ? "#450221" : "#FFF7FF";
       const mid = (i + 0.5) * seg;
-      const label = t.length > 15 ? t.slice(0, 14) + "…" : t;
-      const fs = n <= 6 ? 8.5 : 7;
+      const label = t.length > 14 ? t.slice(0, 13) + "…" : t;
+      const fs = n <= 6 ? 8.2 : 7.2;
       out += `<path d="M100 100 L${x1.toFixed(2)} ${y1.toFixed(2)} A${R} ${R} 0 ${seg > 180 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}Z" fill="${fill}" stroke="#160713" stroke-width="1"/>` +
-        `<text transform="rotate(${(mid - 90).toFixed(2)} 100 100)" x="176" y="100" text-anchor="end" dominant-baseline="central" font-size="${fs}" font-weight="600" fill="${dark}" font-family="Poppins, system-ui, sans-serif">${esc(label)}</text>`;
+        `<text transform="rotate(${(mid - 90).toFixed(2)} 100 100)" x="179" y="100" text-anchor="end" dominant-baseline="central" font-size="${fs}" font-weight="600" fill="${dark}" font-family="Poppins, system-ui, sans-serif">${esc(label)}</text>`;
     });
     out += '<circle cx="100" cy="100" r="9" fill="#160713" stroke="#FFF7FF" stroke-width="2"/>';
     $("#rtWheel").innerHTML = `<g id="rtSpinG" style="transform-origin:100px 100px;transform:rotate(${rot}deg)">${out}</g>`;
@@ -65,7 +64,10 @@
     wheel();
     $("#rtResult").innerHTML = '<span class="rt-hint">Toquem em Girar</span>';
     $("#rtTools").hidden = !cur.mine;
-    show("#rtPlay", cur.name);
+    $("#rtSpin").textContent = "Girar";
+    try { localStorage.setItem(KEY + "-last", cur.id); } catch { /* ignore */ }
+    chips();
+    show("#rtPlay", "Roleta");
   }
 
   function spin() {
@@ -110,21 +112,21 @@
   function bind() {
     $("#rtOpen").addEventListener("click", () => window.EntreNosApp.goTo("roleta"));
     $("#rtBack").addEventListener("click", () => {
-      if (!$("#rtList").hidden) { window.EntreNosApp.goTo("inicio"); return; }
-      renderList(); show("#rtList", "Roleta");
+      if (!$("#rtForm").hidden) { show("#rtPlay", "Roleta"); return; }
+      window.EntreNosApp.goTo("inicio");
     });
-    $("#rtList").addEventListener("click", (e) => {
-      const b = e.target.closest(".rt-pick"); if (!b) return;
+    $("#rtChips").addEventListener("click", (e) => {
+      if (e.target.closest("#rtNew")) { openForm(null); return; }
+      const b = e.target.closest(".rt-chip"); if (!b || spinning) return;
       const isMine = b.dataset.mine === "1";
       const r = (isMine ? mine : PRESETS).find((x) => x.id === b.dataset.id);
-      if (r) { $("#rtSpin").textContent = "Girar"; open(r, isMine); }
+      if (r) open(r, isMine);
     });
     $("#rtSpin").addEventListener("click", spin);
-    $("#rtNew").addEventListener("click", () => openForm(null));
     $("#rtEdit").addEventListener("click", () => openForm(mine.find((x) => x.id === cur.id)));
     $("#rtDel").addEventListener("click", () => {
       if (!window.confirm("Apagar esta roleta?")) return;
-      mine = mine.filter((x) => x.id !== cur.id); save(); renderList(); show("#rtList", "Roleta");
+      mine = mine.filter((x) => x.id !== cur.id); save(); open(PRESETS[0], false);
     });
     $("#rtAdd").addEventListener("click", () => {
       if ($("#rtOpts").children.length >= 10) { toast("No máximo 10 opções."); return; }
@@ -142,12 +144,17 @@
       if (opts.length < 2) { toast("Escreva ao menos 2 opções."); return; }
       if (editing) { const r = mine.find((x) => x.id === editing); if (r) { r.name = name; r.opts = opts; } }
       else mine.push({ id: "m" + Date.now().toString(36), name, opts });
-      save(); renderList();
+      save();
       const r = editing ? mine.find((x) => x.id === editing) : mine[mine.length - 1];
-      $("#rtSpin").textContent = "Girar"; open(r, true);
+      open(r, true);
     });
   }
 
-  window.EntreNosRoleta = { open() { renderList(); show("#rtList", "Roleta"); } };
-  document.addEventListener("DOMContentLoaded", () => { bind(); renderList(); });
+  window.EntreNosRoleta = { open() {
+    let last = null; try { last = localStorage.getItem(KEY + "-last"); } catch { /* ignore */ }
+    const m = mine.find((x) => x.id === last);
+    const r = m || PRESETS.find((x) => x.id === last) || PRESETS[0];
+    open(r, !!m);
+  } };
+  document.addEventListener("DOMContentLoaded", bind);
 })();
