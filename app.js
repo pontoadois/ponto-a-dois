@@ -965,7 +965,7 @@
     [0, "Noite de Encontro"],
   ];
   const PAID_FEAT = [
-    [1, "Mais de 240 cartas em 6 categorias"],
+    [1, "Mais de 350 cartas em 11 categorias"],
     [1, "Todos os níveis: Leve, Picante e Intenso"],
     [1, "Carinho, Intimidade e Posições (com ilustrações)"],
     [1, "Noite de Encontro completa"],
