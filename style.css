@@ -4637,6 +4637,17 @@ section[data-screen="plano"] .app.app--narrow { display: block; max-width: 1120p
 .screen[data-screen="inicio"] .peek-btn .peek-cost { background: #fb1669; border-color: #fb1669; color: #fff7ff; }
 
 
+/* Ajustes: banner Premium com linha branca fina, preco em branco, cartoes sem sombra, termometro na cor do calendario */
+.pm-banner, .screen[data-screen="inicio"] .pm-banner { border: 1px solid #fff7ff; box-shadow: none; }
+.pm-banner:hover { border-color: #fff7ff; }
+.pl-offer-price b { color: #fff7ff; }
+.screen[data-screen="inicio"] .exp-card, .screen[data-screen="inicio"] .exp-card--night, .screen[data-screen="inicio"] .exp-card--quick, .exp-card { box-shadow: none; }
+.screen[data-screen="inicio"] .heat-card { background: radial-gradient(circle 160px at calc(100% - 20px) 20px, rgba(251,22,105,.55) 0%, rgba(251,22,105,0) 100%), #450221; }
+.screen[data-screen="inicio"] .heat-card .chip-st { background: rgba(22,7,19,.45); }
+.screen[data-screen="inicio"] .heat-card .heat-bar { background: rgba(22,7,19,.55); }
+.screen[data-screen="inicio"] .heat-card .heat-levels { box-shadow: none; background: #39091f; border: 1px solid rgba(255,247,255,.55); }
+
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }
