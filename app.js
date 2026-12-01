@@ -1238,6 +1238,7 @@
     streak: hook("streak", renderStreak),
     perfil: hook("perfil", renderPerfil),
     profile: hook("profile", renderProfile),
+    prefs: async () => { markNav("perfil"); await load(); },
     plano: hook("plano", renderPlano),
     planos: hook("planos", renderPlanos),
   };
@@ -1259,6 +1260,7 @@
     bindCropper();
     $("#pfPhotoRemove").addEventListener("click", removePhoto);
     $("#rowProfile").addEventListener("click", () => app().goTo("profile"));
+    $("#rowPrefs").addEventListener("click", () => app().goTo("prefs"));
     $("#rowPlan").addEventListener("click", () => app().goTo("plano"));
     const supSubject = () => "Ponto a Dois: " + $("#supSubject").value;
     const supLinks = () => {
