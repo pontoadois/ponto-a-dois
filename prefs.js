@@ -8,7 +8,7 @@
   const D = window.EntreNosData;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const APP_SCREENS = ["inicio", "streak", "plano", "planos", "perfil", "profile", "prefs"];
+  const APP_SCREENS = ["inicio", "streak", "plano", "planos", "perfil", "profile", "prefs", "roleta"];
   const defaults = { theme: "dark", fs: "md", comfort: false, hidden: [], sound: true };
 
   let prefs = (function () {

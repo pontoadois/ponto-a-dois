@@ -170,7 +170,7 @@
     if (target === "setup") target = "inicio"; // a antiga tela "Monte o seu jogo" agora vive no Início
     // Quem já está logado nunca volta para a capa: o "Voltar" leva ao Início do app
     if (target === "home" && A && A.enabled && A.getSession && A.getSession() && !A.needs()) target = "inicio";
-    if (A && A.enabled && ["game", "inicio", "streak", "perfil", "profile", "prefs", "plano", "planos"].includes(target)) {
+    if (A && A.enabled && ["game", "inicio", "streak", "perfil", "profile", "prefs", "roleta", "plano", "planos"].includes(target)) {
       const need = A.needs();
       if (need) { A.setPending(target); goTo(need); return; }
     }

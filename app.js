@@ -1239,6 +1239,7 @@
     perfil: hook("perfil", renderPerfil),
     profile: hook("profile", renderProfile),
     prefs: async () => { markNav("perfil"); await load(); },
+    roleta: async () => { markNav("inicio"); if (window.EntreNosRoleta) window.EntreNosRoleta.open(); },
     plano: hook("plano", renderPlano),
     planos: hook("planos", renderPlanos),
   };
