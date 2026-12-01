@@ -3227,7 +3227,7 @@ body { background: transparent; }
    ===================================================================== */
 
 /* ---- Menos degradê: superfícies chapadas ---- */
-:root { --grad-card: rgba(69, 2, 33, 0.5); --grad-card-hot: rgba(251, 22, 105, 0.14); --grad-card-soft: rgba(69, 2, 33, 0.34); }
+:root { --grad-card: rgba(251, 22, 105, 0.14); --grad-card-hot: rgba(251, 22, 105, 0.14); --grad-card-soft: rgba(251, 22, 105, 0.14); }
 html, .bg-gradient { background: #160713; }
 .modal-card { background: #220913; }
 .secret-ico { background: #450221; }
@@ -3521,15 +3521,15 @@ html[data-theme="light"] input.sw { background: rgba(69, 2, 33, 0.28); } html[da
 .screen--app .week-card--home { background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0 0 24px; border-bottom: 1px solid var(--glass-brd); }
 
 /* Sequência: o cartão do número usa o mesmo tom e a mesma borda dos demais */
-html:not([data-theme="light"]) .streak-hero { background: rgba(69, 2, 33, 0.34); border-color: var(--bd); }
+html:not([data-theme="light"]) .streak-hero { background: var(--surf-2); border-color: var(--bd); }
 
 @media (min-width: 1024px) {
-  html:not([data-theme="light"]) .st-col--b { background: rgba(69, 2, 33, 0.34); border-color: var(--bd); }
+  html:not([data-theme="light"]) .st-col--b { background: var(--surf-2); border-color: var(--bd); }
   html:not([data-theme="light"]) .st-col--b .oc-card, html:not([data-theme="light"]) .st-col--b .stat { background: none; }
 }
 
 /* Superfícies padrão (um só tom de vinho no site inteiro) */
-:root { --surf-1: rgba(69, 2, 33, 0.22); --surf-2: rgba(69, 2, 33, 0.34); --surf-3: rgba(69, 2, 33, 0.5); --bd: rgba(255, 140, 200, 0.26); }
+:root { --surf-1: rgba(251, 22, 105, 0.08); --surf-2: rgba(251, 22, 105, 0.14); --surf-3: rgba(251, 22, 105, 0.14); --bd: rgba(251, 22, 105, 0.42); }
 html[data-theme="light"] { --surf-1: rgba(69, 2, 33, 0.03); --surf-2: rgba(69, 2, 33, 0.05); --surf-3: rgba(69, 2, 33, 0.08); --bd: rgba(69, 2, 33, 0.14); }
 
 @media (min-width: 900px) { .appnav-item:not([aria-current="page"]), .appnav-user:not([aria-current="page"]) { background: rgba(120, 24, 62, 0.45); } }
