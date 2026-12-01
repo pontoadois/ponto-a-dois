@@ -4251,6 +4251,14 @@ html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-
 @media (min-width: 900px) and (max-width: 1199px) { .lpx-peek { grid-template-columns: repeat(2, 1fr); } }
 
 
+@media (min-width: 900px) {
+  .lp-nav { background: #fb1669; box-shadow: 0 14px 30px rgba(251,22,105,.35); }
+  .lp-nav a, .lp-nav-link { color: #fff7ff; }
+  .lp-nav-brand { color: #fff7ff; }
+  .lp-nav-brand img { filter: brightness(0) invert(1); }
+}
+
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }
