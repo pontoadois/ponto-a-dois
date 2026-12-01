@@ -1453,3 +1453,14 @@
     io.observe(box);
   })();
 })();
+
+/* Tela sobre o jogo (computador): o baú de exemplo abre de tempos em tempos */
+(function () {
+  var box = document.getElementById("lpxChest");
+  if (!box || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  setInterval(function () {
+    if (box.offsetParent === null) return;
+    box.classList.add("is-open");
+    setTimeout(function () { box.classList.remove("is-open"); }, 3200);
+  }, 6500);
+})();
