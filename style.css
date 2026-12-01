@@ -3824,6 +3824,35 @@ html[data-theme="light"] { --soft-tint: rgba(251, 22, 105, 0.08); }
 }
 
 
+@media (max-width: 899px) {
+  .screen[data-screen="inicio"] .exp-card--quick .exp-ico .halo { filter: none; }
+  .screen[data-screen="inicio"] .exp-row { padding-top: 14px; padding-bottom: 44px; margin-bottom: -22px; }
+  .screen[data-screen="inicio"] .exp-card { box-shadow: 0 10px 24px rgba(251, 22, 105, 0.26); }
+  .appnav-item[aria-current="page"] svg { background: none; box-shadow: none; border-radius: 0; }
+  .appnav-item[aria-current="page"] { background: rgba(22, 7, 19, 0.34); border-radius: 22px; }
+}
+
+
+@media (max-width: 899px) {
+  .screen[data-screen="planos"] .plans-list { background: var(--soft-card); border-radius: 28px; padding: 20px 18px; box-shadow: var(--soft-shadow); margin-top: 14px }
+  .screen[data-screen="planos"] .plans-list li svg { background: var(--soft-tint); border-color: transparent }
+  .screen[data-screen="planos"] .plan-opt.is-selected { background: linear-gradient(160deg, #fb1669, #c4104f); border: 0; border-radius: 28px; color: #fff7ff; box-shadow: 0 14px 30px rgba(251,22,105,.32) }
+  .screen[data-screen="planos"] .plan-opt.is-selected .plan-info span, .screen[data-screen="planos"] .plan-opt.is-selected .plan-info small { color: rgba(255,247,255,.9) }
+  .screen[data-screen="planos"] .plan-opt.is-selected .plan-info b { color: #fff7ff }
+  .screen[data-screen="planos"] .plan-opt.is-selected .plan-radio { background: #fff7ff; border-color: #fff7ff; color: #fb1669 }
+  .screen[data-screen="planos"] .plan-opt.is-selected .plan-badge, .screen[data-screen="planos"] .plan-opt.is-selected .plan-off { background: #160713; color: #fff7ff }
+  .screen[data-screen="planos"] .plan-opt:not(.is-selected) .plan-radio { border-color: rgba(251,22,105,.55) }
+  .screen[data-screen="planos"] .btn--primary { background: #160713; color: #fff7ff; border: 0; box-shadow: 0 10px 24px rgba(0,0,0,.3); animation: none }
+}
+
+
+@media (max-width: 899px) {
+  .screen[data-screen="planos"] .btn--primary { background: #fff7ff; color: #450221; font-weight: 700; }
+  html[data-theme="light"] .screen[data-screen="planos"] .btn--primary { background: #160713; color: #fff7ff; }
+  .screen[data-screen="planos"] .plan-opt.is-selected .plan-radio { background: #fb1669; border: 6px solid #fff7ff; box-sizing: border-box; }
+}
+
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }
