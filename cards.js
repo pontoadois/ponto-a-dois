@@ -9,7 +9,7 @@
    Carta:
    {
      id:       "conexao-001"   (gerado automaticamente, estável)
-     cat:      "conexao" | "diversao" | "carinho" | "intimidade" | "posicoes" | "fe" | "familia"
+     cat:      "conexao" | "diversao" | "carinho" | "intimidade" | "posicoes" | "datas" | "fe" | "familia"
      int:      "leve" | "picante" | "intenso"
      fmt:      formato (veja FORMATS)
      text:     texto principal (aceita {atual} e {outro} = nomes)
@@ -48,6 +48,12 @@
       name: "Verdade ou Desafio",
       sub: "Você escolhe o lado",
       icon: svg('<rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/>'),
+    },
+    {
+      id: "datas",
+      name: "Datas especiais",
+      sub: "Celebrações a dois",
+      icon: svg('<path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 14V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="M21.29 14.7a2.43 2.43 0 0 0-2.65-.52c-.3.12-.57.3-.8.53l-.34.34-.35-.34a2.43 2.43 0 0 0-2.65-.53c-.3.12-.56.3-.79.53-.95.94-1 2.53.2 3.74L17.5 22l3.6-3.55c1.2-1.21 1.14-2.8.19-3.74Z"/>'),
     },
     {
       id: "fe",
