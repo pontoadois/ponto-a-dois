@@ -3520,6 +3520,14 @@ html[data-theme="light"] input.sw { background: rgba(69, 2, 33, 0.28); } html[da
 /* Início: só a faixa da semana ficou aberta (sem caixa), com um fio embaixo */
 .screen--app .week-card--home { background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0 0 24px; border-bottom: 1px solid var(--glass-brd); }
 
+/* Sequência: o cartão do número usa o mesmo tom e a mesma borda dos demais */
+html:not([data-theme="light"]) .streak-hero { background: rgba(69, 2, 33, 0.34); border-color: rgba(255, 140, 200, 0.26); }
+
+@media (min-width: 1024px) {
+  html:not([data-theme="light"]) .st-col--b { background: rgba(69, 2, 33, 0.34); border-color: rgba(255, 140, 200, 0.26); }
+  html:not([data-theme="light"]) .st-col--b .oc-card, html:not([data-theme="light"]) .st-col--b .stat { background: none; }
+}
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }
