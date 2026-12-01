@@ -1065,7 +1065,7 @@
   const money = (c) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  const HIST_SHOW = 3;
+  const HIST_SHOW = 2;
   async function renderHistory() {
     const box = $("#planHistory");
     if (!box || !auth().getBillingEvents) return;
