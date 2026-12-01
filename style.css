@@ -3680,7 +3680,7 @@ html[data-theme="light"] { --rt-panel: #ffffff; }
 /* ===== Estilo novo da tela de Jogos (celular): cartões macios e carrossel ===== */
 .exp-ico.rt-ico { background: none; filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.25)); }
 .exp-card--wheel { background: var(--grad-card-hot); }
-:root { --soft-card: #2b1021; --soft-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); }
+:root { --soft-card: #430a23; --soft-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); }
 html[data-theme="light"] { --soft-card: #ffffff; --soft-shadow: 0 10px 30px rgba(251, 22, 105, 0.13); }
 @media screen {
   .screen[data-screen="inicio"] .exp-row { display: flex; gap: 14px; overflow-x: auto; margin: 0 calc(-1 * var(--sp-4)); padding: 6px var(--sp-4) 22px; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
@@ -4090,7 +4090,7 @@ html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-
   .lpx-img--tall p { position: relative; margin: 0; font-family: var(--font-display); font-size: 1.7rem; line-height: 1.2; font-weight: 600; }
   .lpx-img--tall small { position: relative; color: rgba(255,247,255,.9); }
 
-  .lpx-panel { position: relative; display: grid; grid-template-columns: 1.15fr .85fr .75fr; gap: 18px; margin-top: 88px; padding: 40px 32px 32px 64px; border-radius: 42px; background: #2b1021; text-align: left; }
+  .lpx-panel { position: relative; display: grid; grid-template-columns: 1.15fr .85fr .75fr; gap: 18px; margin-top: 88px; padding: 40px 32px 32px 64px; border-radius: 42px; background: #430a23; text-align: left; }
   .lpx-vtab { position: absolute; left: 0; top: 52px; padding: 16px 9px; border-radius: 0 10px 10px 0; background: #fb1669; color: #fff7ff; font-size: .62rem; font-weight: 700; letter-spacing: .14em; writing-mode: vertical-rl; transform: rotate(180deg); border-radius: 10px 0 0 10px; }
   .lpx-pl h2 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 600; font-size: 2.3rem; line-height: 1.1; }
   .lpx-pl > p { margin: 0 0 22px; color: #f0dce8; font-size: .95rem; }
@@ -4136,7 +4136,7 @@ html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-
   .lpx-cards { display: grid; gap: 18px; margin-top: 36px; }
   .lpx-cards--3 { grid-template-columns: repeat(3, 1fr); }
   .lpx-cards--4 { grid-template-columns: repeat(4, 1fr); }
-  .lpx-cards article { padding: 26px; border-radius: 28px; background: #2b1021; text-align: left; }
+  .lpx-cards article { padding: 26px; border-radius: 28px; background: #430a23; text-align: left; }
   .lpx-n { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 18px; border-radius: 50%; background: #fb1669; color: #fff7ff; font-weight: 700; font-size: .85rem; }
   .lpx-q { display: block; margin-bottom: 6px; font-family: var(--font-display); font-size: 3.4rem; line-height: .8; color: #fb1669; }
   .lpx-cards h3 { margin: 0 0 8px; font-size: 1.12rem; color: #fff7ff; }
@@ -4169,7 +4169,7 @@ html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-
 @media (min-width: 900px) {
   .lp-footer-cols { grid-template-columns: repeat(4, 1fr); }
   .lpx-peek { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; }
-  .lpx-pk { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 22px; border-radius: 30px; background: #2b1021; text-align: center; }
+  .lpx-pk { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 22px; border-radius: 30px; background: #430a23; text-align: center; }
   .lpx-pk > small { align-self: stretch; text-align: left; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #f0dce8; }
   .lpx-pk > span { margin-top: auto; font-size: .78rem; line-height: 1.4; color: rgba(240,220,232,.85); }
   .lpx-pk strong { font-size: 1.15rem; }
@@ -4296,7 +4296,7 @@ html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-
   .lpx-img--tall svg { position: absolute; right: -30px; top: -20px; width: 230px; fill: rgba(255,247,255,.18); }
   .lpx-img--tall p { position: relative; margin: 0; font-family: var(--font-display); font-size: 1.7rem; line-height: 1.2; font-weight: 600; }
   .lpx-img--tall small { position: relative; color: rgba(255,247,255,.9); }
-  .lpx-panel { position: relative; display: grid; grid-template-columns: 1.15fr .85fr .75fr; gap: 18px; margin-top: 88px; padding: 40px 32px 32px 64px; border-radius: 42px; background: #2b1021; text-align: left; }
+  .lpx-panel { position: relative; display: grid; grid-template-columns: 1.15fr .85fr .75fr; gap: 18px; margin-top: 88px; padding: 40px 32px 32px 64px; border-radius: 42px; background: #430a23; text-align: left; }
   .lpx-vtab { position: absolute; left: 0; top: 52px; padding: 16px 9px; border-radius: 0 10px 10px 0; background: #fb1669; color: #fff7ff; font-size: .62rem; font-weight: 700; letter-spacing: .14em; writing-mode: vertical-rl; transform: rotate(180deg); border-radius: 10px 0 0 10px; }
   .lpx-pl h2 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 600; font-size: 2.3rem; line-height: 1.1; }
   .lpx-pl > p { margin: 0 0 22px; color: #f0dce8; font-size: .95rem; }
@@ -4339,7 +4339,7 @@ html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-
   .lpx-cards { display: grid; gap: 18px; margin-top: 36px; }
   .lpx-cards--3 { grid-template-columns: repeat(3, 1fr); }
   .lpx-cards--4 { grid-template-columns: repeat(4, 1fr); }
-  .lpx-cards article { padding: 26px; border-radius: 28px; background: #2b1021; text-align: left; }
+  .lpx-cards article { padding: 26px; border-radius: 28px; background: #430a23; text-align: left; }
   .lpx-n { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 18px; border-radius: 50%; background: #fb1669; color: #fff7ff; font-weight: 700; font-size: .85rem; }
   .lpx-q { display: block; margin-bottom: 6px; font-family: var(--font-display); font-size: 3.4rem; line-height: .8; color: #fb1669; }
   .lpx-cards h3 { margin: 0 0 8px; font-size: 1.12rem; color: #fff7ff; }
@@ -4354,7 +4354,7 @@ html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-
   .lpx-cards article { padding: clamp(26px, 2.2vw, 40px); }
   .lp-footer-cols { grid-template-columns: repeat(4, 1fr); }
   .lpx-peek { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; }
-  .lpx-pk { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 22px; border-radius: 30px; background: #2b1021; text-align: center; }
+  .lpx-pk { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 22px; border-radius: 30px; background: #430a23; text-align: center; }
   .lpx-pk > small { align-self: stretch; text-align: left; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #f0dce8; }
   .lpx-pk > span { margin-top: auto; font-size: .78rem; line-height: 1.4; color: rgba(240,220,232,.85); }
   .lpx-pk strong { font-size: 1.15rem; }
