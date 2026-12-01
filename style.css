@@ -4608,6 +4608,19 @@ section[data-screen="plano"] .app.app--narrow { display: block; max-width: 1120p
 @media (max-width: 899px) { .pl-name, .pl-offer-name { font-size: 2.4rem; } .bill-body { padding-left: 16px; } }
 
 
+@media (min-width: 900px) {
+  .lp-nav-link, .screen--home .lp-hero .lp-cta2 { display: none; }
+  .lp-nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 40px 12px 32px; }
+  .lp-nav-brand { order: -1; padding: 0; }
+  .lp-nav > a { justify-self: auto; padding: 0; }
+  .screen--home .lp-hero .home-actions { padding: 0; background: none; border: 0; box-shadow: none; }
+  .screen--home .lp-hero .home-actions .btn { min-height: 58px; padding: 0 56px; box-shadow: 0 14px 30px rgba(251,22,105,.35); }
+}
+
+
+@media (min-width: 900px) { .lpx-pl { grid-template-rows: auto 1fr; } .lpx-pl h2, .lpx-pl > p { align-self: start; } }
+
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }
