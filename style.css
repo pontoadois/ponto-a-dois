@@ -3682,7 +3682,7 @@ html[data-theme="light"] { --rt-panel: #ffffff; }
 .exp-card--wheel { background: var(--grad-card-hot); }
 :root { --soft-card: #2b1021; --soft-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); }
 html[data-theme="light"] { --soft-card: #ffffff; --soft-shadow: 0 10px 30px rgba(251, 22, 105, 0.13); }
-@media (max-width: 899px) {
+@media screen {
   .screen[data-screen="inicio"] .exp-row { display: flex; gap: 14px; overflow-x: auto; margin: 0 calc(-1 * var(--sp-4)); padding: 6px var(--sp-4) 22px; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .screen[data-screen="inicio"] .exp-row::-webkit-scrollbar { display: none; }
   .screen[data-screen="inicio"] .exp-card { flex: 0 0 min(74%, 290px); min-height: 252px; padding: 18px; gap: 10px; border: 0; border-radius: 30px; color: #fff7ff; scroll-snap-align: start; box-shadow: 0 14px 30px rgba(251, 22, 105, 0.28); backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -3709,7 +3709,7 @@ html[data-theme="light"] { --soft-card: #ffffff; --soft-shadow: 0 10px 30px rgba
 /* ===== Detalhes macios da tela de Jogos (celular) ===== */
 :root { --soft-tint: rgba(251, 22, 105, 0.12); }
 html[data-theme="light"] { --soft-tint: rgba(251, 22, 105, 0.08); }
-@media (max-width: 899px) {
+@media screen {
   .screen[data-screen="inicio"] .chip-st, .screen[data-screen="inicio"] .heat-levels, .screen[data-screen="inicio"] .peek-btn, .screen[data-screen="inicio"] .help-btn, .screen[data-screen="inicio"] .streak-pill, .screen[data-screen="inicio"] .week-link { background: var(--soft-tint); border-color: transparent; box-shadow: none; }
   .screen[data-screen="inicio"] .peek-btn { border-radius: 28px; }
   .screen[data-screen="inicio"] .heat-levels { border-radius: 999px; }
@@ -3720,13 +3720,13 @@ html[data-theme="light"] { --soft-tint: rgba(251, 22, 105, 0.08); }
 }
 
 
-@media (max-width: 899px) {
+@media screen {
   .screen[data-screen="inicio"] .free-panel .st-opt:not(.is-on) { background: var(--soft-tint); border-color: transparent; }
 }
 
 
 /* ===== Estilo macio: ícones das experiências + demais telas (celular) ===== */
-@media (max-width: 899px) {
+@media screen {
   .screen[data-screen="inicio"] .exp-ico, .screen[data-screen="inicio"] .exp-ico--night, .screen[data-screen="inicio"] .exp-ico.rt-ico { width: 68px; height: 68px; border-radius: 22px; background: rgba(22, 7, 19, 0.34); box-shadow: inset 0 0 0 1px rgba(255, 247, 255, 0.14); filter: none; }
   .screen[data-screen="inicio"] .exp-ico svg { width: 50px; height: 50px; }
   .screen[data-screen="inicio"] .exp-card--quick .exp-ico .ring { stroke: #fff7ff; stroke-width: 1.2; }
@@ -3751,25 +3751,25 @@ html[data-theme="light"] { --soft-tint: rgba(251, 22, 105, 0.08); }
 }
 
 
-@media (max-width: 899px) {
+@media screen {
   .screen[data-screen="inicio"] .exp-reco { top: 14px; right: 14px; max-width: calc(100% - 110px); font-size: 0.66rem; line-height: 1.2; text-align: center; padding: 5px 10px; }
 }
 
 
-@media (max-width: 899px) {
+@media screen {
   .screen[data-screen="inicio"] .exp-row { scroll-padding-left: var(--sp-4); }
   .screen[data-screen="inicio"] .exp-card--quick .exp-ico .bolt path { fill: #fff7ff; stroke: #fff7ff; }
 }
 
 
-@media (max-width: 899px) {
+@media screen {
   .screen:is([data-screen="streak"],[data-screen="perfil"]) .prof-head { background: var(--soft-card); border: 0; border-radius: 26px; box-shadow: var(--soft-shadow); }
   .screen:is([data-screen="streak"],[data-screen="perfil"]) .streak-hero { background: linear-gradient(160deg, #fb1669, #c4104f); border: 0; border-radius: 30px; box-shadow: 0 14px 30px rgba(251, 22, 105, 0.28); color: #fff7ff; }
   .screen:is([data-screen="streak"],[data-screen="perfil"]) .streak-hero p, .screen:is([data-screen="streak"],[data-screen="perfil"]) .streak-hero .streak-lbl { color: rgba(255, 247, 255, 0.9); }
 }
 
 
-@media (max-width: 899px) {
+@media screen {
   .screen[data-screen="streak"] .streak-hero .streak-flame { background: rgba(22, 7, 19, 0.34); border-radius: 30px; box-shadow: inset 0 0 0 1px rgba(255, 247, 255, 0.14); }
 }
 
@@ -3785,7 +3785,7 @@ html[data-theme="light"] { --soft-tint: rgba(251, 22, 105, 0.08); }
 
 
 /* ===== Termômetro do casal: cartão exclusivo (celular) ===== */
-@media (max-width: 899px) {
+@media screen {
   .screen[data-screen="inicio"] .heat-card { background: radial-gradient(120% 80% at 100% 0%, rgba(251,22,105,.55) 0%, rgba(251,22,105,0) 60%), linear-gradient(155deg, #7d0b3e 0%, #450221 52%, #240112 100%); border: 0; border-radius: 34px; padding: 22px 20px 20px; gap: 18px; color: #fff7ff; box-shadow: 0 18px 40px rgba(251,22,105,.32), inset 0 1px 0 rgba(255,247,255,.18) }
   .screen[data-screen="inicio"] .heat-card::before { content:""; position:absolute; width:190px; height:190px; right:-70px; top:-70px; border-radius:50%; background: rgba(255,247,255,.08); pointer-events:none }
   .screen[data-screen="inicio"] .heat-card .heat-art { opacity:.22; color:#ff4d8d; right:-60px; bottom:-60px; width:300px }
@@ -3805,7 +3805,7 @@ html[data-theme="light"] { --soft-tint: rgba(251, 22, 105, 0.08); }
 }
 
 
-@media (max-width: 899px) {
+@media screen {
   .screen[data-screen="inicio"] .heat-card .heat-lbl { display: block; width: fit-content; }
   .screen[data-screen="inicio"] .heat-card .heat-prog-lbl b, .screen[data-screen="inicio"] .heat-card .heat-prog-lbl span, .screen[data-screen="inicio"] .heat-card .hh-cap, .screen[data-screen="inicio"] .heat-card .heat-heart b, .screen[data-screen="inicio"] .heat-card .chip-st b { color: #fff7ff; }
   .screen[data-screen="inicio"] .heat-card .hh-cap { color: rgba(255,247,255,.8); }
@@ -3815,7 +3815,7 @@ html[data-theme="light"] { --soft-tint: rgba(251, 22, 105, 0.08); }
 
 
 /* ===== Barra de navegação rosa (celular) ===== */
-@media (max-width: 899px) {
+@media screen {
   .appnav { background: linear-gradient(160deg, #fb1669, #c4104f); border: 0; box-shadow: 0 14px 30px rgba(251, 22, 105, 0.4); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .appnav-item { color: rgba(255, 247, 255, 0.78); }
   .appnav-item[aria-current="page"] { color: #fff7ff; background: none; }
@@ -3824,7 +3824,7 @@ html[data-theme="light"] { --soft-tint: rgba(251, 22, 105, 0.08); }
 }
 
 
-@media (max-width: 899px) {
+@media screen {
   .screen[data-screen="inicio"] .exp-card--quick .exp-ico .halo { filter: none; }
   .screen[data-screen="inicio"] .exp-row { padding-top: 14px; padding-bottom: 44px; margin-bottom: -22px; }
   .screen[data-screen="inicio"] .exp-card { box-shadow: 0 10px 24px rgba(251, 22, 105, 0.26); }
@@ -3833,7 +3833,7 @@ html[data-theme="light"] { --soft-tint: rgba(251, 22, 105, 0.08); }
 }
 
 
-@media (max-width: 899px) {
+@media screen {
   .screen[data-screen="planos"] .plans-list { background: var(--soft-card); border-radius: 28px; padding: 20px 18px; box-shadow: var(--soft-shadow); margin-top: 14px }
   .screen[data-screen="planos"] .plans-list li svg { background: var(--soft-tint); border-color: transparent }
   .screen[data-screen="planos"] .plan-opt.is-selected { background: linear-gradient(160deg, #fb1669, #c4104f); border: 0; border-radius: 28px; color: #fff7ff; box-shadow: 0 14px 30px rgba(251,22,105,.32) }
@@ -3846,7 +3846,7 @@ html[data-theme="light"] { --soft-tint: rgba(251, 22, 105, 0.08); }
 }
 
 
-@media (max-width: 899px) {
+@media screen {
   .screen[data-screen="planos"] .btn--primary { background: #fff7ff; color: #450221; font-weight: 700; }
   html[data-theme="light"] .screen[data-screen="planos"] .btn--primary { background: #160713; color: #fff7ff; }
   .screen[data-screen="planos"] .plan-opt.is-selected .plan-radio { background: #fb1669; border: 6px solid #fff7ff; box-sizing: border-box; }
@@ -3860,7 +3860,7 @@ html[data-theme="light"] { --soft-tint: rgba(251, 22, 105, 0.08); }
 .pm-active-txt b { display: block; font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; }
 .pm-active-txt span { display: block; margin-top: 3px; font-size: .86rem; line-height: 1.4; color: rgba(255,247,255,.88); }
 .prof-head-txt span.is-premium { align-self: flex-start; padding: 3px 12px; border-radius: 999px; background: linear-gradient(160deg, #fb1669, #c4104f); color: #fff7ff; font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-@media (max-width: 899px) {
+@media screen {
   .screen[data-screen="plano"] #myPlanCard.is-paid { background: radial-gradient(120% 70% at 100% 0%, rgba(251,22,105,.55), rgba(251,22,105,0) 60%), linear-gradient(155deg, #7d0b3e, #450221 55%, #240112); border: 0; border-radius: 32px; color: #fff7ff; box-shadow: 0 16px 36px rgba(251,22,105,.3), inset 0 1px 0 rgba(255,247,255,.18); }
   .screen[data-screen="plano"] #myPlanCard.is-paid .plan-card-lbl { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #160713; color: #fff7ff; }
   .screen[data-screen="plano"] #myPlanCard.is-paid .plan-card-name { font-size: 2.3rem; color: #fff7ff; }
@@ -3876,17 +3876,17 @@ html[data-theme="light"] { --soft-tint: rgba(251, 22, 105, 0.08); }
 .pm-active-txt b, .pm-active-txt span { color: #fff7ff; }
 html[data-theme="light"] .pm-active-txt b, html[data-theme="light"] .pm-active-txt span { color: #fff7ff; }
 html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-card-lbl, html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-card-name, html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-card-badge, html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-feat li, html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-feat span, html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-feat svg { color: #fff7ff; }
-@media (max-width: 899px) {
+@media screen {
   .appnav-item[aria-current="page"] svg { margin: -7px 0; }
 }
 
 
-@media (max-width: 899px) {
+@media screen {
   .appnav { background: #fb1669; }
 }
 
 
-@media (max-width: 899px) {
+@media screen {
   .appnav-item[aria-current="page"] svg { padding: 6px; margin: -8px 0 -2px; }
 }
 
@@ -3906,7 +3906,7 @@ html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-
 
 
 /* ===== Tela inicial (sobre o app): estilo macio, celular ===== */
-@media (max-width: 899px) {
+@media screen {
   .screen--home .lp-hero { background: radial-gradient(110% 60% at 100% 0%, rgba(255,247,255,.22), rgba(255,247,255,0) 60%), linear-gradient(160deg, #fb1669 0%, #c4104f 100%); border-radius: 0 0 44px 44px; min-height: 0; padding: 40px 20px 84px; gap: 28px; box-shadow: 0 18px 40px rgba(251,22,105,.3) }
   .screen--home .home-logo { background: #fff7ff; border-radius: 26px; padding: 14px; width: 84px; height: 84px; box-sizing: border-box; box-shadow: 0 10px 24px rgba(22,7,19,.25) }
   .screen--home .home-title { color: #fff7ff }
@@ -3927,13 +3927,13 @@ html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-
 }
 
 
-@media (max-width: 899px) {
+@media screen {
   .screen--home .lp-exp .exp-ico, .screen--home .lp-exp .exp-ico--night, .screen--home .lp-exp .lp-rt { background: #450221; box-shadow: inset 0 0 0 1px rgba(255,247,255,.16); }
 }
 
 
 /* ===== Tela inicial: seções alternando branco e rosa (celular) ===== */
-@media (max-width: 899px) {
+@media screen {
   .screen--home .lp-sec:nth-of-type(odd) { background: #fff7ff; box-shadow: 0 12px 30px rgba(251,22,105,.16) }
   .screen--home .lp-sec:nth-of-type(odd) .lp-h2, .screen--home .lp-sec:nth-of-type(odd) h3 { color: #450221 }
   .screen--home .lp-sec:nth-of-type(odd) .lp-lead, .screen--home .lp-sec:nth-of-type(odd) .lp-step p, .screen--home .lp-sec:nth-of-type(odd) .lp-exp p, .screen--home .lp-sec:nth-of-type(odd) .lp-p p, .screen--home .lp-sec:nth-of-type(odd) .lp-note, .screen--home .lp-sec:nth-of-type(odd) .lp-cats span { color: #6e3a57 }
@@ -3948,6 +3948,24 @@ html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-
   .screen--home .lp-sec:nth-of-type(even) .lp-cats li.is-pm { background: rgba(22,7,19,.34) }
   .screen--home .lp-sec:nth-of-type(even) .lp-num { background: #fff7ff; color: #fb1669 }
   .screen--home .lp-sec:nth-of-type(even) .lp-p svg { background: #fff7ff; color: #fb1669 }
+}
+
+
+/* ===== Computador: ajustes do estilo macio ===== */
+@media (min-width: 900px) {
+  .screen[data-screen="inicio"] .exp-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; overflow: visible; margin: 0; padding: 6px 0 12px; scroll-snap-type: none; }
+  .screen[data-screen="inicio"] .exp-row:has(.exp-card--quick[hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .screen[data-screen="inicio"] .exp-card { flex: none; min-height: 270px; }
+  .appnav-item[aria-current="page"] { background: rgba(22, 7, 19, 0.34); border-color: transparent; border-radius: 16px; }
+  .appnav-item[aria-current="page"]::before { display: none; }
+  .appnav-item[aria-current="page"] svg { background: none; margin: 0; padding: 0; width: 24px; height: 24px; border-radius: 0; }
+  .appnav-item { color: rgba(255, 247, 255, 0.85); }
+}
+
+
+@media (min-width: 900px) {
+  .screen--home .lp-hero { width: calc(100% - 32px); max-width: 1040px; margin: 16px auto 0; border-radius: 44px; box-sizing: border-box; }
+  .screen--home .lp-sec { width: calc(100% - 32px); max-width: 1040px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
 }
 
 
