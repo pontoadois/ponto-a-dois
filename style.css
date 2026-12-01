@@ -3886,6 +3886,11 @@ html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-
 }
 
 
+@media (max-width: 899px) {
+  .appnav-item[aria-current="page"] svg { padding: 6px; margin: -8px 0 -2px; }
+}
+
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }
