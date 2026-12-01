@@ -4650,8 +4650,21 @@ section[data-screen="plano"] .app.app--narrow { display: block; max-width: 1120p
 
 /* Meu plano: linhas sem fundo, mais respiro abaixo do titulo */
 .screen[data-screen="plano"] .app-bar { margin-bottom: 18px; }
-.pl-row, .pl-row.is-on { background: none; border: 0; padding: 10px 4px; }
-.pl-list { gap: 6px; }
+.pl-feats li { background: none; padding: 6px 4px; }
+.pl-feats { gap: 4px; }
+
+
+/* Sequencia: mesmo padrao do resto (linha branca fina, sem sombra, mais respiro) */
+.screen[data-screen="streak"] .streak-hero { box-shadow: none; border: 1px solid #fff7ff; }
+.screen[data-screen="streak"] .shield-card, .screen[data-screen="streak"] .st-col--b .oc-card, .screen[data-screen="streak"] .st-col--b { box-shadow: none; }
+.screen[data-screen="streak"] .shield-card { border: 1px solid #fff7ff; background: #450221; padding: 20px 22px; }
+.screen[data-screen="streak"] .shield-card .btn { box-shadow: none; }
+.screen[data-screen="streak"] .st-col--a .app-h2 + .shield-card, .screen[data-screen="streak"] .st-col--a > .app-h2:not(.st-title) { margin-top: 10px; }
+.screen[data-screen="streak"] .stat-list > * { border: 1px solid rgba(255,247,255,.85); }
+
+
+/* Roleta: sem menu lateral, entao a coluna fica centralizada na tela */
+@media (min-width: 900px) { .screen--app[data-screen="roleta"]:not(.screen--plans) { padding-left: 32px; padding-right: 32px; } }
 
 
 /* ==== AUTO-LIGHT (gerado) ==== */
