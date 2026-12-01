@@ -44,6 +44,7 @@
     intensities: ["leve", "picante"],
     depths: ["leve", "picante"],   // níveis de Fé e Família
     mode: "livre",   // "livre" | "noite"
+    track: "casal",   // aba do Jogo livre: "casal" | "fe"
     player1: "",   // Ele (o homem)
     player2: "",   // Ela (a mulher)
   };
@@ -241,6 +242,7 @@
     const wrap = $("#stFan");
     if (!wrap) return;
     const picks = state.settings.categories
+      .filter(inTrack)
       .map((id) => catById(id))
       .filter(Boolean)
       .sort((a, b) => touch[b.id] - touch[a.id])
@@ -254,15 +256,16 @@
   }
 
   function levelsLabel() {
-    const on = INT_ORDER.filter((i) => state.settings.intensities.includes(i));
+    const fe = curTrack() === "fe";
+    const on = fe ? allowedDepths() : INT_ORDER.filter((i) => state.settings.intensities.includes(i));
     if (on.length === INT_ORDER.length) return "Todos os níveis";
-    return on.map((id) => INTENSITIES.find((i) => i.id === id).name).join(" + ");
+    return on.map((id) => (fe ? DEPTHS : INTENSITIES).find((i) => i.id === id).name).join(" + ");
   }
 
   function renderSummary() {
     const el = $("#stSummary");
     if (!el) return;
-    const n = state.settings.categories.filter((c) => !prefHidden(c)).length;
+    const n = trackCats().length;
     el.textContent = `${n} ${n === 1 ? "categoria" : "categorias"} · ${levelsLabel()}`;
     renderRecap();
   }
@@ -271,12 +274,12 @@
   function renderRecap() {
     const box = $("#stRecap");
     if (!box) return;
-    const cats = state.settings.categories.map((id) => catById(id)).filter(Boolean);
-    const levels = INT_ORDER.filter((i) => state.settings.intensities.includes(i));
+    const fe = curTrack() === "fe";
+    const cats = state.settings.categories.filter(inTrack).map((id) => catById(id)).filter(Boolean);
+    const levels = fe ? allowedDepths() : INT_ORDER.filter((i) => state.settings.intensities.includes(i));
     const usable = cats.filter((c) => isPremium || !PREMIUM_CATS.includes(c.id)).map((c) => c.id);
-    const dps = allowedDepths();
-    const total = ((D.cards) || []).filter((c) => usable.includes(c.cat) && (isDeep(c.cat) ? dps : levels).includes(c.int)).length;
-    const lvNames = levels.map((id) => INTENSITIES.find((i) => i.id === id).name);
+    const total = ((D.cards) || []).filter((c) => usable.includes(c.cat) && levels.includes(c.int)).length;
+    const lvNames = levels.map((id) => (fe ? DEPTHS : INTENSITIES).find((i) => i.id === id).name);
     const chips = cats.map((c) => `<span class="recap-chip">${c.icon}${c.name}</span>`).join("") || '<span class="recap-empty">Nenhuma categoria marcada</span>';
     box.innerHTML =
       '<span class="st-label">Sua partida</span>' +
@@ -302,6 +305,9 @@
   // Fé e Família têm níveis próprios (profundidade da conversa), separados da intensidade do casal
   const DEEP_CATS = ["fe", "familia"];
   const isDeep = (id) => DEEP_CATS.includes(id);
+  const curTrack = () => (state.settings.track === "fe" ? "fe" : "casal");
+  const inTrack = (id) => isDeep(id) === (curTrack() === "fe");
+  const trackCats = () => state.settings.categories.filter((c) => inTrack(c) && !prefHidden(c));
   const DEPTHS = [
     { id: "leve", name: "Leve", desc: "Conversa simples e acolhedora" },
     { id: "picante", name: "Profundo", desc: "Mais pessoal e sincero" },
@@ -358,20 +364,19 @@
     if (!catWrap) return;
     // Categorias (a pessoa marca quantas quiser)
     catWrap.innerHTML = "";
-    const faithWrap = $("#faithChips");
-    if (faithWrap) faithWrap.innerHTML = "";
-    let deepShown = 0;
-    CATEGORIES.filter((cat) => !prefHidden(cat.id)).forEach((cat) => {
+    CATEGORIES.filter((cat) => !prefHidden(cat.id) && inTrack(cat.id)).forEach((cat) => {
       const locked = !isPremium && PREMIUM_CATS.includes(cat.id);
-      if (isDeep(cat.id) && faithWrap) { faithWrap.appendChild(catTile(cat, locked)); deepShown++; }
-      else catWrap.appendChild(catTile(cat, locked));
+      catWrap.appendChild(catTile(cat, locked));
     });
-    const faithBlock = $("#faithBlock");
-    if (faithBlock) faithBlock.hidden = !deepShown;
-
-    // Intensidade do casal e profundidade de Fé e Família
-    buildScale(INTENSITIES, allowedInts(), $("#intensityGrid"), $("#intFill"), $("#intHelp"), toggleIntensity);
-    if ($("#depthGrid")) buildScale(DEPTHS, allowedDepths(), $("#depthGrid"), $("#depthFill"), $("#depthHelp"), toggleDepth);
+    $$("#trackTabs [data-track]").forEach((b) => {
+      const on = b.dataset.track === curTrack();
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    const fe = curTrack() === "fe";
+    const lbl = $("#lblInt"); if (lbl) lbl.textContent = fe ? "Profundidade" : "Intensidade";
+    if (fe) buildScale(DEPTHS, allowedDepths(), $("#intensityGrid"), $("#intFill"), $("#intHelp"), toggleDepth);
+    else buildScale(INTENSITIES, allowedInts(), $("#intensityGrid"), $("#intFill"), $("#intHelp"), toggleIntensity);
     const lvlEl = $("#intLevel");
     if (lvlEl) lvlEl.textContent = "";
 
@@ -382,6 +387,16 @@
     if (document.activeElement !== n1) n1.value = state.settings.player1;
     if (document.activeElement !== n2) n2.value = state.settings.player2;
   }
+
+  function setTrack(t) {
+    state.settings.track = t === "fe" ? "fe" : "casal";
+    saveSettings();
+    renderSetup();
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("#trackTabs [data-track]");
+    if (b) setTrack(b.dataset.track);
+  });
 
   function toggleCategory(id) {
     const list = state.settings.categories;
@@ -455,7 +470,7 @@
 
   // Começa uma partida direto do Início. "cats" (opcional) vale só para esta partida.
   function play(mode, cats) {
-    if (mode !== "noite" && !(Array.isArray(cats) && cats.length) && !state.settings.categories.filter((c) => !prefHidden(c)).length) { showToast("Marque ao menos uma categoria para começar."); return; }
+    if (mode !== "noite" && !(Array.isArray(cats) && cats.length) && !trackCats().length) { showToast("Marque ao menos uma categoria para começar."); return; }
     if (!namesOk()) return;
     state.preset = null;
     state.settings.mode = mode === "noite" ? "noite" : "livre";
@@ -533,7 +548,7 @@
 
   // Categorias da partida: as da Noite de Encontro ignoram a seleção do jogo livre
   function activeCats() {
-    return state.playCats || state.settings.categories.filter((c) => !prefHidden(c));
+    return state.playCats || trackCats();
   }
 
   // Ajusta "amado(a)" para "amado"/"amada" quando se sabe de quem o texto fala.

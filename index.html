@@ -496,6 +496,10 @@
 <h2 class="app-h2">Jogo livre</h2>
           <p class="app-sub">Escolham as categorias e o clima.</p>
           <div class="st-panel free-panel" data-lay="a">
+            <div class="st-tabs" id="trackTabs" role="tablist" aria-label="Modo do jogo">
+              <button type="button" role="tab" data-track="casal">Casal</button>
+              <button type="button" role="tab" data-track="fe">Fé e Família</button>
+            </div>
             <div class="st-block">
               <span class="st-label" id="lblCats">Categorias</span>
               <div class="st-tiles free-tiles" id="categoryChips" role="group" aria-labelledby="lblCats"></div>
@@ -510,17 +514,6 @@
                 <div class="st-steps" id="intensityGrid" role="group" aria-labelledby="lblInt"></div>
                 <p class="st-help" id="intHelp"></p>
               </div>
-            <div class="st-sub" id="faithBlock" hidden>
-              <span class="st-label" id="lblFaith">Fé e Família</span>
-              <p class="st-help st-help--lead">Conversas sobre fé, sonhos e futuro, com níveis próprios.</p>
-              <div class="st-tiles free-tiles" id="faithChips" role="group" aria-labelledby="lblFaith"></div>
-              <div class="st-row"><span class="st-label" id="lblDepth">Profundidade</span></div>
-              <div class="st-scale">
-                <div class="st-track" aria-hidden="true"><i id="depthFill"></i></div>
-                <div class="st-steps" id="depthGrid" role="group" aria-labelledby="lblDepth"></div>
-                <p class="st-help" id="depthHelp"></p>
-              </div>
-            </div>
             </div>
             <div class="st-block">
               <span class="st-label">Quem vai jogar</span>
