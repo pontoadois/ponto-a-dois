@@ -135,6 +135,7 @@
     const nDays = ((streak && streak.week) || []).length;
     $("#weekLinkSub").textContent = nDays ? `${nDays} ${nDays === 1 ? "dia" : "dias"} de conexão nesta semana` : "Comece a sua sequência";
     $("#premiumHome").hidden = plan.premium;
+    { const pa = $("#premiumActive"); if (pa) pa.hidden = !plan.premium; }
 
     // Plano e nomes: a seção "Jogo livre" mostra a coroa nas categorias premium e já traz o nome do perfil
     const p = auth().getProfile && auth().getProfile();
@@ -620,6 +621,7 @@
     paintAvatars();
     $("#profName").textContent = nameOf();
     $("#profPlan").textContent = plan.premium ? "Premium" : "Plano gratuito";
+    $("#profPlan").classList.toggle("is-premium", !!plan.premium);
   }
 
   function renderProfile() {
@@ -1081,6 +1083,7 @@
     renderHistory();
     const paid = plan.premium;
     $("#myPlanName").textContent = paid ? "Premium" : "Gratuito";
+    { const pc = $("#myPlanCard"); if (pc) pc.classList.toggle("is-paid", paid); }
     const badge = $("#myPlanBadge");
     badge.textContent = paid ? (plan.cancels ? "Cancelada" : "Ativa") : "R$ 0";
     badge.classList.toggle("is-ok", paid && !plan.cancels);
