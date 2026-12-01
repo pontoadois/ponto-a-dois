@@ -1065,6 +1065,7 @@
   const money = (c) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+  const HIST_SHOW = 3;
   async function renderHistory() {
     const box = $("#planHistory");
     if (!box || !auth().getBillingEvents) return;
@@ -1080,12 +1081,28 @@
       const amt = e.amount_cents ? `<b class="bill-amt${refund ? " is-refund" : ""}">${refund ? "−" : ""}${money(e.amount_cents)}</b>` : "";
       const ico = refund ? "refund" : e.kind === "cancel_scheduled" || e.kind === "ended" ? "x" : "check";
       const planTxt = e.plan ? (BILL_PLAN[e.plan] || "") : "";
-      return `<li class="bill-item"><button type="button" class="bill-head" aria-expanded="false" aria-controls="bill-${i}"><span class="bill-ico bill-ico--${ico}"></span><span class="bill-main"><b>${title}</b><small>${planTxt ? planTxt + " · " : ""}${day}</small></span>${amt}<span class="bill-chev" aria-hidden="true"></span></button>` +
+      return `<li class="bill-item${i >= HIST_SHOW ? " is-extra" : ""}"><button type="button" class="bill-head" aria-expanded="false" aria-controls="bill-${i}"><span class="bill-ico bill-ico--${ico}"></span><span class="bill-main"><b>${title}</b><small>${planTxt ? planTxt + " · " : ""}${day}</small></span>${amt}<span class="bill-chev" aria-hidden="true"></span></button>` +
         `<div class="bill-body" id="bill-${i}" hidden>${sub ? `<p>${sub}</p>` : ""}<small>${when}${e.reference ? ` · Protocolo ${esc(e.reference)}` : ""}</small></div></li>`;
     }).join("");
+    const more = $("#billMore"), list = $("#planHistoryList");
+    if (more) {
+      list.classList.add("is-collapsed");
+      more.hidden = ev.length <= HIST_SHOW;
+      more.setAttribute("aria-expanded", "false");
+      more.textContent = `Ver histórico completo (${ev.length})`;
+      more.dataset.total = ev.length;
+    }
   }
 
   document.addEventListener("click", (ev) => {
+    const mb = ev.target.closest && ev.target.closest("#billMore");
+    if (mb) {
+      const list = $("#planHistoryList");
+      const open = list.classList.toggle("is-collapsed") === false;
+      mb.setAttribute("aria-expanded", open ? "true" : "false");
+      mb.textContent = open ? "Mostrar menos" : `Ver histórico completo (${mb.dataset.total})`;
+      return;
+    }
     const hd = ev.target.closest && ev.target.closest(".bill-head");
     if (!hd) return;
     const body = hd.parentElement.querySelector(".bill-body");
