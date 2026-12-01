@@ -69,6 +69,11 @@
       <!-- ============ TELA INICIAL ============ -->
       <section class="screen screen--home is-active" data-screen="home">
         <div class="home-user" id="homeUser" hidden></div>
+        <nav class="lp-nav" aria-label="Seções da página">
+          <a href="#lpxGoal">Objetivo</a><a href="#lpxModes">Jeitos de jogar</a>
+          <span class="lp-nav-brand"><img src="img/logo-coracao.png?v=2" alt="" aria-hidden="true" width="26" height="26" />Ponto a Dois</span>
+          <a href="#lpxCats">Categorias</a><button type="button" class="lp-nav-link" data-goto="login">Entrar</button>
+        </nav>
 
         <!-- Abertura -->
         <div class="lp-hero">
@@ -77,7 +82,7 @@
             <h1 class="home-title">Ponto a Dois</h1>
             <p class="home-subtitle">Descubram novas formas de se conectar, juntos.</p>
             <div class="home-actions">
-              <button class="btn btn--primary btn--lg" id="lpCta" data-goto="inicio">Começar Jogo</button>
+              <button class="btn btn--primary btn--lg" id="lpCta" data-goto="inicio">Começar Jogo</button><button type="button" class="lp-cta2" data-goto="login">Entrar</button>
             </div>
           </div>
           <div class="lp-fan" aria-hidden="true">
@@ -90,7 +95,102 @@
               </div>
             </div>
           </div>
+          <p class="lp-hero-text">Perguntas, brincadeiras, fé e carinho em cartas para jogar a dois, no ritmo de vocês.</p>
+          <div class="lp-hero-stat"><i aria-hidden="true">★★★★★</i><b>11</b><span>categorias para conversar, brincar, orar e se aproximar</span></div>
+          <a class="lp-hero-more" href="#lpxHow">Ver como funciona</a>
           <a class="lp-cue" href="#lpGoal" aria-label="Rolar para ver o Ponto a Dois"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+        </div>
+
+        <div class="lp-stats" aria-label="O Ponto a Dois em números">
+          <div><b>350+</b><span>cartas</span></div><div><b>11</b><span>categorias</span></div><div><b>4</b><span>jeitos de jogar</span></div><div><b>3</b><span>intensidades</span></div>
+        </div>
+
+        <div class="lpx">
+          <section class="lpx-sec" id="lpxGoal">
+            <div class="lpx-head"><h2>Cuidem da união de vocês, um dia de cada vez.</h2><p>O Ponto a Dois reserva alguns minutos do dia para conversa, carinho e cumplicidade. Sem pressão e sem roteiro pronto: o casal no seu ritmo, com respeito um pelo outro. Porque o casamento e o namoro se fortalecem nas pequenas atenções de todos os dias.</p></div>
+            <div class="lpx-imgs">
+              <div class="lpx-img lpx-img--wide"><div class="lpx-mini-fan" aria-hidden="true"><i></i><i></i><i></i></div><span class="lpx-tag">UM JOGO PARA CASAIS<br>NO SEU RITMO</span></div>
+              <div class="lpx-img lpx-img--tall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><p>“O que você mais gosta de fazer ao meu lado?”</p><small>Uma carta de Conexão</small></div>
+            </div>
+          </section>
+          <section class="lpx-panel" id="lpxModes">
+            <span class="lpx-vtab">JEITOS DE JOGAR</span>
+            <div class="lpx-pl">
+              <h2>Quatro <mark>jeitos</mark> de jogar</h2>
+              <p>Para o dia corrido, a noite especial e a decisão na sorte.</p>
+              <ol class="lpx-rows"><li><b>01</b><span><strong>Conexão Rápida</strong><small>3 cartas leves, em uns 5 minutos, para se reconectarem agora.</small></span><i>→</i></li><li><b>02</b><span><strong>Noite de Encontro</strong><small>Uma sessão guiada de uns 20 minutos, que começa com conversa e vai se aprofundando.</small></span><i>→</i></li><li><b>03</b><span><strong>Jogo livre</strong><small>Vocês escolhem as categorias e a intensidade e jogam do jeito que quiserem.</small></span><i>→</i></li><li><b>04</b><span><strong>Roleta</strong><small>Uma roleta pronta ou a de vocês: deixem a sorte escolher.</small></span><i>→</i></li></ol>
+            </div>
+            <div class="lpx-pc"><div class="lpx-heatmini"><div class="lpx-heatmini-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><b>68%</b><small>calor do casal</small></div><strong>Casal Próspero</strong><div class="lpx-bar"><i></i></div><small>Pontos para o próximo nível · Exemplo ilustrativo</small></div></div>
+            <div class="lpx-pr"><div class="lpx-side"><small>Quer entender melhor?</small><a href="#lpxHow">Ver como funciona <span>↗</span></a></div><div class="lpx-side lpx-side--pink"><small>Pronto para jogar a dois?</small><button type="button" data-goto="inicio">Começar Jogo <span>↗</span></button></div></div>
+          </section>
+          <section class="lpx-sec" id="lpxPeek">
+            <div class="lpx-head lpx-head--row"><h2>Um <mark>pedacinho</mark> do jogo por dentro</h2><p>Exemplos ilustrativos do que vocês encontram no app: o termômetro do casal, a sequência diária, as moedas e a carta secreta. Os números abaixo são só de exemplo.</p></div>
+            <div class="lpx-peek">
+              <article class="lpx-pk lpx-pk--heat"><small>Termômetro do casal</small><div class="heat-heart" style="--p:68" role="img" aria-label="Exemplo ilustrativo do termômetro do casal"><svg viewBox="0 0 200 142.6" aria-hidden="true" focusable="false"><defs><clipPath id="lpxHhClip"><path clip-rule="evenodd" d="M88.5,142.5C88.2,142.5 88.0,142.5 87.7,142.3C86.2,141.2 84.8,139.8 83.3,138.5C80.9,136.5 78.5,134.4 76.0,132.4C74.8,131.3 73.5,130.2 72.2,129.1C71.5,128.6 70.7,128.1 70.2,127.4C69.8,126.9 70.1,126.4 70.4,126.1C82.5,113.0 95.2,102.7 110.6,93.9C115.9,90.8 121.5,88.1 127.1,85.8C142.6,79.6 162.9,74.6 171.0,58.3C172.8,54.7 174.0,50.6 173.9,46.5C173.8,39.6 170.2,33.6 164.8,29.6C157.2,24.0 146.6,24.6 138.5,28.8C132.9,31.8 128.8,36.3 124.6,41.0C122.8,43.0 120.9,45.0 119.1,47.1C115.1,51.4 111.1,55.7 107.1,60.0C97.5,70.3 87.6,80.4 77.6,90.3C72.5,95.4 67.5,100.5 62.3,105.4C61.1,106.5 54.1,113.7 53.2,113.7C52.4,113.7 48.9,110.5 48.1,109.8C43.7,106.4 39.4,102.9 35.0,99.5C30.7,96.2 26.3,92.9 22.1,89.5C19.7,87.5 17.4,85.5 15.3,83.3C6.4,74.5 0.3,63.0 0.0,50.3C-0.0,47.4 0.0,44.4 0.8,41.7C1.2,40.1 1.5,38.5 2.0,36.9C2.9,33.6 4.4,30.3 6.1,27.3C17.9,6.1 41.9,-4.8 65.3,2.1C69.5,3.3 73.6,4.9 77.3,7.2C81.4,9.6 85.1,12.4 88.7,15.5C91.8,18.3 94.9,21.3 97.9,24.2C99.2,25.5 100.3,26.8 101.6,27.9C101.8,28.1 102.1,28.3 102.4,28.4C102.5,28.4 102.6,28.4 102.7,28.3C103.5,28.0 107.7,23.1 108.7,22.1C110.6,20.0 112.5,17.9 114.6,16.0C119.0,12.0 123.6,8.4 128.9,5.6C139.9,-0.1 153.1,-1.5 165.1,1.7C179.6,5.6 192.9,17.0 197.7,31.4C200.6,39.9 200.7,49.0 198.5,57.6C193.2,78.5 174.0,91.8 155.6,100.6C149.9,103.3 143.9,105.6 138.1,108.2C130.1,111.8 122.1,115.7 114.6,120.4C107.2,124.9 100.9,130.6 94.5,136.5C93.4,137.5 89.4,142.3 88.5,142.5ZM50.1,74.1C54.2,73.8 58.0,72.3 61.4,70.1C64.1,68.5 66.5,66.5 68.8,64.5C70.7,62.8 84.9,48.7 85.0,47.6C85.1,46.8 82.3,43.9 81.7,43.2C74.4,34.7 66.7,27.0 55.1,25.6C48.4,24.9 42.7,26.7 37.0,30.0C32.3,32.7 26.9,37.3 25.2,42.5C23.9,46.4 24.0,50.6 25.3,54.4C28.2,63.2 36.6,71.8 45.8,73.7C47.2,74.0 48.6,74.2 50.1,74.1Z"/></clipPath></defs><g clip-path="url(#lpxHhClip)"><rect x="-10" y="-10" width="220" height="165" fill="rgba(255,255,255,.09)"/><g class="hh-level"><g class="hh-slosh"><path class="hh-wave hh-wave--b" d="M-30,0 q7.5,-3.4 15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 V200 H-30Z"/><path class="hh-wave" d="M-30,0 q7.5,-3.4 15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 V200 H-30Z"/></g><circle class="hh-bub" cx="40" cy="0" r="2.2" style="--d:0s;--t:3.4s"/><circle class="hh-bub" cx="75" cy="0" r="1.6" style="--d:0.9s;--t:2.8s"/><circle class="hh-bub" cx="110" cy="0" r="2.6" style="--d:1.7s;--t:3.8s"/><circle class="hh-bub" cx="140" cy="0" r="1.8" style="--d:0.4s;--t:3.1s"/><circle class="hh-bub" cx="165" cy="0" r="2.2" style="--d:2.3s;--t:3.5s"/><circle class="hh-bub" cx="95" cy="0" r="1.4" style="--d:2.9s;--t:2.7s"/><circle class="hh-bub" cx="60" cy="0" r="1.8" style="--d:1.3s;--t:3.3s"/><circle class="hh-drop" cx="55" cy="0" r="2.4" style="--x:-6px;--d:0s;--t:2.6s"/><circle class="hh-drop" cx="100" cy="0" r="2.8" style="--x:5px;--d:0.8s;--t:3.1s"/><circle class="hh-drop" cx="145" cy="0" r="2.2" style="--x:-5px;--d:1.5s;--t:2.8s"/><circle class="hh-drop" cx="80" cy="0" r="2" style="--x:6px;--d:2.1s;--t:3.3s"/><circle class="hh-drop" cx="125" cy="0" r="2.4" style="--x:-4px;--d:2.6s;--t:2.9s"/></g></g></svg><b>68%</b></div><strong>Casal Próspero</strong><div class="lpx-bar"><i></i></div><span>Cada partida aquece a relação</span></article>
+              <article class="lpx-pk lpx-pk--streak"><small>Sequência diária</small><span class="streak-flame"><svg class="fl" width="150" height="141" viewBox="-20 -14 160 150" aria-hidden="true">
+  <defs>
+  <radialGradient id="lpxG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FB1669" stop-opacity=".5"/><stop offset=".5" stop-color="#FB1669" stop-opacity=".14"/><stop offset="1" stop-color="#FB1669" stop-opacity="0"/></radialGradient>
+  <radialGradient id="lpxG2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FF5C9A" stop-opacity=".85"/><stop offset=".6" stop-color="#FB1669" stop-opacity=".25"/><stop offset="1" stop-color="#FB1669" stop-opacity="0"/></radialGradient>
+ </defs>
+  <circle class="halo" cx="60" cy="66" r="96" fill="url(#lpxG)"/>
+  <circle class="glow" cx="60" cy="70" r="62" fill="url(#lpxG)"/>
+  <ellipse class="glow2" cx="60" cy="84" rx="34" ry="42" fill="url(#lpxG2)"/>
+  <ellipse class="floor" cx="60" cy="114" rx="44" ry="7" fill="#FB1669"/>
+  <g transform="scale(5)">
+   <path class="sf-body" d="M12 2.5c.9 3.6 3.6 5.3 5.3 7.9 1.2 1.9 1.7 3.4 1.7 5a7 7 0 0 1-14 0c0-1.9.7-3.6 1.9-4.8.2 1.4 1 2.4 2.1 2.6-.4-3.7.9-7.6 3-10.7z" fill="#FB1669" stroke="#FB1669" stroke-width="1.4" stroke-linejoin="round"/>
+   <path class="core" d="M12 12.6c.5 1.6 2.3 2.6 2.3 4.4a2.3 2.3 0 0 1-4.6 0c0-.9.4-1.5.9-2 .2.6.6.9 1 .9-.1-1.2 0-2.3.4-3.3z" fill="#FFF7FF" fill-opacity=".92"/>
+  </g>
+  <g>
+   <rect class="sp w" x="58" y="4" width="6" height="6" rx="1.4" style="--x:-14px;--m:10px;--y:-72px;--t:2.4s;--d:0s"/>
+   <circle class="sp" cx="66" cy="12" r="3.6" style="--x:20px;--m:-12px;--y:-80px;--t:2.8s;--d:.5s"/>
+   <rect class="sp" x="46" y="22" width="6" height="6" rx="1.4" style="--x:-40px;--m:8px;--y:-56px;--t:2.2s;--d:1s"/>
+   <circle class="sp w" cx="76" cy="26" r="3" style="--x:38px;--m:-10px;--y:-60px;--t:2.5s;--d:1.5s"/>
+   <rect class="sp" x="60" y="0" width="5" height="5" rx="1.2" style="--x:4px;--m:-14px;--y:-90px;--t:3s;--d:.9s"/>
+   <circle class="sp" cx="40" cy="38" r="3" style="--x:-46px;--m:6px;--y:-44px;--t:2.3s;--d:1.9s"/>
+   <rect class="sp w" x="82" y="40" width="5" height="5" rx="1.2" style="--x:50px;--m:-8px;--y:-46px;--t:2.6s;--d:.25s"/>
+   <circle class="sp w" cx="54" cy="10" r="2.4" style="--x:-22px;--m:14px;--y:-84px;--t:2.9s;--d:1.2s"/>
+  </g>
+ </svg></span><div class="lpx-streak-n"><b>12</b><em>dias seguidos</em></div><div class="lpx-week"><i class="on">S</i><i class="on">T</i><i class="on">Q</i><i class="on">Q</i><i class="on">S</i><i class="today">S</i><i class="">D</i></div><span>Bloqueio de ofensiva: 1 disponível</span></article>
+              <article class="lpx-pk lpx-pk--coin"><small>Moedas e baú</small><div class="chest-box lpx-chest" id="lpxChest" aria-hidden="true"><svg class="ch-svg" viewBox="0 0 220 190" role="img" aria-label="Baú de moedas" focusable="false">
+<defs>
+
+<radialGradient id="lpx_chGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FB1669" stop-opacity=".55"/><stop offset="1" stop-color="#FB1669" stop-opacity="0"/></radialGradient>
+<linearGradient id="lpx_chRay" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FB1669" stop-opacity=".5"/><stop offset="1" stop-color="#FB1669" stop-opacity="0"/></linearGradient>
+</defs>
+<ellipse cx="110" cy="176" rx="76" ry="8" fill="#000" opacity=".35"/>
+<circle class="ch-glow" cx="110" cy="100" r="96" fill="url(#lpx_chGlow)"/>
+<polygon class="ch-rays" points="110,94 18,-14 202,-14" fill="url(#lpx_chRay)"/>
+<path class="ch-lid-open" d="M40 98 L52 40 Q110 22 168 40 L180 98 Z" fill="#2a0518" stroke="#FB1669" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="42" y="88" width="136" height="14" rx="4" fill="#160713"/>
+<g class="ch-pile"><use href="#coinIco" x="60" y="80" width="24" height="24"/><use href="#coinIco" x="82" y="76" width="24" height="24"/><use href="#coinIco" x="104" y="78" width="24" height="24"/><use href="#coinIco" x="126" y="80" width="24" height="24"/><use href="#coinIco" x="144" y="82" width="24" height="24"/></g>
+<g class="ch-coins"><g transform="translate(110 88)"><use href="#coinIco" class="ch-coin" x="-12" y="-12" width="24" height="24" style="--dx:-48px;--dy:-64px;--r:-300deg;--d:0.15s"/></g><g transform="translate(110 88)"><use href="#coinIco" class="ch-coin" x="-12" y="-12" width="24" height="24" style="--dx:-30px;--dy:-80px;--r:240deg;--d:0.2s"/></g><g transform="translate(110 88)"><use href="#coinIco" class="ch-coin" x="-12" y="-12" width="24" height="24" style="--dx:-10px;--dy:-88px;--r:-200deg;--d:0.25s"/></g><g transform="translate(110 88)"><use href="#coinIco" class="ch-coin" x="-12" y="-12" width="24" height="24" style="--dx:10px;--dy:-90px;--r:280deg;--d:0.18s"/></g><g transform="translate(110 88)"><use href="#coinIco" class="ch-coin" x="-12" y="-12" width="24" height="24" style="--dx:30px;--dy:-80px;--r:-260deg;--d:0.27s"/></g><g transform="translate(110 88)"><use href="#coinIco" class="ch-coin" x="-12" y="-12" width="24" height="24" style="--dx:50px;--dy:-64px;--r:320deg;--d:0.22999999999999998s"/></g><g transform="translate(110 88)"><use href="#coinIco" class="ch-coin" x="-12" y="-12" width="24" height="24" style="--dx:-40px;--dy:-50px;--r:200deg;--d:0.35s"/></g><g transform="translate(110 88)"><use href="#coinIco" class="ch-coin" x="-12" y="-12" width="24" height="24" style="--dx:40px;--dy:-54px;--r:-220deg;--d:0.32s"/></g><g transform="translate(110 88)"><use href="#coinIco" class="ch-coin" x="-12" y="-12" width="24" height="24" style="--dx:0px;--dy:-72px;--r:360deg;--d:0.39s"/></g></g>
+<path d="M36 100 H184 V162 Q184 170 176 170 H44 Q36 170 36 162 Z" fill="#FB1669" stroke="#FB1669" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="62" y="100" width="14" height="70" fill="#450221"/><rect x="144" y="100" width="14" height="70" fill="#450221"/>
+<rect x="36" y="100" width="148" height="8" fill="#450221" opacity=".35"/>
+<g class="ch-lid"><path d="M36 100 V74 Q36 46 64 46 H156 Q184 46 184 74 V100 Z" fill="#FB1669" stroke="#FB1669" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="62" y="46" width="14" height="54" fill="#450221"/><rect x="144" y="46" width="14" height="54" fill="#450221"/></g>
+<rect x="94" y="94" width="32" height="34" rx="7" fill="#FFF7FF" stroke="#FFF7FF" stroke-width="2"/><circle cx="110" cy="108" r="4.5" fill="#450221"/><rect x="108" y="108" width="4" height="12" rx="2" fill="#450221"/>
+</svg></div><div class="lpx-coins"><b>120</b><em>moedas</em></div><span>Usem as moedas para espiar a carta secreta</span></article>
+              <article class="lpx-pk lpx-pk--ig"><small>Acompanhe o jogo</small><span class="lpx-ig-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><p>Novidades, dicas e ideias para o casal.</p><a href="https://instagram.com/pontoadois" target="_blank" rel="noopener" aria-label="Seguir o Ponto a Dois no Instagram">Seguir no Instagram <span>↗</span></a></article>
+            </div>
+          </section>
+          <div class="lpx-ticker" aria-hidden="true"><div>Conexão <i>✦</i> Carinho <i>✦</i> Cumplicidade</div><hr /></div>
+          <section class="lpx-sec" id="lpxCats">
+            <div class="lpx-head lpx-head--row"><h2>Onze <mark>categorias</mark>,<br>em dois caminhos</h2><p>No caminho Casal, conversa, diversão e carinho. No caminho Fé e Família, cartas para agradecer, perdoar e planejar juntos. Carinho, Intimidade e Posições são Premium.</p></div>
+            <div class="lpx-cats"><article class="lpx-cat"><span class="lpx-cat-n">01</span><b>Conexão</b><small>Perguntas e memórias</small></article><article class="lpx-cat"><span class="lpx-cat-n">02</span><b>Diversão</b><small>Brincadeiras e risadas</small></article><article class="lpx-cat"><span class="lpx-cat-n">03</span><b>Verdade ou Desafio</b><small>Você escolhe o lado</small></article><article class="lpx-cat"><span class="lpx-cat-n">04</span><b>Datas especiais</b><small>Celebrações a dois</small></article><article class="lpx-cat"><span class="lpx-cat-n">05</span><b>Memórias</b><small>Nossa história juntos</small></article><article class="lpx-cat"><span class="lpx-cat-n">06</span><b>Fé</b><small>Gratidão e oração</small></article><article class="lpx-cat"><span class="lpx-cat-n">07</span><b>Família e Futuro</b><small>Sonhos e planos</small></article><article class="lpx-cat"><span class="lpx-cat-n">08</span><b>Perdão</b><small>Graça e recomeço</small></article><article class="lpx-cat is-pm"><span class="lpx-cat-n">09</span><span class="lpx-cat-pm">Premium</span><b>Carinho</b><small>Toques e beijos</small></article><article class="lpx-cat is-pm"><span class="lpx-cat-n">10</span><span class="lpx-cat-pm">Premium</span><b>Intimidade</b><small>Desejo e cumplicidade</small></article><article class="lpx-cat is-pm"><span class="lpx-cat-n">11</span><span class="lpx-cat-pm">Premium</span><b>Posições</b><small>Ideias para os dois</small></article><article class="lpx-cat lpx-cat--cta"><b>Escolham o caminho</b><small>Casal ou Fé e Família</small><button type="button" data-goto="inicio">Começar Jogo <span>↗</span></button></article></div>
+          </section>
+          <section class="lpx-sec" id="lpxHow">
+            <div class="lpx-head lpx-head--row"><h2>Três <mark>passos</mark>, e vocês já estão jogando</h2><p>É simples e leva poucos minutos. Basta um celular, ou um computador, e a vontade de estarem juntos.</p></div>
+            <div class="lpx-cards lpx-cards--3"><article><span class="lpx-n">1</span><h3>Escolham como jogar</h3><p>Uma partida rápida, uma noite guiada, o jogo livre ou a roleta: vocês decidem o que combina com o momento.</p></article><article><span class="lpx-n">2</span><h3>Leiam a carta em voz alta</h3><p>Cada carta propõe algo para conversarem, fazerem ou descobrirem juntos. O jogo mostra de quem é a vez.</p></article><article><span class="lpx-n">3</span><h3>Voltem todo dia</h3><p>Poucos minutos já contam. A constância é o que mantém a união em movimento.</p></article></div>
+          </section>
+          <section class="lpx-sec">
+            <div class="lpx-head lpx-head--row"><h2>Pequenos <mark>hábitos</mark> que mantêm a união viva</h2><p>Sequência, moedas e cartas especiais para voltarem todos os dias.</p></div>
+            <div class="lpx-cards lpx-cards--4"><article><span class="lpx-n">01</span><h3>Sequência diária</h3><p>Joguem um pouquinho por dia e acompanhem o calendário. O bloqueio de ofensiva protege a sequência.</p></article><article><span class="lpx-n">02</span><h3>Moedas e carta secreta</h3><p>Cada partida rende moedas para espiar a carta secreta do dia ou garantir um bloqueio.</p></article><article><span class="lpx-n">03</span><h3>Datas especiais e memórias</h3><p>Cartas para aniversários, comemorações e lembranças, e o termômetro lembra a data de vocês.</p></article><article><span class="lpx-n">04</span><h3>Do jeito de vocês</h3><p>Tema claro ou escuro, tamanho do texto e sons suaves, tudo em Preferências.</p></article></div>
+          </section>
+          <section class="lpx-sec" id="lpxPr">
+            <div class="lpx-head lpx-head--row"><h2>Feito para vocês se <mark>sentirem</mark> à vontade</h2><p>O jogo existe para aproximar, nunca para pressionar. Por isso, a decisão é sempre de vocês.</p></div>
+            <div class="lpx-cards lpx-cards--4 lpx-cards--q"><article><span class="lpx-q">“</span><h3>Respeito em primeiro lugar</h3><p>Cada carta é uma sugestão. Podem pedir outra a qualquer momento e seguir no ritmo que for bom para os dois.</p></article><article><span class="lpx-q">“</span><h3>No tempo de vocês</h3><p>Vocês escolhem a intensidade: Leve, Picante ou Intenso. Nada começa pelo mais forte.</p></article><article><span class="lpx-q">“</span><h3>Só de vocês</h3><p>Sem anúncios e sem venda dos seus dados. A privacidade do casal vem em primeiro lugar.</p></article><article><span class="lpx-q">“</span><h3>Para casais adultos</h3><p>O Ponto a Dois é exclusivo para maiores de 18 anos.</p></article></div>
+          </section>
         </div>
 
         <!-- Objetivo -->
@@ -103,7 +203,7 @@
         </section>
 
         <!-- Como funciona -->
-        <section class="lp-sec">
+        <section class="lp-sec" id="lpHow">
           <p class="lp-kicker lp-rv">Como funciona</p>
           <h2 class="lp-h2 lp-rv">Três passos, e vocês já estão jogando.</h2>
           <p class="lp-lead lp-rv">É simples e leva poucos minutos. Basta um celular, ou um computador, e a vontade de estarem juntos.</p>
@@ -115,7 +215,7 @@
         </section>
 
         <!-- Experiências -->
-        <section class="lp-sec">
+        <section class="lp-sec" id="lpModes">
           <p class="lp-kicker lp-rv">Quatro jeitos de jogar</p>
           <h2 class="lp-h2 lp-rv">Para o dia corrido, a noite especial e a decisão na sorte.</h2>
           <div class="lp-exps">
@@ -164,6 +264,8 @@
           </div>
         </section>
 
+        <div class="lp-marquee" aria-hidden="true"><div class="lp-marquee-in"><span>Conexão</span><i>✦</i><span>Diversão</span><i>✦</i><span>Verdade ou Desafio</span><i>✦</i><span>Datas especiais</span><i>✦</i><span>Memórias</span><i>✦</i><span>Fé</span><i>✦</i><span>Família e Futuro</span><i>✦</i><span>Perdão</span><i>✦</i><span>Carinho</span><i>✦</i><span>Intimidade</span><i>✦</i><span>Posições</span><i>✦</i><span>Conexão</span><i>✦</i><span>Diversão</span><i>✦</i><span>Verdade ou Desafio</span><i>✦</i><span>Datas especiais</span><i>✦</i><span>Memórias</span><i>✦</i><span>Fé</span><i>✦</i><span>Família e Futuro</span><i>✦</i><span>Perdão</span><i>✦</i><span>Carinho</span><i>✦</i><span>Intimidade</span><i>✦</i><span>Posições</span><i>✦</i></div></div>
+
         <!-- Para voltar todo dia -->
         <section class="lp-sec">
           <p class="lp-kicker lp-rv">Para voltar todo dia</p>
@@ -202,7 +304,7 @@
         </section>
 
         <!-- Categorias -->
-        <section class="lp-sec">
+        <section class="lp-sec" id="lpCats">
           <p class="lp-kicker lp-rv">As cartas</p>
           <h2 class="lp-h2 lp-rv">Onze categorias, em dois caminhos.</h2>
           <p class="lp-lead lp-rv">No caminho Casal, conversa, diversão e carinho. No caminho Fé e Família, cartas para agradecer, perdoar e planejar juntos. Vocês escolhem as que combinam com o momento.</p>
@@ -223,7 +325,7 @@
         </section>
 
         <!-- Princípios -->
-        <section class="lp-sec">
+        <section class="lp-sec" id="lpPr">
           <p class="lp-kicker lp-rv">Nossos princípios</p>
           <h2 class="lp-h2 lp-rv">Feito para vocês se sentirem à vontade.</h2>
           <p class="lp-lead lp-rv">O jogo existe para aproximar, nunca para pressionar. Por isso, a decisão é sempre de vocês.</p>
@@ -234,6 +336,17 @@
             <article class="lp-p lp-rv"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 11 2 2 4-4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><h3>Para casais adultos</h3><p>O Ponto a Dois é exclusivo para maiores de 18 anos.</p></article>
           </div>
         </section>
+
+        <footer class="lp-footer">
+          <div class="lp-footer-top"><div><b>Ponto a Dois</b><p>Descubram novas formas de se conectar, juntos.</p></div><button type="button" class="lp-footer-cta" data-goto="inicio">Começar Jogo</button></div>
+          <div class="lp-footer-cols">
+            <div><h4>Jogar</h4><button type="button" data-goto="signup">Criar conta</button><button type="button" data-goto="login">Entrar</button></div>
+            <div><h4>Saiba mais</h4><a href="#lpxGoal">Objetivo</a><a href="#lpxHow">Como funciona</a><a href="#lpxCats">Cartas</a></div>
+            <div><h4>Siga</h4><a class="lp-ig" href="https://instagram.com/pontoadois" target="_blank" rel="noopener" aria-label="Instagram do Ponto a Dois"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></div>
+            <div><h4>Legal</h4><a href="termos.html">Termos de Uso</a><a href="privacidade.html">Política de Privacidade</a></div>
+          </div>
+          <p class="lp-footer-note">Conteúdo exclusivo para maiores de 18 anos.</p>
+        </footer>
 
         <p class="home-legal"><a href="termos.html">Termos de Uso</a><span aria-hidden="true">·</span><a href="privacidade.html">Política de Privacidade</a></p>
         <button class="btn btn--primary lp-sticky" id="lpSticky" data-goto="inicio" tabindex="-1" aria-hidden="true">Começar Jogo</button>
