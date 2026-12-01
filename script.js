@@ -303,7 +303,7 @@
   document.addEventListener("pad-prefs-change", () => renderSetup());
 
   // Fé e Família têm níveis próprios (profundidade da conversa), separados da intensidade do casal
-  const DEEP_CATS = ["fe", "familia"];
+  const DEEP_CATS = ["fe", "familia", "perdao"];
   const isDeep = (id) => DEEP_CATS.includes(id);
   const curTrack = () => (state.settings.track === "fe" ? "fe" : "casal");
   const inTrack = (id) => isDeep(id) === (curTrack() === "fe");
