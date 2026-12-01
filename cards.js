@@ -9,7 +9,7 @@
    Carta:
    {
      id:       "conexao-001"   (gerado automaticamente, estável)
-     cat:      "conexao" | "diversao" | "carinho" | "intimidade" | "posicoes" | "datas" | "fe" | "familia"
+     cat:      "conexao" | "diversao" | "carinho" | "intimidade" | "posicoes" | "datas" | "memorias" | "fe" | "familia" | "perdao"
      int:      "leve" | "picante" | "intenso"
      fmt:      formato (veja FORMATS)
      text:     texto principal (aceita {atual} e {outro} = nomes)
@@ -56,6 +56,12 @@
       icon: svg('<path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 14V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="M21.29 14.7a2.43 2.43 0 0 0-2.65-.52c-.3.12-.57.3-.8.53l-.34.34-.35-.34a2.43 2.43 0 0 0-2.65-.53c-.3.12-.56.3-.79.53-.95.94-1 2.53.2 3.74L17.5 22l3.6-3.55c1.2-1.21 1.14-2.8.19-3.74Z"/>'),
     },
     {
+      id: "memorias",
+      name: "Memórias",
+      sub: "Nossa história juntos",
+      icon: svg('<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>'),
+    },
+    {
       id: "fe",
       name: "Fé",
       sub: "Gratidão e oração",
@@ -66,6 +72,12 @@
       name: "Família e Futuro",
       sub: "Sonhos e planos",
       icon: svg('<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
+    },
+    {
+      id: "perdao",
+      name: "Perdão",
+      sub: "Graça e recomeço",
+      icon: svg('<path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/>'),
     },
     {
       id: "carinho",
@@ -104,6 +116,7 @@
     diversao: { leve: "Leve", picante: "Animado",  intenso: "Ousado" },
     fe:       { leve: "Leve", picante: "Profundo", intenso: "Muito profundo" },
     familia:  { leve: "Leve", picante: "Profundo", intenso: "Muito profundo" },
+    perdao:   { leve: "Leve", picante: "Profundo", intenso: "Muito profundo" },
   };
 
   /* ---------- Formatos ---------- */
