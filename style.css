@@ -3725,6 +3725,55 @@ html[data-theme="light"] { --soft-tint: rgba(251, 22, 105, 0.08); }
 }
 
 
+/* ===== Estilo macio: ícones das experiências + demais telas (celular) ===== */
+@media (max-width: 899px) {
+  .screen[data-screen="inicio"] .exp-ico, .screen[data-screen="inicio"] .exp-ico--night, .screen[data-screen="inicio"] .exp-ico.rt-ico { width: 68px; height: 68px; border-radius: 22px; background: rgba(22, 7, 19, 0.34); box-shadow: inset 0 0 0 1px rgba(255, 247, 255, 0.14); filter: none; }
+  .screen[data-screen="inicio"] .exp-ico svg { width: 50px; height: 50px; }
+  .screen[data-screen="inicio"] .exp-card--quick .exp-ico .ring { stroke: #fff7ff; stroke-width: 1.2; }
+  .screen[data-screen="inicio"] .exp-card--quick .exp-ico .dot { fill: #fff7ff; }
+  .screen[data-screen="inicio"] .exp-card--quick .exp-ico .halo { filter: drop-shadow(0 0 6px rgba(255, 247, 255, 0.55)); }
+  .screen[data-screen="inicio"] .free-panel { background: none; box-shadow: none; border: 0; padding: 0; border-radius: 0; }
+  .screen[data-screen="inicio"] .free-panel .st-tile.is-selected { background: rgba(251, 22, 105, 0.24); border-color: transparent; box-shadow: none; }
+  .screen[data-screen="inicio"] .free-panel .st-opt.is-on { border-color: transparent; }
+  .screen:is([data-screen="streak"],[data-screen="plano"],[data-screen="perfil"],[data-screen="prefs"],[data-screen="planos"]) .menu-row { background: var(--soft-card); border-color: transparent; border-radius: 26px; box-shadow: var(--soft-shadow); }
+  .screen:is([data-screen="streak"],[data-screen="plano"],[data-screen="perfil"],[data-screen="prefs"],[data-screen="planos"]) .app-card { background: var(--soft-card); border-color: transparent; border-radius: 26px; box-shadow: var(--soft-shadow); }
+  .screen:is([data-screen="streak"],[data-screen="plano"],[data-screen="perfil"],[data-screen="prefs"],[data-screen="planos"]) .plan-card:not(.plan-card--promo) { background: var(--soft-card); border-color: transparent; border-radius: 26px; box-shadow: var(--soft-shadow); }
+  .screen:is([data-screen="streak"],[data-screen="plano"],[data-screen="perfil"],[data-screen="prefs"],[data-screen="planos"]) .plan-opt:not(.is-selected) { background: var(--soft-card); border-color: transparent; border-radius: 26px; box-shadow: var(--soft-shadow); }
+  .screen:is([data-screen="streak"],[data-screen="plano"],[data-screen="perfil"],[data-screen="prefs"],[data-screen="planos"]) .sw-row { background: var(--soft-card); border-color: transparent; border-radius: 26px; box-shadow: var(--soft-shadow); }
+  .screen:is([data-screen="streak"],[data-screen="plano"],[data-screen="perfil"],[data-screen="prefs"],[data-screen="planos"]) .pf-det { background: var(--soft-card); border-color: transparent; border-radius: 26px; box-shadow: var(--soft-shadow); }
+  .screen:is([data-screen="streak"],[data-screen="plano"],[data-screen="perfil"],[data-screen="prefs"],[data-screen="planos"]) .bill-list li { background: var(--soft-card); border-color: transparent; border-radius: 26px; box-shadow: var(--soft-shadow); }
+  .screen:is([data-screen="streak"],[data-screen="plano"],[data-screen="perfil"],[data-screen="prefs"],[data-screen="planos"]) .oc-card { background: var(--soft-card); border-color: transparent; border-radius: 26px; box-shadow: var(--soft-shadow); }
+  .screen:is([data-screen="streak"],[data-screen="plano"],[data-screen="perfil"],[data-screen="prefs"],[data-screen="planos"]) .plan-card--promo { border-color: transparent; border-radius: 30px; box-shadow: 0 14px 30px rgba(251, 22, 105, 0.28); }
+  .screen:is([data-screen="streak"],[data-screen="plano"],[data-screen="perfil"],[data-screen="prefs"],[data-screen="planos"]) .plan-opt.is-selected { border-radius: 26px; border-width: 2px; box-shadow: var(--soft-shadow); }
+  .screen:is([data-screen="streak"],[data-screen="plano"],[data-screen="perfil"],[data-screen="prefs"],[data-screen="planos"]) .seg { background: var(--soft-tint); border-color: transparent; }
+  .screen:is([data-screen="streak"],[data-screen="plano"],[data-screen="perfil"],[data-screen="prefs"],[data-screen="planos"]) .menu-ico { background: var(--soft-tint); }
+  .screen:is([data-screen="streak"],[data-screen="plano"],[data-screen="perfil"],[data-screen="prefs"],[data-screen="planos"]) .plan-card-badge { background: var(--soft-tint); }
+}
+
+
+@media (max-width: 899px) {
+  .screen[data-screen="inicio"] .exp-reco { top: 14px; right: 14px; max-width: calc(100% - 110px); font-size: 0.66rem; line-height: 1.2; text-align: center; padding: 5px 10px; }
+}
+
+
+@media (max-width: 899px) {
+  .screen[data-screen="inicio"] .exp-row { scroll-padding-left: var(--sp-4); }
+  .screen[data-screen="inicio"] .exp-card--quick .exp-ico .bolt path { fill: #fff7ff; stroke: #fff7ff; }
+}
+
+
+@media (max-width: 899px) {
+  .screen:is([data-screen="streak"],[data-screen="perfil"]) .prof-head { background: var(--soft-card); border: 0; border-radius: 26px; box-shadow: var(--soft-shadow); }
+  .screen:is([data-screen="streak"],[data-screen="perfil"]) .streak-hero { background: linear-gradient(160deg, #fb1669, #c4104f); border: 0; border-radius: 30px; box-shadow: 0 14px 30px rgba(251, 22, 105, 0.28); color: #fff7ff; }
+  .screen:is([data-screen="streak"],[data-screen="perfil"]) .streak-hero p, .screen:is([data-screen="streak"],[data-screen="perfil"]) .streak-hero .streak-lbl { color: rgba(255, 247, 255, 0.9); }
+}
+
+
+@media (max-width: 899px) {
+  .screen[data-screen="streak"] .streak-hero .streak-flame { background: rgba(22, 7, 19, 0.34); border-radius: 30px; box-shadow: inset 0 0 0 1px rgba(255, 247, 255, 0.14); }
+}
+
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }
