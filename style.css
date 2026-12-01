@@ -4221,6 +4221,36 @@ html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-
 }
 
 
+@media (min-width: 900px) {
+  .lpx-panel { grid-template-columns: 1fr; gap: 0; padding: 40px 40px 40px 72px; }
+  .lpx-pl { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); column-gap: 48px; align-items: start; }
+  .lpx-pl h2 { grid-column: 1; margin: 0 0 8px; }
+  .lpx-pl > p { grid-column: 1; margin: 0; }
+  .lpx-rows { grid-column: 2; grid-row: 1 / span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+}
+
+
+@media (min-width: 900px) { .lpx-pl { grid-template-rows: auto auto 1fr; } .lpx-rows { grid-row: 1 / span 3; } }
+
+
+@media (min-width: 900px) {
+  .lpx-peek { grid-template-columns: repeat(3, 1fr); }
+  .lpx-pl .lpx-pk--heat { grid-column: 1; grid-row: 3; margin-top: 22px; align-self: stretch; }
+}
+@media (min-width: 900px) and (max-width: 1199px) { .lpx-peek { grid-template-columns: repeat(3, 1fr); } }
+
+
+@media (min-width: 900px) { .lpx-rows { align-self: stretch; grid-auto-rows: 1fr; } .lpx-rows li { padding: 18px 26px; } .lpx-rows strong { font-size: 1.15rem; } .lpx-rows small { font-size: .86rem; } }
+
+
+@media (min-width: 900px) {
+  .lpx-peek { grid-template-columns: repeat(4, 1fr); }
+  .lpx-pl { grid-template-rows: none; }
+  .lpx-rows { grid-row: 1 / span 2; align-self: start; grid-auto-rows: auto; }
+}
+@media (min-width: 900px) and (max-width: 1199px) { .lpx-peek { grid-template-columns: repeat(2, 1fr); } }
+
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }
