@@ -26,36 +26,60 @@
   let editing = null;  // id da roleta em edição, ou null para nova
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const views = ["#rtPlay", "#rtForm"];
-  function show(v, title) {
+  const views = ["#rtPlay", "#rtPick", "#rtForm"];
+  function show(v) {
     views.forEach((s) => { const e = $(s); if (e) e.hidden = s !== v; });
-    $("#rtTitle").textContent = title || "Roleta";
-    window.scrollTo(0, 0);
+    document.querySelectorAll("[data-rt-tab]").forEach((t) => {
+      const on = (t.dataset.rtTab === "play") === (v === "#rtPlay");
+      t.classList.toggle("is-on", on); t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    const sc = document.querySelector('.screen[data-screen="roleta"]'); if (sc) sc.scrollTop = 0;
   }
 
-  function chips() {
-    const all = PRESETS.map((r) => ({ r, m: false })).concat(mine.map((r) => ({ r, m: true })));
-    $("#rtChips").innerHTML = all.map(({ r, m }) => `<button type="button" role="tab" class="rt-chip${cur && cur.id === r.id ? " is-on" : ""}" data-id="${esc(r.id)}" data-mine="${m ? 1 : 0}" aria-selected="${cur && cur.id === r.id}">${esc(r.name)}</button>`).join("") + '<button type="button" class="rt-chip rt-chip--add" id="rtNew">+ Criar</button>';
-    const on = $("#rtChips .is-on"); if (on && on.scrollIntoView) on.scrollIntoView({ inline: "center", block: "nearest" });
+  function renderPick() {
+    const dot = (r) => {
+      const k = Math.min(r.opts.length, 8), s = 360 / k;
+      const stops = Array.from({ length: k }, (_, i) => `${COLORS[i % COLORS.length]} ${(i * s).toFixed(1)}deg ${((i + 1) * s).toFixed(1)}deg`).join(",");
+      return `<i class="rt-dot" style="background:conic-gradient(${stops})"></i>`;
+    };
+    const card = (r, m) =>
+      `<button type="button" class="rt-pick${cur && cur.id === r.id ? " is-on" : ""}" data-id="${esc(r.id)}" data-mine="${m ? 1 : 0}">${dot(r)}<b>${esc(r.name)}</b><small>${r.opts.length} opções${r.tag === "Picante" ? " · Picante" : ""}</small></button>`;
+    $("#rtPresets").innerHTML = PRESETS.map((r) => card(r, false)).join("");
+    $("#rtMine").innerHTML = mine.length ? mine.map((r) => card(r, true)).join("") : '<p class="rt-empty">Ainda não há roletas suas. Criem a primeira!</p>';
   }
 
   function wheel() {
-    const o = cur.opts, n = o.length, seg = 360 / n, R = 96;
-    const pt = (a) => { const r = ((a - 90) * Math.PI) / 180; return [100 + R * Math.cos(r), 100 + R * Math.sin(r)]; };
-    let out = "";
+    const o = cur.opts, n = o.length, seg = 360 / n, R = 87;
+    const pt = (a, r) => { const t = ((a - 90) * Math.PI) / 180; return [100 + r * Math.cos(t), 100 + r * Math.sin(t)]; };
+    let slices = "";
     o.forEach((t, i) => {
-      const [x1, y1] = pt(i * seg), [x2, y2] = pt((i + 1) * seg);
-      const c = COLORS[i % COLORS.length];
-      const fill = n > 1 && i === n - 1 && n % COLORS.length === 1 ? COLORS[2] : c;
-      const dark = LIGHT[fill] ? "#450221" : "#FFF7FF";
-      const mid = (i + 0.5) * seg;
-      const label = t.length > 14 ? t.slice(0, 13) + "…" : t;
-      const fs = n <= 6 ? 8.2 : 7.2;
-      out += `<path d="M100 100 L${x1.toFixed(2)} ${y1.toFixed(2)} A${R} ${R} 0 ${seg > 180 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}Z" fill="${fill}" stroke="#160713" stroke-width="1"/>` +
-        `<text transform="rotate(${(mid - 90).toFixed(2)} 100 100)" x="179" y="100" text-anchor="end" dominant-baseline="central" font-size="${fs}" font-weight="600" fill="${dark}" font-family="Poppins, system-ui, sans-serif">${esc(label)}</text>`;
+      const [x1, y1] = pt(i * seg, R), [x2, y2] = pt((i + 1) * seg, R);
+      let fill = COLORS[i % COLORS.length];
+      if (i === n - 1 && n > 1 && n % COLORS.length === 1) fill = COLORS[2];
+      const ink = LIGHT[fill] ? "#450221" : "#FFF7FF";
+      const label = t.length > 11 ? t.slice(0, 10) + "…" : t;
+      const fs = n <= 6 ? 7.8 : 7;
+      slices += `<path d="M100 100 L${x1.toFixed(2)} ${y1.toFixed(2)} A${R} ${R} 0 ${seg > 180 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}Z" fill="${fill}" stroke="#FFF7FF" stroke-opacity=".35" stroke-width=".8"/>` +
+        `<text transform="rotate(${((i + 0.5) * seg - 90).toFixed(2)} 100 100)" x="168" y="100" text-anchor="end" dominant-baseline="central" font-size="${fs}" font-weight="700" fill="${ink}" font-family="Poppins, system-ui, sans-serif">${esc(label)}</text>`;
     });
-    out += '<circle cx="100" cy="100" r="9" fill="#160713" stroke="#FFF7FF" stroke-width="2"/>';
-    $("#rtWheel").innerHTML = `<g id="rtSpinG" style="transform-origin:100px 100px;transform:rotate(${rot}deg)">${out}</g>`;
+    let bulbs = "";
+    for (let k = 0; k < 20; k++) {
+      const [bx, by] = pt(k * 18, 94.5);
+      bulbs += `<circle class="rt-bulb rt-bulb--${k % 2}" cx="${bx.toFixed(2)}" cy="${by.toFixed(2)}" r="2.3"/>`;
+    }
+    $("#rtWheel").innerHTML =
+      '<defs><linearGradient id="rtRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF7FF"/><stop offset="1" stop-color="#FF80BD"/></linearGradient>' +
+      '<radialGradient id="rtGloss" cx=".32" cy=".25" r=".8"><stop offset="0" stop-color="#FFF7FF" stop-opacity=".28"/><stop offset=".5" stop-color="#FFF7FF" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="rtHubG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6FA8"/><stop offset="1" stop-color="#FB1669"/></linearGradient>' +
+      '<linearGradient id="rtPinG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6FA8"/><stop offset="1" stop-color="#D90F57"/></linearGradient></defs>' +
+      '<circle cx="100" cy="100" r="99" fill="url(#rtRim)"/><circle cx="100" cy="100" r="89.5" fill="#450221"/>' + bulbs +
+      `<g id="rtSpinG" style="transform-box:fill-box;transform-origin:center;transform:rotate(${rot}deg)">${slices}</g>` +
+      '<circle cx="100" cy="100" r="87" fill="url(#rtGloss)" pointer-events="none"/>' +
+      '<g id="rtHub" style="cursor:pointer"><circle cx="100" cy="100" r="20" fill="#FFF7FF"/><circle cx="100" cy="100" r="16" fill="url(#rtHubG)"/>' +
+      '<path d="M93.5 100a6.5 6.5 0 0 1 11.2-4.5M106.5 100a6.5 6.5 0 0 1-11.2 4.5M104.9 92.6v3.3h-3.3M95.1 107.4v-3.3h3.3" fill="none" stroke="#FFF7FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+      '<path d="M100 20 88 0Q100-9 112 0Z" fill="url(#rtPinG)" stroke="#FFF7FF" stroke-width="2" stroke-linejoin="round"/><circle cx="100" cy="2.5" r="2.6" fill="#FFF7FF" fill-opacity=".85"/>';
+    const hub = $("#rtHub"); if (hub) hub.addEventListener("click", spin);
+    const head = $("#rtSub"); if (head) head.textContent = `${cur.name} · ${n} opções`;
   }
 
   function open(r, isMine) {
@@ -66,8 +90,7 @@
     $("#rtTools").hidden = !cur.mine;
     $("#rtSpin").textContent = "Girar";
     try { localStorage.setItem(KEY + "-last", cur.id); } catch { /* ignore */ }
-    chips();
-    show("#rtPlay", "Roleta");
+    show("#rtPlay");
   }
 
   function spin() {
@@ -82,10 +105,12 @@
     const delta = ((desired - (rot % 360) + 360) % 360) + 360 * (reduce() ? 1 : 5);
     rot += delta;
     const g = $("#rtSpinG");
+    $("#rtWheel").classList.add("is-spin");
     g.style.transition = reduce() ? "transform .6s ease-out" : "transform 4.2s cubic-bezier(.12,.6,.1,1)";
     g.style.transform = `rotate(${rot}deg)`;
     const done = () => {
       spinning = false;
+      $("#rtWheel").classList.remove("is-spin");
       $("#rtSpin").disabled = false;
       $("#rtSpin").textContent = "Girar de novo";
       $("#rtResult").innerHTML = `<span class="rt-win">${esc(cur.opts[idx])}</span>`;
@@ -105,19 +130,23 @@
     $("#rtName").value = r ? r.name : "";
     const base = r ? r.opts : ["", "", ""];
     $("#rtOpts").innerHTML = base.map(optRow).join("");
-    show("#rtForm", r ? "Editar roleta" : "Nova roleta");
+    show("#rtForm");
   }
   function toast(m) { if (window.EntreNosApp && window.EntreNosApp.showToast) window.EntreNosApp.showToast(m); }
 
   function bind() {
     $("#rtOpen").addEventListener("click", () => window.EntreNosApp.goTo("roleta"));
     $("#rtBack").addEventListener("click", () => {
-      if (!$("#rtForm").hidden) { show("#rtPlay", "Roleta"); return; }
+      if (!$("#rtForm").hidden) { renderPick(); show("#rtPick"); return; }
       window.EntreNosApp.goTo("inicio");
     });
-    $("#rtChips").addEventListener("click", (e) => {
+    document.querySelectorAll("[data-rt-tab]").forEach((t) => t.addEventListener("click", () => {
+      if (spinning) return;
+      if (t.dataset.rtTab === "play") { if (cur) show("#rtPlay"); } else { renderPick(); show("#rtPick"); }
+    }));
+    $("#rtPick").addEventListener("click", (e) => {
       if (e.target.closest("#rtNew")) { openForm(null); return; }
-      const b = e.target.closest(".rt-chip"); if (!b || spinning) return;
+      const b = e.target.closest(".rt-pick"); if (!b) return;
       const isMine = b.dataset.mine === "1";
       const r = (isMine ? mine : PRESETS).find((x) => x.id === b.dataset.id);
       if (r) open(r, isMine);
