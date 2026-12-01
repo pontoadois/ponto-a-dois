@@ -4667,6 +4667,17 @@ section[data-screen="plano"] .app.app--narrow { display: block; max-width: 1120p
 @media (min-width: 900px) { .screen--app[data-screen="roleta"]:not(.screen--plans) { padding-left: 32px; padding-right: 32px; } }
 
 
+/* Roleta no computador e notebook: tudo cabe na tela, sem rolagem, com margem */
+@media (min-width: 900px) {
+  .screen--app[data-screen="roleta"]:not(.screen--plans) { padding-top: 16px; padding-bottom: 16px; }
+  .screen[data-screen="roleta"] .rt-top { padding: 14px 20px 36px; }
+  .screen[data-screen="roleta"] .rt-panel { min-height: 0; padding-bottom: 16px; }
+  .screen[data-screen="roleta"] .rt-tab { min-height: 46px; }
+  .screen[data-screen="roleta"] .rt-tab.is-on { min-height: 50px; margin-top: 8px; padding-top: 0; }
+  .screen[data-screen="roleta"] .rt-stage { width: min(400px, calc((100dvh - 495px) * 0.95)); min-width: 180px; }
+}
+
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }
