@@ -616,22 +616,35 @@
 
       <!-- ============ APP: ROLETA ============ -->
       <section class="screen screen--app" data-screen="roleta">
-        <div class="app app--narrow">
-          <div class="app-bar"><button type="button" class="icon-btn" id="rtBack" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7 M19 12H5"/></svg></button><h1 class="app-title" id="rtTitle">Roleta</h1></div>
+        <div class="app app--narrow rt-app">
+          <div class="rt-top"><button type="button" class="icon-btn" id="rtBack" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7 M19 12H5"/></svg></button><h1 class="app-title" id="rtTitle">Roleta</h1></div>
+          <div class="rt-panel">
+            <div class="rt-tabs" role="tablist" aria-label="Roleta">
+              <button type="button" role="tab" class="rt-tab is-on" data-rt-tab="play">Girar</button>
+              <button type="button" role="tab" class="rt-tab" data-rt-tab="pick">Roletas</button>
+            </div>
 
-          <div id="rtPlay">
-            <div class="rt-chips" id="rtChips" role="tablist" aria-label="Roletas"></div>
-            <div class="rt-stage">
-              <div class="rt-pointer" aria-hidden="true"></div>
-              <svg class="rt-wheel" id="rtWheel" viewBox="0 0 200 200" role="img" aria-label="Roleta"></svg>
+            <div id="rtPlay">
+              <div class="rt-head"><h2 class="rt-title">Gire a roleta</h2><p class="rt-sub" id="rtSub"></p></div>
+              <div class="rt-stage">
+                <svg class="rt-wheel" id="rtWheel" viewBox="0 -10 200 210" role="img" aria-label="Roleta"></svg>
+              </div>
+              <div class="rt-result" id="rtResult" aria-live="polite"></div>
+              <button type="button" class="btn btn--primary btn--lg btn--block" id="rtSpin">Girar</button>
+              <div class="rt-tools" id="rtTools" hidden>
+                <button type="button" class="btn btn--ghost" id="rtEdit">Editar</button>
+                <button type="button" class="btn btn--ghost" id="rtDel">Apagar</button>
+              </div>
             </div>
-            <div class="rt-result" id="rtResult" aria-live="polite"></div>
-            <button type="button" class="btn btn--primary btn--lg btn--block" id="rtSpin">Girar</button>
-            <div class="rt-tools" id="rtTools" hidden>
-              <button type="button" class="btn btn--ghost" id="rtEdit">Editar</button>
-              <button type="button" class="btn btn--ghost" id="rtDel">Apagar</button>
+
+            <div id="rtPick" hidden>
+              <div class="rt-head"><h2 class="rt-title">Escolha a roleta</h2><p class="rt-sub">Prontas ou criadas por vocês</p></div>
+              <h3 class="pf-h">Prontas</h3>
+              <div class="rt-grid" id="rtPresets"></div>
+              <h3 class="pf-h">Minhas roletas</h3>
+              <div class="rt-grid" id="rtMine"></div>
+              <button type="button" class="btn btn--primary btn--lg btn--block" id="rtNew">Criar minha roleta</button>
             </div>
-          </div>
 
           <form id="rtForm" hidden>
             <label class="st-label" for="rtName">Nome da roleta</label>
@@ -641,6 +654,7 @@
             <button type="button" class="btn btn--ghost btn--block" id="rtAdd">Adicionar opção</button>
             <button type="submit" class="btn btn--primary btn--lg btn--block">Salvar roleta</button>
           </form>
+          </div>
         </div>
       </section>
 
