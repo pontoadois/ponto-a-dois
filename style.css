@@ -3656,6 +3656,27 @@ html[data-theme="light"] { --rt-panel: #ffffff; }
 #rtPick[hidden] { display: none; }
 
 
+/* Roleta: abas em faixa, como na referência (ajuste) */
+.rt-top { border-radius: 0; padding-bottom: 58px; }
+.rt-panel { margin-top: -30px; padding-top: 10px; border-radius: 28px 28px 0 0; gap: 14px; }
+.rt-tabs { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 6px; margin: 0 0 4px; padding: 0; }
+.rt-tab, .rt-tab.is-on { min-height: 46px; margin: 0; padding: 0 12px; border-radius: 16px; box-shadow: none; transform: none; }
+.rt-tab { background: transparent; color: var(--muted); font-weight: 500; }
+.rt-tab.is-on { background: #fb1669; color: #fff7ff; font-weight: 600; }
+@media (min-width: 900px) {
+  .rt-top { margin: 0; border-radius: 30px 30px 0 0; }
+  .rt-panel { margin: -30px 0 0; }
+}
+
+
+/* Roleta: o painel vai até o fim da tela (sem duas cores embaixo) */
+.screen--app[data-screen="roleta"] { padding-bottom: 0; }
+.rt-panel { padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); flex: 1 0 auto; }
+@media (min-width: 900px) {
+  .rt-panel { padding-bottom: 28px; border-radius: 30px; margin-bottom: 32px; }
+}
+
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }
