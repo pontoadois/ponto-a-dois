@@ -3891,6 +3891,20 @@ html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-
 }
 
 
+.pm-active { background: linear-gradient(155deg, #fb1669 0%, #e0135f 55%, #b30e4a 100%); border: 2px solid #fff7ff; box-shadow: 0 14px 30px rgba(251,22,105,.34); }
+.pm-active-ico { background: rgba(22,7,19,.34); }
+
+
+.pm-active-ico { background: #fff7ff; box-shadow: 0 6px 16px rgba(22,7,19,.25); }
+.pm-active-ico svg { width: 46px; height: 46px; }
+
+
+.pm-active-ico { background: #160713; box-shadow: 0 6px 16px rgba(22,7,19,.3); }
+
+
+.pm-active-ico { background: #450221; box-shadow: inset 0 0 0 1px rgba(255,247,255,.2), 0 6px 16px rgba(22,7,19,.3); }
+
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }
