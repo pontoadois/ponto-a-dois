@@ -1071,13 +1071,28 @@
     const ev = await auth().getBillingEvents();
     box.hidden = !ev.length;
     if (!ev.length) return;
-    $("#planHistoryList").innerHTML = ev.map((e) => {
+    $("#planHistoryList").innerHTML = ev.map((e, i) => {
       const [title, sub] = BILL_KIND[e.kind] || [e.kind, ""];
-      const when = new Date(e.created_at).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
-      const amt = e.amount_cents ? `<b class="bill-amt${e.kind === "refund" ? " is-refund" : ""}">${e.kind === "refund" ? "−" : ""}${money(e.amount_cents)}</b>` : "";
-      return `<li class="bill-item"><div class="bill-main"><b>${title}</b>${e.plan ? `<span>${BILL_PLAN[e.plan] || ""}</span>` : ""}${sub ? `<small>${sub}</small>` : ""}<small>${when}${e.reference ? ` · Protocolo ${esc(e.reference)}` : ""}</small></div>${amt}</li>`;
+      const d = new Date(e.created_at);
+      const day = d.toLocaleDateString("pt-BR");
+      const when = d.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      const refund = e.kind === "refund";
+      const amt = e.amount_cents ? `<b class="bill-amt${refund ? " is-refund" : ""}">${refund ? "−" : ""}${money(e.amount_cents)}</b>` : "";
+      const ico = refund ? "refund" : e.kind === "cancel_scheduled" || e.kind === "ended" ? "x" : "check";
+      const planTxt = e.plan ? (BILL_PLAN[e.plan] || "") : "";
+      return `<li class="bill-item"><button type="button" class="bill-head" aria-expanded="false" aria-controls="bill-${i}"><span class="bill-ico bill-ico--${ico}"></span><span class="bill-main"><b>${title}</b><small>${planTxt ? planTxt + " · " : ""}${day}</small></span>${amt}<span class="bill-chev" aria-hidden="true"></span></button>` +
+        `<div class="bill-body" id="bill-${i}" hidden>${sub ? `<p>${sub}</p>` : ""}<small>${when}${e.reference ? ` · Protocolo ${esc(e.reference)}` : ""}</small></div></li>`;
     }).join("");
   }
+
+  document.addEventListener("click", (ev) => {
+    const hd = ev.target.closest && ev.target.closest(".bill-head");
+    if (!hd) return;
+    const body = hd.parentElement.querySelector(".bill-body");
+    const open = hd.getAttribute("aria-expanded") !== "true";
+    hd.setAttribute("aria-expanded", open ? "true" : "false");
+    if (body) body.hidden = !open;
+  });
 
   function renderPlano() {
     renderHistory();
@@ -1087,9 +1102,17 @@
     const badge = $("#myPlanBadge");
     badge.textContent = paid ? (plan.cancels ? "Cancelada" : "Ativa") : "R$ 0";
     badge.classList.toggle("is-ok", paid && !plan.cancels);
-    $("#myPlanFeat").innerHTML = (paid ? PAID_FEAT : FREE_FEAT)
-      .map(([on, t]) => `<li class="${on === 1 ? "is-on" : "is-off"}">${svg(on === 1 ? "check" : on === 2 ? "info" : "lock", 18, 2.2)}<span>${t}</span></li>`).join("");
-    $("#myPlanPromoFeat").innerHTML = PAID_FEAT.map(([, t]) => `<li class="is-on">${svg("check", 18, 2.2)}<span>${t}</span></li>`).join("");
+    const feat = paid ? PAID_FEAT : FREE_FEAT;
+    const nOn = feat.filter(([on]) => on === 1).length;
+    $("#myPlanFeat").innerHTML = feat.map(([on, t]) => on === 1
+      ? `<li class="pl-row is-on"><span class="pl-badge">${svg("check", 20, 2.4)}</span><span class="pl-t"><b>${t}</b><small>${paid ? "Incluso no Premium" : "Liberado no plano gratuito"}</small></span><span class="pl-ok">${svg("check", 16, 3)}</span></li>`
+      : `<li class="pl-row"><span class="pl-badge pl-badge--lock">${svg("lock", 20, 2)}</span><span class="pl-t"><b>${t}</b><small>Premium</small></span><span class="pl-tag">Premium</span></li>`).join("");
+    const pct = Math.round((nOn / feat.length) * 100);
+    $("#myPlanProg").style.width = pct + "%";
+    $("#myPlanProgTxt").textContent = `${nOn} de ${feat.length} benefícios liberados`;
+    $("#myPlanProgPct").textContent = pct + "%";
+    $("#myPlanUpgrade").hidden = paid;
+    $("#myPlanPromoFeat").innerHTML = PAID_FEAT.map(([, t]) => `<li>${t}</li>`).join("");
     $("#myPlanFree").hidden = paid;
     $("#myPlanActions").hidden = !paid;
     const info = $("#myPlanInfo");
