@@ -851,29 +851,43 @@
       <section class="screen screen--app" data-screen="plano">
         <div class="app app--narrow">
           <div class="app-bar"><button type="button" class="icon-btn" data-goto="perfil" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7 M19 12H5"/></svg></button><h1 class="app-title">Meu plano</h1></div>
-          <div class="plan-card" id="myPlanCard">
-            <div class="plan-card-top"><div><span class="plan-card-lbl">Plano atual</span><h2 class="plan-card-name" id="myPlanName">Gratuito</h2></div><span class="plan-card-badge" id="myPlanBadge">R$ 0</span></div>
-            <ul class="plan-feat" id="myPlanFeat"></ul>
+          <div class="pl-grid">
+          <div class="pl-col">
+            <section class="pl-hero" id="myPlanCard">
+              <div class="pl-hero-top"><span class="pl-chip">Plano atual</span><span class="pl-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg></span></div>
+              <h2 class="pl-name" id="myPlanName">Gratuito</h2>
+              <div class="pl-price"><span id="myPlanBadge">R$ 0</span></div>
+              <div class="pl-prog"><i id="myPlanProg"></i></div>
+              <div class="pl-prog-lbl"><span id="myPlanProgTxt"></span><b id="myPlanProgPct"></b></div>
+              <button type="button" class="pl-btn pl-btn--dark" id="myPlanUpgrade" data-goto="planos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 18h19l-2-11-5.5 5L12 5l-2 7-5.5-5z"/></svg>Liberar tudo com o Premium</button>
+            </section>
+            <h2 class="pl-h">O que está incluso</h2>
+            <ul class="pl-list" id="myPlanFeat"></ul>
           </div>
-          <div class="plan-card plan-card--info" id="myPlanInfo" hidden></div>
-          <div class="plan-card plan-card--promo" id="myPlanFree">
-            <div class="plan-card-top"><div><span class="plan-card-lbl">Fundadores · primeiras 100 vagas</span><h2 class="plan-card-name">Premium</h2></div><span class="plan-card-badge">R$ 14,90/mês</span></div>
-            <ul class="plan-feat" id="myPlanPromoFeat"></ul>
-            <p class="plan-card-note">R$ 49,90 por ano para os Fundadores, com preço travado nas renovações, ou R$ 14,90 por mês. Cada pessoa do casal assina o seu.</p>
-            <button type="button" class="btn btn--primary btn--lg btn--block" data-goto="planos">Seja Premium</button>
+          <div class="pl-col">
+            <section class="pl-offer" id="myPlanFree">
+              <span class="pl-chip pl-chip--pink">Fundadores · primeiras 100 vagas</span>
+              <h2 class="pl-offer-name">Premium</h2>
+              <div class="pl-offer-price"><b>R$ 14,90</b><span>/mês</span></div>
+              <p class="pl-offer-note">Ou R$ 49,90 por ano para os Fundadores, com preço travado nas renovações. Cada pessoa do casal assina o seu.</p>
+              <ul class="pl-feats" id="myPlanPromoFeat"></ul>
+              <button type="button" class="pl-btn pl-btn--pink" data-goto="planos">Seja Premium <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>
+            </section>
+            <div class="plan-card plan-card--info pl-info" id="myPlanInfo" hidden></div>
+            <div class="menu-group" id="myPlanActions" hidden>
+              <span class="menu-label">Assinatura</span>
+              <button class="menu-row" type="button" data-portal><span class="menu-txt"><span>Trocar cartão</span><small></small></span></button>
+              <button class="menu-row" type="button" data-portal><span class="menu-txt"><span>Ver recibos</span><small></small></span></button>
+              <button class="menu-row menu-row--danger" type="button" id="planRefundRow" data-open-modal="refund" hidden><span class="menu-txt"><span>Cancelar e receber o dinheiro de volta</span><small>Você tem até 7 dias corridos após o pagamento</small></span></button>
+              <button class="menu-row menu-row--danger" type="button" id="planCancelRow"><span class="menu-txt"><span id="planCancelLbl">Cancelar assinatura</span><small></small></span></button>
+            </div>
+            <div class="menu-group bill-hist" id="planHistory" hidden>
+              <h2 class="pl-h">Histórico</h2>
+              <ul class="bill-list" id="planHistoryList"></ul>
+              <p class="bill-note">Guarde o protocolo se precisar falar com o suporte sobre uma cobrança ou um reembolso.</p>
+            </div>
           </div>
-          <div class="menu-group" id="myPlanActions" hidden>
-            <span class="menu-label">Assinatura</span>
-            <button class="menu-row" type="button" data-portal><span class="menu-txt"><span>Trocar cartão</span><small></small></span></button>
-            <button class="menu-row" type="button" data-portal><span class="menu-txt"><span>Ver recibos</span><small></small></span></button>
-            <button class="menu-row menu-row--danger" type="button" id="planRefundRow" data-open-modal="refund" hidden><span class="menu-txt"><span>Cancelar e receber o dinheiro de volta</span><small>Você tem até 7 dias corridos após o pagamento</small></span></button>
-            <button class="menu-row menu-row--danger" type="button" id="planCancelRow"><span class="menu-txt"><span id="planCancelLbl">Cancelar assinatura</span><small></small></span></button>
-          </div>
-          <div class="menu-group bill-hist" id="planHistory" hidden>
-            <span class="menu-label">Histórico</span>
-            <ul class="bill-list" id="planHistoryList"></ul>
-            <p class="bill-note">Guarde o protocolo se precisar falar com o suporte sobre uma cobrança ou um reembolso.</p>
-          </div>
+        </div>
         </div>
       </section>
 
