@@ -4820,6 +4820,20 @@ section[data-screen="plano"] .app.app--narrow { display: block; max-width: 1120p
 .screen[data-screen="roleta"] .rt-pick .st-crown { position: absolute; top: 14px; right: 14px; color: #fb1669; display: flex; }
 
 
+/* Jogos do dia (Desafio do casal e Cantada do dia) */
+.day-h { margin-top: var(--sp-4); }
+.exp-row--day { margin-top: 4px; }
+.exp-card--desafio { background: linear-gradient(160deg, #6d0a37, #3a0420); }
+.exp-card--cantada { background: linear-gradient(160deg, #ff5c9c, #fb1669); }
+.day-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+.exp-card--desafio .exp-btn { margin-top: auto; }
+.screen[data-screen="inicio"] .exp-row.exp-row--day .exp-card { min-height: 190px; }
+@media screen and (min-width: 900px) { .screen[data-screen="inicio"] .exp-row.exp-row--day { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+
+.exp-card--cantada .exp-eyebrow, .exp-card--desafio .exp-eyebrow { color: #fff7ff; opacity: .85; }
+
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }
