@@ -43,7 +43,7 @@
       return `<i class="rt-dot" style="background:conic-gradient(${stops})"></i>`;
     };
     const card = (r, m) =>
-      `<button type="button" class="rt-pick${cur && cur.id === r.id ? " is-on" : ""}" data-id="${esc(r.id)}" data-mine="${m ? 1 : 0}">${dot(r)}<b>${esc(r.name)}</b><small>${r.opts.length} opções${r.tag === "Picante" ? " · Picante" : ""}</small></button>`;
+      `<button type="button" class="rt-pick${cur && cur.id === r.id ? " is-on" : ""}" data-id="${esc(r.id)}" data-mine="${m ? 1 : 0}"><span class="st-ck" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>${dot(r)}<b>${esc(r.name)}</b><small>${r.opts.length} opções${r.tag === "Picante" ? " · Picante" : ""}</small></button>`;
     $("#rtPresets").innerHTML = PRESETS.map((r) => card(r, false)).join("");
     $("#rtMine").innerHTML = mine.length ? mine.map((r) => card(r, true)).join("") : '<p class="rt-empty">Ainda não há roletas suas. Criem a primeira!</p>';
   }
