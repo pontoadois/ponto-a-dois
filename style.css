@@ -3951,7 +3951,8 @@ html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-
 @media (min-width: 900px) {
   .screen[data-screen="inicio"] .exp-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; overflow: visible; margin: 0; padding: 6px 0 12px; scroll-snap-type: none; }
   .screen[data-screen="inicio"] .exp-row:has(.exp-card--quick[hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .screen[data-screen="inicio"] .exp-card { flex: none; min-height: 270px; }
+  .screen[data-screen="inicio"] .exp-card { flex: none; min-height: 0; }
+  .screen[data-screen="inicio"] .exp-top { justify-content: flex-start; gap: 12px; }
   .appnav-item[aria-current="page"] { background: rgba(57,9,31,0.69); border-color: transparent; border-radius: 16px; }
   .appnav-item[aria-current="page"]::before { display: none; }
   .appnav-item[aria-current="page"] svg { background: none; margin: 0; padding: 0; width: 24px; height: 24px; border-radius: 0; }
