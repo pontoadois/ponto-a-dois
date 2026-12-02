@@ -4775,6 +4775,18 @@ section[data-screen="plano"] .app.app--narrow { display: block; max-width: 1120p
 .screen[data-screen="roleta"] .rt-top-mark { display: none; }
 
 
+/* Pagina inicial: sem "elastico" do iPhone mostrando fundo escuro atras do topo claro */
+.screen--home { overscroll-behavior-y: none; background: linear-gradient(to bottom, #fff7ff 0, #fff7ff 50%, #160713 50%, #160713 100%); }
+
+
+/* Celular e tablet: sem a barra rosa com a marca no topo; botao fixo Comecar Jogo com altura normal */
+@media (max-width: 899px) {
+  .screen--home .lp-nav { display: none; }
+  .screen--home .lp-hero { padding-top: max(36px, calc(env(safe-area-inset-top, 0px) + 20px)); }
+}
+.lp-sticky.btn { min-height: 56px; padding: 0 28px; font-size: 1rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: #fb1669; color: #fff7ff; border: 0; box-shadow: 0 14px 30px rgba(251,22,105,.35); }
+
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }
