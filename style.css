@@ -4854,8 +4854,8 @@ section[data-screen="plano"] .app.app--narrow { display: block; max-width: 1120p
 .cant-bub { position: relative; padding: 18px 20px; border-radius: 24px 24px 24px 6px; background: #fb1669; color: #fff7ff; font-size: 1.15rem; line-height: 1.4; font-weight: 600; animation: cantPop .4s cubic-bezier(.2, 1.2, .4, 1); }
 @keyframes cantPop { from { opacity: 0; transform: scale(.9) translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cant-bub { animation: none; } }
-.screen[data-screen="inicio"] .exp-ico.cant-ico { width: 46px; height: 46px; border-radius: 14px; }
-.screen[data-screen="inicio"] .exp-ico.cant-ico svg { width: 32px; height: 32px; }
+.screen[data-screen="inicio"] .exp-ico.cant-ico { width: 56px; height: 56px; border-radius: 18px; background: linear-gradient(155deg, #450221, #160713); border: 1px solid rgba(251, 22, 105, 0.35); box-shadow: none; }
+.screen[data-screen="inicio"] .exp-ico.cant-ico svg { width: 38px; height: 38px; }
 @media (min-width: 900px) { .cant-card { grid-template-columns: auto 1fr; } .cant-body { grid-column: 1 / -1; } .cant-btns { grid-template-columns: repeat(2, 150px); justify-content: start; } .cant-btns--1 { grid-template-columns: 200px; } .cant-btns--3 { grid-template-columns: repeat(3, 150px); } }
 
 
