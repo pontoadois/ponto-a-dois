@@ -4800,7 +4800,6 @@ section[data-screen="plano"] .app.app--narrow { display: block; max-width: 1120p
 .st-tile.is-soon > :not(.soon-ov):not(.st-check) { opacity: .28; }
 .st-tile.is-soon .st-check { display: none; }
 .soon-ov { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; pointer-events: none; }
-.soon-ov::before { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M-5 -5L105 105M105 -5L-5 105' stroke='%23fb1669' stroke-opacity='.4' stroke-width='6' stroke-linecap='round' stroke-dasharray='9 6' vector-effect='non-scaling-stroke' fill='none'/%3E%3C/svg%3E") center/100% 100% no-repeat; }
 .soon-lock { position: relative; display: grid; color: #ff5c96; filter: drop-shadow(0 0 8px rgba(251,22,105,.75)); }
 .soon-ov b { position: relative; font-size: 1rem; font-weight: 700; color: #fff7ff; }
 .st-opt.is-locked { opacity: .78; }
@@ -4903,6 +4902,28 @@ section[data-screen="plano"] .app.app--narrow { display: block; max-width: 1120p
 
 
 .screen[data-screen="inicio"] .cant-card, .screen[data-screen="inicio"] .secret-card, .screen[data-screen="inicio"] .peek-btn, .screen[data-screen="inicio"] .pm-banner { margin-top: 0; margin-bottom: 0; }
+
+
+.soon-lock .ax { width: 62px; height: 62px; margin-top: -4px; }
+
+
+.st-tile.is-soon { overflow: hidden; border-radius: inherit; }
+.soon-ov { overflow: hidden; border-radius: inherit; }
+
+
+.soon-chains { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .9; filter: drop-shadow(0 0 4px rgba(251, 22, 105, .55)); }
+/* Cadeado sempre fechado: ele só balança e puxa a argola, como se quisesse abrir */
+.soon-lock .ax-sh { animation: soonTug 3.2s ease-in-out infinite; }
+.soon-lock .ax-lk { animation: soonRattle 3.2s ease-in-out infinite; }
+.soon-lock .ax-key { animation: none; }
+@keyframes soonTug { 0%, 18%, 50%, 100% { transform: translate(0, 0) rotate(0); } 22%, 30%, 38% { transform: translate(0, -1px) rotate(-5deg); } 26%, 34%, 42% { transform: translate(0, 0) rotate(0); } }
+@keyframes soonRattle { 0%, 18%, 50%, 100% { transform: rotate(0); } 22% { transform: rotate(-4deg); } 26% { transform: rotate(3.5deg); } 30% { transform: rotate(-4deg); } 34% { transform: rotate(3.5deg); } 38% { transform: rotate(-3deg); } 42% { transform: rotate(2deg); } 46% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .soon-lock .ax-sh, .soon-lock .ax-lk { animation: none; } }
+
+
+.soon-ov b { display: inline-block; padding: 7px 18px; border-radius: 999px; background: #fb1669; color: #fff7ff; font-size: 0.82rem; line-height: 1.2; letter-spacing: .02em; }
+html[data-theme="light"] .soon-ov b { color: #fff7ff; }
+.soon-ov { gap: 0; }
 
 
 /* ==== AUTO-LIGHT (gerado) ==== */

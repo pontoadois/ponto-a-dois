@@ -323,6 +323,59 @@
 
   const LOCK_SVG = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15" r="1.2" fill="currentColor"/></svg>';
 
+  // Correntes soltas e molengas (Posições "Em breve"): elos que seguem uma curva com folga e balançam
+  function setupChains(tile) {
+    const svg = tile.querySelector(".soon-chains");
+    if (!svg) return;
+    const NS = "http://www.w3.org/2000/svg";
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w = 0, h = 0, links = [[], []], raf = 0, visible = true;
+    const mk = (side) => {
+      const g = document.createElementNS(NS, "g");
+      g.innerHTML = side
+        ? '<rect x="-3" y="-3" width="6" height="6" rx="3" fill="none" stroke="#c4104f" stroke-width="2.4"/>'
+        : '<rect x="-7.5" y="-4.5" width="15" height="9" rx="4.5" fill="none" stroke="#fb1669" stroke-width="3"/><path d="M-3 -2.2h6" stroke="#fff7ff" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>';
+      svg.appendChild(g);
+      return g;
+    };
+    const build = () => {
+      svg.textContent = "";
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      links = [[], []];
+      const n = Math.ceil(Math.hypot(w, h) * 1.15 / 10);
+      for (let c = 0; c < 2; c++) for (let i = 0; i < n; i++) links[c].push(mk(i % 2));
+      draw(0);
+    };
+    const draw = (t) => {
+      for (let c = 0; c < 2; c++) {
+        const x0 = c ? w + 6 : -6, x2 = c ? -6 : w + 6, y0 = -6, y2 = h + 6;
+        const sag = h * 0.3 + Math.sin(t * 1.5 + c * 2.1) * h * 0.07;
+        const sway = Math.sin(t * 1.1 + c * 1.7) * w * 0.06;
+        const x1 = (x0 + x2) / 2 + sway, y1 = (y0 + y2) / 2 + sag;
+        const arr = links[c], n = arr.length;
+        for (let i = 0; i < n; i++) {
+          const u = i / (n - 1), v = 1 - u;
+          const x = v * v * x0 + 2 * v * u * x1 + u * u * x2, y = v * v * y0 + 2 * v * u * y1 + u * u * y2;
+          const dx = 2 * v * (x1 - x0) + 2 * u * (x2 - x1), dy = 2 * v * (y1 - y0) + 2 * u * (y2 - y1);
+          const a = Math.atan2(dy, dx) * 180 / Math.PI;
+          arr[i].setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})`);
+        }
+      }
+    };
+    const loop = (ms) => { draw(ms / 1000); raf = visible ? requestAnimationFrame(loop) : 0; };
+    new ResizeObserver(() => {
+      const nw = tile.clientWidth, nh = tile.clientHeight;
+      if (!nw || !nh || (nw === w && nh === h)) return;
+      w = nw; h = nh; build();
+    }).observe(tile);
+    if (!reduce && window.IntersectionObserver) {
+      new IntersectionObserver((e) => {
+        visible = e[0].isIntersecting;
+        if (visible && !raf) raf = requestAnimationFrame(loop);
+      }).observe(tile);
+    }
+  }
+
   function catTile(cat, locked) {
     const soon = COMING_SOON.includes(cat.id);
     const on = !soon && state.settings.categories.includes(cat.id);
@@ -339,8 +392,9 @@
       <span class="st-tile-name">${cat.name}</span>
       <span class="st-tile-sub">${cat.sub || ""}</span>
       ${art ? `<img class="tile-art" src="${art}" alt="" loading="lazy" decoding="async">` : ""}
-      ${soon ? `<span class="soon-ov"><span class="soon-lock">${LOCK_SVG}</span><b>Em breve</b></span>` : ""}`;
+      ${soon ? `<span class="soon-ov"><svg class="soon-chains" aria-hidden="true"></svg><span class="soon-lock"><svg class="ax" width="52" height="52" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#axLock"/></svg></span><b>Em breve</b></span>` : ""}`;
     if (art) tile.classList.add("has-art");
+    if (soon) setupChains(tile);
     tile.addEventListener("click", () => { if (soon) { showToast("Posições chega em breve."); return; } toggleCategory(cat.id); });
     return tile;
   }
