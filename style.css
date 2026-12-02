@@ -4523,7 +4523,7 @@ html[data-theme="light"] .screen[data-screen="plano"] #myPlanCard.is-paid .plan-
 
 
 .pm-active { border-width: 1px; }
-.screen[data-screen="inicio"] .heat-card { border: 1px solid #fff7ff; box-shadow: none; }
+.screen[data-screen="inicio"] .heat-card { border: 1px solid rgba(251, 22, 105, 0.4); box-shadow: none; }
 
 
 .screen[data-screen="inicio"] .week-link { border: 1px solid rgba(251,22,105,.4); border-radius: 22px; padding: 10px 16px 10px 20px; }
@@ -4638,14 +4638,14 @@ section[data-screen="plano"] .app.app--narrow { display: block; max-width: 1120p
 
 
 /* Ajustes: banner Premium com linha branca fina, preco em branco, cartoes sem sombra, termometro na cor do calendario */
-.pm-banner, .screen[data-screen="inicio"] .pm-banner { border: 1px solid #fff7ff; box-shadow: none; }
-.pm-banner:hover { border-color: #fff7ff; }
+.pm-banner, .screen[data-screen="inicio"] .pm-banner { border: 1px solid rgba(251, 22, 105, 0.4); box-shadow: none; }
+.pm-banner:hover { border-color: rgba(251, 22, 105, 0.7); }
 .pl-offer-price b { color: #fff7ff; }
 .screen[data-screen="inicio"] .exp-card, .screen[data-screen="inicio"] .exp-card--night, .screen[data-screen="inicio"] .exp-card--quick, .exp-card { box-shadow: none; }
 .screen[data-screen="inicio"] .heat-card { background: radial-gradient(circle 160px at calc(100% - 20px) 20px, rgba(251,22,105,.55) 0%, rgba(251,22,105,0) 100%), #450221; }
 .screen[data-screen="inicio"] .heat-card .chip-st { background: rgba(22,7,19,.45); }
 .screen[data-screen="inicio"] .heat-card .heat-bar { background: rgba(22,7,19,.55); }
-.screen[data-screen="inicio"] .heat-card .heat-levels { box-shadow: none; background: #39091f; border: 1px solid rgba(255,247,255,.55); }
+.screen[data-screen="inicio"] .heat-card .heat-levels { box-shadow: none; background: #39091f; border: 1px solid rgba(251,22,105,.4); }
 
 
 /* Meu plano: linhas sem fundo, mais respiro abaixo do titulo */
@@ -4820,18 +4820,29 @@ section[data-screen="plano"] .app.app--narrow { display: block; max-width: 1120p
 .screen[data-screen="roleta"] .rt-pick .st-crown { position: absolute; top: 14px; right: 14px; color: #fb1669; display: flex; }
 
 
-/* Jogos do dia (Desafio do casal e Cantada do dia) */
-.day-h { margin-top: var(--sp-4); }
-.exp-row--day { margin-top: 4px; }
-.exp-card--desafio { background: linear-gradient(160deg, #6d0a37, #3a0420); }
-.exp-card--cantada { background: linear-gradient(160deg, #ff5c9c, #fb1669); }
-.day-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
-.exp-card--desafio .exp-btn { margin-top: auto; }
-.screen[data-screen="inicio"] .exp-row.exp-row--day .exp-card { min-height: 190px; }
-@media screen and (min-width: 900px) { .screen[data-screen="inicio"] .exp-row.exp-row--day { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Cantada do dia */
+.cant-card { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px 14px; margin: 4px 0 var(--sp-4); padding: 18px; border-radius: 24px; background: #430a23; border: 1px solid rgba(251, 22, 105, 0.4); color: #fff7ff; }
+.cant-ico { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 16px; background: rgba(251, 22, 105, 0.2); color: #fff7ff; }
+.cant-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cant-txt b { font-size: 1.05rem; }
+.cant-txt small { font-size: 0.86rem; line-height: 1.4; color: rgba(255, 247, 255, 0.72); }
+.cant-btns { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cant-btn { min-height: 48px; border: 0; border-radius: 999px; background: #fb1669; color: #fff7ff; font: inherit; font-weight: 700; cursor: pointer; }
+.cant-btn:active { transform: scale(0.98); }
+@media (min-width: 900px) {
+  .cant-card { grid-template-columns: auto 1fr auto; padding: 16px 22px; }
+  .cant-btns { grid-column: auto; grid-template-columns: repeat(2, 150px); }
+}
 
 
-.exp-card--cantada .exp-eyebrow, .exp-card--desafio .exp-eyebrow { color: #fff7ff; opacity: .85; }
+.exp-ico .td { transform-box: fill-box; transform-origin: 50% 50%; animation: cantType 1.5s ease-in-out infinite; animation-delay: calc(var(--i) * .2s); }
+@keyframes cantType { 0%, 60%, 100% { opacity: .45; transform: translateY(0); } 25% { opacity: 1; transform: translateY(-2.2px); } }
+@media (prefers-reduced-motion: reduce) { .exp-ico .td { animation: none; opacity: .9; } }
+
+
+.exp-ico .fk { transform-box: fill-box; transform-origin: 50% 50%; opacity: 0; animation: cantFk var(--t) ease-in-out var(--d) infinite; filter: drop-shadow(0 0 1.5px #fff7ff); }
+@keyframes cantFk { 0% { opacity: 0; transform: translate(0, 0) scale(.4); } 30% { opacity: 1; } 70% { opacity: .9; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .exp-ico .fk { animation: none; opacity: .7; } }
 
 
 /* ==== AUTO-LIGHT (gerado) ==== */
@@ -4928,3 +4939,5 @@ html[data-theme="light"] .screen[data-screen="roleta"] .rt-top-sub { color: #6e3
 html[data-theme="light"] .screen[data-screen="roleta"] .rt-title { color: #2b0a1f; }
 html[data-theme="light"] .screen[data-screen="roleta"] .pf-h { color: #2b0a1f; }
 html[data-theme="light"] .soon-ov b { color: #2b0a1f; }
+html[data-theme="light"] .cant-card { color: #2b0a1f; }
+html[data-theme="light"] .cant-ico { color: #2b0a1f; }
