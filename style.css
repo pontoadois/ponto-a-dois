@@ -4877,6 +4877,20 @@ section[data-screen="plano"] .app.app--narrow { display: block; max-width: 1120p
 @media (prefers-reduced-motion: reduce) { .screen[data-screen="inicio"] .exp-row .exp-ico svg { animation: none; } }
 
 
+.screen[data-screen="inicio"] .heat-card .heat-badge { width: 56px; height: 56px; border-radius: 18px; background: linear-gradient(155deg, #450221, #160713); border: 1px solid rgba(251, 22, 105, 0.35); box-shadow: none; }
+.screen[data-screen="inicio"] .heat-card .heat-badge .ax { width: 34px; height: 34px; animation: expFloat 3.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .screen[data-screen="inicio"] .heat-card .heat-badge .ax { animation: none; } }
+
+
+
+
+.screen[data-screen="inicio"] .heat-head { gap: 12px; }
+.screen[data-screen="inicio"] .heat-card .chip-st > svg { width: 38px; height: 38px; padding: 9px; box-sizing: border-box; border-radius: 12px; background: linear-gradient(155deg, #450221, #160713); border: 1px solid rgba(251, 22, 105, 0.35); }
+
+
+@media (max-width: 600px) { .screen[data-screen="inicio"] .heat-card .heat-lbl { margin-left: 68px; } }
+
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }
