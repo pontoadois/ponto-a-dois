@@ -133,7 +133,12 @@
     return a;
   }
 
-  function catById(id) { return CATEGORIES.find((c) => c.id === id); }
+  // Categorias só dos jogos do dia (não aparecem no Jogo livre)
+  const EXTRA_CATS = {
+    desafio: { id: "desafio", name: "Desafio do casal", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg>' },
+    cantada: { id: "cantada", name: "Cantada do dia", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C5 15.5 3 12 3 8.8A4.8 4.8 0 0 1 12 6.5a4.8 4.8 0 0 1 9 2.3c0 3.2-2 6.7-9 11.7Z"/></svg>' },
+  };
+  function catById(id) { return CATEGORIES.find((c) => c.id === id) || EXTRA_CATS[id]; }
   function intById(id) { return INTENSITIES.find((i) => i.id === id); }
 
   function showToast(msg, ms = 2200) {

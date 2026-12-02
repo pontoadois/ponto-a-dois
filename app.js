@@ -383,7 +383,7 @@
   async function playQuick() {
     const a = auth();
     try { await a.loadContent(); } catch { app().showToast("Não foi possível carregar as cartas. Verifique a conexão."); return; }
-    const pool = shuffle(D.cards.filter((c) => c.int === "leve" && !c.forGender && !(c.tags || []).includes("fim") && c.fmt !== "missao"));
+    const pool = shuffle(D.cards.filter((c) => c.int === "leve" && !c.forGender && c.cat !== "desafio" && c.cat !== "cantada" && !(c.tags || []).includes("fim") && c.fmt !== "missao"));
     const onb = a.getOnboarding && a.getOnboarding();
     const picked = [], seen = new Set();
     // Primeiro, uma carta de cada categoria que a pessoa quer trabalhar; depois, as outras categorias
@@ -398,6 +398,36 @@
       mode: "rapida", cards: picked, reserve: pool.filter((c) => !picked.includes(c)).slice(0, 12),
       onEnd: () => a.completeQuick(),
       afterEnd: (r) => showDone("quick", r),
+    });
+  }
+
+  /* ---------- Desafio do casal do dia e Cantada do dia ----------
+     1 por dia no plano gratuito (nível Leve). Premium: quantas quiser e todos os níveis.
+     As cartas vêm do banco; as de nível Picante e Intenso só chegam a quem assina. */
+  const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+  const dayCount = (kind) => { try { const v = JSON.parse(localStorage.getItem("pad-day-" + kind) || "null"); return v && v.d === dayKey() ? v.n : 0; } catch { return 0; } };
+  const dayBump = (kind) => { try { localStorage.setItem("pad-day-" + kind, JSON.stringify({ d: dayKey(), n: dayCount(kind) + 1 })); } catch { /* ignore */ } };
+  const hash = (str) => { let h = 7; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return h; };
+
+  async function playDaily(kind, gender) {
+    const prem = app().isPremium();
+    if (!prem && dayCount(kind) >= 1) {
+      app().showToast(kind === "desafio" ? "O desafio grátis de hoje já foi feito. Mais desafios são do Premium." : "A cantada grátis de hoje já foi feita. Mais cantadas são do Premium.");
+      setTimeout(() => app().goTo("plano"), 900);
+      return;
+    }
+    if (!app().namesOk()) return;
+    const a = auth();
+    try { await a.loadContent(); } catch { app().showToast("Não foi possível carregar as cartas. Verifique a conexão."); return; }
+    const pool = D.cards.filter((c) => c.cat === kind && (kind === "desafio" || c.forGender === gender)).sort((x, y) => (x.id < y.id ? -1 : 1));
+    if (!pool.length) { app().showToast("Não há cartas disponíveis agora."); return; }
+    const n = dayCount(kind);
+    const start = hash(dayKey() + kind + (gender || "")) % pool.length;
+    const pick = pool[(start + n * 7) % pool.length];
+    app().playPreset({
+      mode: kind, cards: [pick], reserve: [], noOther: kind === "desafio" ? "O desafio do dia é um só." : "A cantada do dia é uma só.",
+      onEnd: () => { dayBump(kind); return null; },
+      afterEnd: () => app().showToast(kind === "desafio" ? "Desafio cumprido! Voltem amanhã para outro." : "Cantada dita! Voltem amanhã para outra."),
     });
   }
 
@@ -1295,6 +1325,8 @@
     $("#quickPlay").addEventListener("click", playQuick);
     $("#levelsBtn").addEventListener("click", openLevels);
     $("#secretCard").addEventListener("click", openSecret);
+    $("#desafioGo").addEventListener("click", () => playDaily("desafio"));
+    document.querySelectorAll("[data-cantada]").forEach((b) => b.addEventListener("click", () => playDaily("cantada", b.dataset.cantada)));
     $("#peekBtn").addEventListener("click", askPeek);
     $("#pkGo").addEventListener("click", doPeek);
     $("#buyFreeze").addEventListener("click", buyFreeze);
