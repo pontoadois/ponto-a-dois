@@ -5062,10 +5062,10 @@ html:not([data-theme="light"]) .screen[data-screen="inicio"] .free-panel .st-til
 .fb-done { align-items: center; text-align: center; gap: 10px; padding-top: 18px; padding-bottom: 26px; }
 .fb-done[hidden] { display: none; }
 .fb-done-ico { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 26px; background: linear-gradient(155deg, #450221, #160713); border: 1px solid rgba(251, 22, 105, .4); }
-.fb-done-ico svg { fill: #fb1669; animation: fbBeat 2.6s ease-in-out infinite; }
+.fb-done-ico img { display: block; width: 52px; height: auto; animation: fbBeat 2.6s ease-in-out infinite; }
 .fb-done h3 { margin: 6px 0 0; font-family: var(--font-display); font-size: 1.6rem; }
 .fb-done p { margin: 0; max-width: 320px; color: #f0dce8; font-size: .95rem; line-height: 1.5; }
-@media (prefers-reduced-motion: reduce) { .fb-star.is-pop svg, .fb-done-ico svg { animation: none; } .fb-star { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .fb-star.is-pop svg, .fb-done-ico img { animation: none; } .fb-star { transition: none; } }
 
 
 /* ===== Resultado da roleta em janela ===== */
