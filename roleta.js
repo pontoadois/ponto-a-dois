@@ -124,7 +124,10 @@
       $("#rtWheel").classList.remove("is-spin");
       $("#rtSpin").disabled = false;
       $("#rtSpin").textContent = "Girar de novo";
-      $("#rtResult").innerHTML = `<span class="rt-win">${esc(cur.opts[idx])}</span>`;
+      $("#rtResult").innerHTML = '<span class="rt-hint">Toquem em Girar</span>';
+      $("#rwWin").textContent = cur.opts[idx];
+      $("#rwFrom").textContent = cur.name || "";
+      if (window.EntreNosApp && window.EntreNosApp.openModal) window.EntreNosApp.openModal("rtwin");
       if (window.EntreNosFx && window.EntreNosFx.chime) { try { window.EntreNosFx.chime(); } catch { /* ignore */ } }
     };
     let fired = false;
@@ -166,6 +169,7 @@
       if (r) open(r, isMine);
     });
     $("#rtSpin").addEventListener("click", spin);
+    $("#rwAgain").addEventListener("click", () => { if (window.EntreNosApp) window.EntreNosApp.closeModal(); setTimeout(spin, 350); });
     $("#rtEdit").addEventListener("click", () => openForm(mine.find((x) => x.id === cur.id)));
     $("#rtDel").addEventListener("click", () => {
       if (!window.confirm("Apagar esta roleta?")) return;

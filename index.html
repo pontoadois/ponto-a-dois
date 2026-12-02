@@ -735,6 +735,7 @@
           <div class="menu-group"><span class="menu-label">Geral</span>
             <button class="menu-row" id="rowPrefs" type="button"><span class="menu-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><span class="menu-txt"><span>Preferências</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
             <button class="menu-row" id="rowPlan" type="button"><span class="menu-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z M2 10h20"/></svg></span><span class="menu-txt"><span>Meu plano e assinatura</span><small></small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button class="menu-row" id="rowFeedback" type="button" data-open-modal="feedback"><span class="menu-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><span class="menu-txt"><span>Avaliar e sugerir melhorias</span><small></small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
             <button class="menu-row" id="rowSupport" type="button" data-open-modal="support"><span class="menu-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3 M12 17h.01"/></svg></span><span class="menu-txt"><span>Suporte</span><small></small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
           </div>
           <div class="menu-group"><span class="menu-label">Conta</span>
@@ -1265,6 +1266,58 @@
         </footer>
       </div>
     </div>
+
+    <!-- ============ MODAL: RESULTADO DA ROLETA ============ -->
+    <div class="modal" id="modalRtWin" data-modal="rtwin" role="dialog" aria-modal="true" aria-labelledby="rwTitle" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-card glass rw-card">
+        <button class="btn btn--icon modal-close rw-x" data-close-modal aria-label="Fechar">✕</button>
+        <span class="rw-ico" aria-hidden="true"><svg width="58" height="58" viewBox="0 0 32 34" overflow="visible" aria-hidden="true"><g class="rt-spokes"><path d="M16 18L16.00 3.00A15 15 0 0 1 28.99 10.50Z" fill="#FB1669"/><path d="M16 18L28.99 10.50A15 15 0 0 1 28.99 25.50Z" fill="#5A0A2E"/><path d="M16 18L28.99 25.50A15 15 0 0 1 16.00 33.00Z" fill="#FF80BD"/><path d="M16 18L16.00 33.00A15 15 0 0 1 3.01 25.50Z" fill="#8F0F45"/><path d="M16 18L3.01 25.50A15 15 0 0 1 3.01 10.50Z" fill="#FF4D8F"/><path d="M16 18L3.01 10.50A15 15 0 0 1 16.00 3.00Z" fill="#450221"/></g><circle cx="16" cy="18" r="15" fill="none" stroke="#FFF7FF" stroke-opacity=".5" stroke-width="1"/><defs><clipPath id="rwClip"><circle cx="16" cy="18" r="15"/></clipPath><linearGradient id="rwShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF7FF" stop-opacity="0"/><stop offset=".5" stop-color="#FFF7FF" stop-opacity=".75"/><stop offset="1" stop-color="#FFF7FF" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#rwClip)"><rect class="rt-shine" x="-8" y="2" width="7" height="34" fill="url(#rwShine)" transform="rotate(25 16 18)"/></g><circle cx="16" cy="18" r="2.6" fill="#160713" stroke="#FFF7FF" stroke-width="1"/><path d="M12.6 1.2h6.8L16 7.6z" fill="#FFF7FF"/><path class="rt-tw" style="--d:0s" transform="translate(28.5 7) scale(0.9)" d="M0-3 .8-.8 3 0 .8.8 0 3-.8.8-3 0-.8-.8Z" fill="#FFF7FF"/><path class="rt-tw" style="--d:0.8s" transform="translate(3 29) scale(0.7)" d="M0-3 .8-.8 3 0 .8.8 0 3-.8.8-3 0-.8-.8Z" fill="#FFF7FF"/><path class="rt-tw" style="--d:1.5s" transform="translate(30 27) scale(0.55)" d="M0-3 .8-.8 3 0 .8.8 0 3-.8.8-3 0-.8-.8Z" fill="#FFF7FF"/><path class="rt-tw" style="--d:2.1s" transform="translate(4 9) scale(0.5)" d="M0-3 .8-.8 3 0 .8.8 0 3-.8.8-3 0-.8-.8Z" fill="#FFF7FF"/></svg></span>
+        <small class="rw-kicker" id="rwTitle">A roleta escolheu</small>
+        <p class="rw-win" id="rwWin"></p>
+        <small class="rw-from" id="rwFrom"></small>
+        <div class="rw-actions">
+          <button class="btn btn--primary btn--block" id="rwAgain" type="button">Girar de novo</button>
+          <button class="btn btn--ghost btn--block" type="button" data-close-modal>Fechar</button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============ MODAL: AVALIAR E SUGERIR MELHORIAS ============ -->
+    <div class="modal" id="modalFeedback" data-modal="feedback" role="dialog" aria-modal="true" aria-labelledby="fbTitle" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-card glass">
+        <header class="modal-head">
+          <h2 class="modal-title" id="fbTitle">Sua opinião</h2>
+          <button class="btn btn--icon modal-close" data-close-modal aria-label="Fechar">✕</button>
+        </header>
+        <div class="modal-body" id="fbForm">
+          <p class="howto-intro">Conte como está sendo jogar e o que podemos melhorar. Lemos tudo com carinho.</p>
+          <div class="sup-field"><span id="fbRateLbl">Como você avalia o Ponto a Dois?</span>
+            <div class="fb-stars" id="fbStars" role="radiogroup" aria-labelledby="fbRateLbl"><button type="button" class="fb-star" role="radio" aria-checked="false" aria-label="1 de 5" data-v="1"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button><button type="button" class="fb-star" role="radio" aria-checked="false" aria-label="2 de 5" data-v="2"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button><button type="button" class="fb-star" role="radio" aria-checked="false" aria-label="3 de 5" data-v="3"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button><button type="button" class="fb-star" role="radio" aria-checked="false" aria-label="4 de 5" data-v="4"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button><button type="button" class="fb-star" role="radio" aria-checked="false" aria-label="5 de 5" data-v="5"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button></div>
+            <small class="fb-rate-txt" id="fbRateTxt">Toque em uma estrela</small>
+          </div>
+          <div class="sup-field"><span id="fbKindLbl">Sobre o quê?</span>
+            <div class="sup-chips" id="fbKinds" role="radiogroup" aria-labelledby="fbKindLbl"><button type="button" class="sup-chip" role="radio" aria-checked="true" data-k="sugestao">Sugestão</button><button type="button" class="sup-chip" role="radio" aria-checked="false" data-k="problema">Problema</button><button type="button" class="sup-chip" role="radio" aria-checked="false" data-k="elogio">Elogio</button></div>
+          </div>
+          <div class="sup-field"><label for="fbMsg" id="fbMsgLbl">Quer escrever algo?</label>
+            <textarea class="fb-text" id="fbMsg" maxlength="500" rows="4" placeholder="Escreva aqui a sua ideia, o que gostou ou o que não funcionou."></textarea>
+            <small class="fb-count" id="fbCount">0/500</small>
+          </div>
+        </div>
+        <div class="modal-body fb-done" id="fbDone" hidden>
+          <span class="fb-done-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+          <h3>Obrigado!</h3>
+          <p>Sua opinião chegou até a gente e ajuda o Ponto a Dois a ficar melhor para vocês.</p>
+        </div>
+        <footer class="modal-foot">
+          <button class="btn btn--primary btn--block" id="fbSend" type="button" disabled>Enviar</button>
+          <button class="btn btn--ghost btn--block" id="fbClose" type="button" data-close-modal hidden style="margin-top:10px">Fechar</button>
+        </footer>
+      </div>
+    </div>
+
 
     <!-- ============ MODAL: SUPORTE ============ -->
     <div class="modal" id="modalSupport" data-modal="support" role="dialog" aria-modal="true" aria-labelledby="supTitle" aria-hidden="true">
