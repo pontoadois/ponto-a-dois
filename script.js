@@ -294,6 +294,7 @@
   function setPremium(v) {
     if (isPremium === !!v) return;
     isPremium = !!v;
+    document.dispatchEvent(new CustomEvent("pad-premium", { detail: isPremium }));
     renderSetup();
   }
 
@@ -1374,7 +1375,7 @@
     $(".screen--home").classList.add("is-active");
   }
 
-  window.EntreNosApp = { goTo, navigate, showToast, openModal, closeModal, applyPlay, getRecent, play, playPreset, namesOk, prefillPlayers, setPremium, applyPersonalization };
+  window.EntreNosApp = { goTo, navigate, showToast, openModal, closeModal, applyPlay, getRecent, play, playPreset, namesOk, prefillPlayers, setPremium, isPremium: () => isPremium, applyPersonalization };
 
   document.addEventListener("DOMContentLoaded", init);
 
