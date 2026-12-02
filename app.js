@@ -135,7 +135,7 @@
     const nDays = ((streak && streak.week) || []).length;
     $("#weekLinkSub").textContent = nDays ? `${nDays} ${nDays === 1 ? "dia" : "dias"} de conexão nesta semana` : "Comece a sua sequência";
     $("#premiumHome").hidden = plan.premium;
-    { const pa = $("#premiumActive"); if (pa) pa.hidden = !plan.premium; }
+    { const cs = $("#cantSub"); if (cs) cs.textContent = plan.premium ? "Cantadas à vontade para derreter seu amor." : "Uma cantada para derreter seu amor. 1 por dia grátis."; }
 
     // Plano e nomes: a seção "Jogo livre" mostra a coroa nas categorias premium e já traz o nome do perfil
     const p = auth().getProfile && auth().getProfile();
@@ -1325,7 +1325,6 @@
     $("#quickPlay").addEventListener("click", playQuick);
     $("#levelsBtn").addEventListener("click", openLevels);
     $("#secretCard").addEventListener("click", openSecret);
-    $("#desafioGo").addEventListener("click", () => playDaily("desafio"));
     document.querySelectorAll("[data-cantada]").forEach((b) => b.addEventListener("click", () => playDaily("cantada", b.dataset.cantada)));
     $("#peekBtn").addEventListener("click", askPeek);
     $("#pkGo").addEventListener("click", doPeek);
