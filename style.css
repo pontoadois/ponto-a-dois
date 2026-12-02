@@ -5018,6 +5018,15 @@ html:not([data-theme="light"]) .screen[data-screen="inicio"] .free-panel .st-til
 @media (prefers-reduced-motion: reduce) { .lpx-rip { display: none; } .lpx-fx #lpCta:hover, .lpx-fx .lp-cta2:hover, .lpx-fx .lp-hero-more:hover, .lpx-fx #lpCta:active { transform: none; } }
 
 
+/* categorias da página pública: sobem e descem devagar */
+@keyframes lpxBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+.lpx-fx .lpx-cat.is-in { animation: lpxBob 6s ease-in-out infinite; }
+.lpx-fx .lpx-cat.is-in:nth-child(2n) { animation-duration: 7s; animation-delay: -2.2s; }
+.lpx-fx .lpx-cat.is-in:nth-child(3n) { animation-duration: 6.5s; animation-delay: -4.1s; }
+.lpx-fx .lpx-cat.is-in:nth-child(5n) { animation-duration: 7.5s; animation-delay: -1s; }
+@media (prefers-reduced-motion: reduce) { .lpx-fx .lpx-cat.is-in { animation: none; } }
+
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }
