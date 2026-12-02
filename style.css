@@ -4812,6 +4812,14 @@ section[data-screen="plano"] .app.app--narrow { display: block; max-width: 1120p
 .st-opt .st-crown { top: 50%; right: 14px; transform: translateY(-50%); }
 
 
+#rtNew.is-locked { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.rt-lockico { display: inline-flex; }
+
+
+.screen[data-screen="roleta"] .rt-pick.is-locked .st-ck { display: none; }
+.screen[data-screen="roleta"] .rt-pick .st-crown { position: absolute; top: 14px; right: 14px; color: #fb1669; display: flex; }
+
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }

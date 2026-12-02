@@ -14,6 +14,9 @@
   ];
   const COLORS = ["#FB1669", "#5A0A2E", "#FF80BD", "#8F0F45", "#FF4D8F", "#450221"];
   const LIGHT = { "#FF80BD": 1, "#FF4D8F": 0 };
+  const prem = () => !!(window.EntreNosApp && window.EntreNosApp.isPremium && window.EntreNosApp.isPremium());
+  const CROWN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z M5 21h14"/></svg>';
+  const upsell = () => { toast("Criar roletas próprias faz parte do Premium."); if (window.EntreNosApp) setTimeout(() => window.EntreNosApp.goTo("plano"), 700); };
   const reduce = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let mine = [];
@@ -42,10 +45,13 @@
       const stops = Array.from({ length: k }, (_, i) => `${COLORS[i % COLORS.length]} ${(i * s).toFixed(1)}deg ${((i + 1) * s).toFixed(1)}deg`).join(",");
       return `<i class="rt-dot" style="background:conic-gradient(${stops})"></i>`;
     };
+    const locked = (r, m) => !m && r.tag === "Picante" && !prem();
     const card = (r, m) =>
-      `<button type="button" class="rt-pick${cur && cur.id === r.id ? " is-on" : ""}" data-id="${esc(r.id)}" data-mine="${m ? 1 : 0}"><span class="st-ck" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>${dot(r)}<b>${esc(r.name)}</b><small>${r.opts.length} opções${r.tag === "Picante" ? " · Picante" : ""}</small></button>`;
+      `<button type="button" class="rt-pick${cur && cur.id === r.id ? " is-on" : ""}${locked(r, m) ? " is-locked" : ""}" data-id="${esc(r.id)}" data-mine="${m ? 1 : 0}"><span class="st-ck" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>${locked(r, m) ? `<span class="st-crown" title="Premium">${CROWN}</span>` : ""}${dot(r)}<b>${esc(r.name)}</b><small>${r.opts.length} opções${r.tag === "Picante" ? " · Picante" : ""}</small></button>`;
     $("#rtPresets").innerHTML = PRESETS.map((r) => card(r, false)).join("");
-    $("#rtMine").innerHTML = mine.length ? mine.map((r) => card(r, true)).join("") : '<p class="rt-empty">Ainda não há roletas suas. Criem a primeira!</p>';
+    $("#rtMine").innerHTML = mine.length ? mine.map((r) => card(r, true)).join("") : `<p class="rt-empty">${prem() ? "Ainda não há roletas suas. Criem a primeira!" : "Criar roletas próprias é do Premium."}</p>`;
+    const nb = $("#rtNew");
+    if (nb) { nb.classList.toggle("is-locked", !prem()); nb.innerHTML = prem() ? "Criar minha roleta" : `<span class="rt-lockico">${CROWN}</span>Criar minha roleta`; }
   }
 
   function wheel() {
@@ -126,6 +132,7 @@
     return `<div class="rt-opt"><input class="input" maxlength="40" placeholder="Opção" value="${esc(v || "")}" autocomplete="off"><button type="button" class="icon-btn rt-x" aria-label="Remover opção">×</button></div>`;
   }
   function openForm(r) {
+    if (!prem()) { upsell(); return; }
     editing = r ? r.id : null;
     $("#rtName").value = r ? r.name : "";
     const base = r ? r.opts : ["", "", ""];
@@ -136,6 +143,7 @@
 
   function bind() {
     $("#rtOpen").addEventListener("click", () => window.EntreNosApp.goTo("roleta"));
+    document.addEventListener("pad-premium", () => renderPick());
     $("#rtBack").addEventListener("click", () => {
       if (!$("#rtForm").hidden) { renderPick(); show("#rtPick"); return; }
       window.EntreNosApp.goTo("inicio");
@@ -149,6 +157,7 @@
       const b = e.target.closest(".rt-pick"); if (!b) return;
       const isMine = b.dataset.mine === "1";
       const r = (isMine ? mine : PRESETS).find((x) => x.id === b.dataset.id);
+      if (r && !isMine && r.tag === "Picante" && !prem()) { toast("A roleta Noite picante faz parte do Premium."); return; }
       if (r) open(r, isMine);
     });
     $("#rtSpin").addEventListener("click", spin);

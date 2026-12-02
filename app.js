@@ -959,7 +959,7 @@
   const FREE_FEAT = [
     [1, "Mais de 140 cartas no nível Leve"],
     [1, "Todas as categorias abertas no nível Leve"],
-    [1, "Roletas prontas para girar"],
+    [1, "Roletas prontas para girar (menos a Noite picante)"],
     [1, "Sequência diária, pontos e moedas"],
     [0, "Níveis Picante e Intenso"],
     [0, "Criar suas próprias roletas"],
