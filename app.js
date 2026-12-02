@@ -135,7 +135,7 @@
     const nDays = ((streak && streak.week) || []).length;
     $("#weekLinkSub").textContent = nDays ? `${nDays} ${nDays === 1 ? "dia" : "dias"} de conexão nesta semana` : "Comece a sua sequência";
     $("#premiumHome").hidden = plan.premium;
-    { const cs = $("#cantSub"); if (cs) cs.textContent = plan.premium ? "Cantadas à vontade para derreter seu amor." : "Uma cantada para derreter seu amor. 1 por dia grátis."; }
+    if (!$("#cantaCard").classList.contains("is-open")) renderCantaIdle();
 
     // Plano e nomes: a seção "Jogo livre" mostra a coroa nas categorias premium e já traz o nome do perfil
     const p = auth().getProfile && auth().getProfile();
@@ -409,26 +409,77 @@
   const dayBump = (kind) => { try { localStorage.setItem("pad-day-" + kind, JSON.stringify({ d: dayKey(), n: dayCount(kind) + 1 })); } catch { /* ignore */ } };
   const hash = (str) => { let h = 7; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return h; };
 
-  async function playDaily(kind, gender) {
-    const prem = app().isPremium();
-    if (!prem && dayCount(kind) >= 1) {
-      app().showToast(kind === "desafio" ? "O desafio grátis de hoje já foi feito. Mais desafios são do Premium." : "A cantada grátis de hoje já foi feita. Mais cantadas são do Premium.");
-      setTimeout(() => app().goTo("plano"), 900);
-      return;
+  /* Cantada do dia: usa o gênero e a situação do relacionamento do perfil; só pergunta o que faltar */
+  const PARTNER = { h: { namoro: "namorada", noivado: "noiva", casamento: "esposa" }, m: { namoro: "namorado", noivado: "noivo", casamento: "marido" } };
+  const cant = { gender: "", rel: "", card: null, shown: false };
+
+  function cantKnown() {
+    const p = auth().getProfile && auth().getProfile();
+    cant.gender = (p && (p.gender === "h" || p.gender === "m") && p.gender) || cant.gender || "";
+    const r = (p && p.relationship) || relFromOnboarding();
+    cant.rel = (r && r !== "nao" && r) || cant.rel || "";
+  }
+  const cantEl = (html) => { $("#cantBody").innerHTML = html; };
+  const chips = (list, attr) => `<div class="cant-btns">${list.map(([v, t]) => `<button type="button" class="cant-btn" ${attr}="${v}">${t}</button>`).join("")}</div>`;
+
+  async function cantadaStart() {
+    cantKnown();
+    cant.shown = false;
+    $("#cantaCard").classList.remove("is-open");
+    if (!cant.gender) { cantEl(`<p class="cant-q">Quem vai falar a cantada hoje?</p>${chips([["h", "Ele fala"], ["m", "Ela fala"]], "data-cg")}`); bindCant(); return; }
+    if (!cant.rel) {
+      const f = PARTNER[cant.gender];
+      cantEl("");
+      $("#cantSub").innerHTML = `Para quem é a cantada? ${[["namoro", f.namoro], ["noivado", f.noivado], ["casamento", f.casamento]].map(([v, t]) => `<button type="button" class="cant-link" data-cr="${v}">${cap(t)}</button>`).join('<span aria-hidden="true"> · </span>')}`;
+      bindCant(); return;
     }
-    if (!app().namesOk()) return;
+    await cantadaShow(0);
+  }
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
+  async function cantadaShow(skip) {
+    const prem = app().isPremium();
     const a = auth();
     try { await a.loadContent(); } catch { app().showToast("Não foi possível carregar as cartas. Verifique a conexão."); return; }
-    const pool = D.cards.filter((c) => c.cat === kind && (kind === "desafio" || c.forGender === gender)).sort((x, y) => (x.id < y.id ? -1 : 1));
-    if (!pool.length) { app().showToast("Não há cartas disponíveis agora."); return; }
-    const n = dayCount(kind);
-    const start = hash(dayKey() + kind + (gender || "")) % pool.length;
-    const pick = pool[(start + n * 7) % pool.length];
-    app().playPreset({
-      mode: kind, cards: [pick], reserve: [], noOther: kind === "desafio" ? "O desafio do dia é um só." : "A cantada do dia é uma só.",
-      onEnd: () => { dayBump(kind); return null; },
-      afterEnd: () => app().showToast(kind === "desafio" ? "Desafio cumprido! Voltem amanhã para outro." : "Cantada dita! Voltem amanhã para outra."),
+    const pool = D.cards.filter((c) => c.cat === "cantada" && c.forGender === cant.gender).sort((x, y) => (x.id < y.id ? -1 : 1));
+    if (!pool.length) { app().showToast("Não há cantadas disponíveis agora."); return; }
+    const n = dayCount("cantada") + (skip || 0);
+    const start = hash(dayKey() + "cantada" + cant.gender) % pool.length;
+    cant.card = pool[(start + n * 7) % pool.length];
+    const f = PARTNER[cant.gender][cant.rel];
+    const art = cant.gender === "h" ? "a sua" : "o seu";
+    $("#cantaCard").classList.add("is-open");
+    $("#cantTitle").textContent = `Cantada do dia · ${cant.gender === "h" ? "Ele" : "Ela"} fala`;
+    $("#cantSub").textContent = `Para dizer ${cant.gender === "h" ? "à sua" : "ao seu"} ${f}`;
+    cantEl(`<div class="cant-bub">${cant.card.text}</div><div class="cant-btns cant-btns--3"><button type="button" class="cant-btn cant-btn--ghost" id="cantCopy">Copiar</button><button type="button" class="cant-btn cant-btn--ghost" id="cantOther">Outra</button><button type="button" class="cant-btn" id="cantDone">Já disse!</button></div>`);
+    $("#cantCopy").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(cant.card.text); app().showToast("Cantada copiada."); } catch { app().showToast("Não foi possível copiar. Selecione o texto."); }
     });
+    $("#cantOther").addEventListener("click", () => {
+      if (!app().isPremium()) { app().showToast("Mais cantadas no mesmo dia são do Premium."); setTimeout(() => app().goTo("plano"), 900); return; }
+      cantExtra++; cantadaShow(cantExtra);
+    });
+    $("#cantDone").addEventListener("click", () => { dayBump("cantada"); cantExtra = 0; app().showToast("Cantada dita! Voltem amanhã para outra."); cantaReset(); });
+  }
+  let cantExtra = 0;
+
+  function cantaReset() {
+    $("#cantaCard").classList.remove("is-open");
+    $("#cantTitle").textContent = "Cantada do dia";
+    renderCantaIdle();
+  }
+  function renderCantaIdle() {
+    const prem = app().isPremium();
+    $("#cantSub").textContent = prem ? "Cantadas à vontade para derreter seu amor." : "Uma cantada para derreter seu amor. 1 por dia grátis.";
+    cantEl(`<div class="cant-btns cant-btns--1"><button type="button" class="cant-btn" id="cantGo">Ver a cantada de hoje</button></div>`);
+    $("#cantGo").addEventListener("click", () => {
+      if (!app().isPremium() && dayCount("cantada") >= 1) { app().showToast("A cantada grátis de hoje já foi dita. Mais cantadas são do Premium."); setTimeout(() => app().goTo("plano"), 900); return; }
+      cantadaStart();
+    });
+  }
+  function bindCant() {
+    document.querySelectorAll("[data-cg]").forEach((b) => b.addEventListener("click", () => { cant.gender = b.dataset.cg; cantadaStart(); }));
+    document.querySelectorAll("[data-cr]").forEach((b) => b.addEventListener("click", () => { cant.rel = b.dataset.cr; cantadaStart(); }));
   }
 
   async function openSecret() {
@@ -667,6 +718,8 @@
     $("#pfError").hidden = true;
     pfGender = (p && p.gender) || "";
     renderGender();
+    pfRel = (p && p.relationship) || relFromOnboarding() || "";
+    renderRel();
     $("#pfSpecialDate").value = isoToBr(p && p.special_date);
     pfDateLabel = (p && p.special_label) || defaultDateLabel();
     renderDateLabel();
@@ -691,6 +744,28 @@
       b.setAttribute("aria-checked", pfDateLabel === v ? "true" : "false");
       b.textContent = label;
       b.addEventListener("click", () => { pfDateLabel = v; renderDateLabel(); });
+      wrap.appendChild(b);
+    });
+  }
+
+  // Situação do relacionamento: o que a pessoa informou no perfil; se nunca informou, o que respondeu no formulário inicial
+  const REL_ONB = { namorando: "namoro", noivos: "noivado", casados: "casamento" };
+  function relFromOnboarding() {
+    const o = auth().getOnboarding && auth().getOnboarding();
+    return (o && o.answers && REL_ONB[o.answers.status]) || "";
+  }
+  let pfRel = "";
+  function renderRel() {
+    const wrap = $("#pfRel");
+    wrap.innerHTML = "";
+    [["namoro", "Namoro"], ["noivado", "Noivado"], ["casamento", "Casamento"], ["nao", "Prefiro não informar"]].forEach(([v, label]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pf-opt" + (pfRel === v ? " is-selected" : "");
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", pfRel === v ? "true" : "false");
+      b.textContent = label;
+      b.addEventListener("click", () => { pfRel = v; renderRel(); });
       wrap.appendChild(b);
     });
   }
@@ -838,7 +913,7 @@
     }
     const btn = $("#pfSave");
     btn.disabled = true;
-    const ok = await auth().saveProfile({ name, gender: pfGender, spouse: $("#pfSpouse").value, specialDate: sd || null, specialLabel: sd ? pfDateLabel : null });
+    const ok = await auth().saveProfile({ name, gender: pfGender, spouse: $("#pfSpouse").value, specialDate: sd || null, specialLabel: sd ? pfDateLabel : null, relationship: pfRel });
     btn.disabled = false;
     if (!ok) { err.textContent = "Não foi possível salvar agora. Tente de novo."; err.hidden = false; return; }
     app().showToast("Perfil atualizado.");
@@ -1325,7 +1400,7 @@
     $("#quickPlay").addEventListener("click", playQuick);
     $("#levelsBtn").addEventListener("click", openLevels);
     $("#secretCard").addEventListener("click", openSecret);
-    document.querySelectorAll("[data-cantada]").forEach((b) => b.addEventListener("click", () => playDaily("cantada", b.dataset.cantada)));
+    renderCantaIdle();
     $("#peekBtn").addEventListener("click", askPeek);
     $("#pkGo").addEventListener("click", doPeek);
     $("#buyFreeze").addEventListener("click", buyFreeze);

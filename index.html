@@ -614,13 +614,13 @@
 <button type="button" class="btn btn--ghost btn--lg btn--block exp-btn" id="rtOpen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg><span>Girar</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 </article>
 </div>
-<section class="cant-card" aria-labelledby="cantTitle">
+<section class="cant-card" id="cantaCard" aria-labelledby="cantTitle">
 <span class="exp-ico cant-ico"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 <g class="bolt"><path d="M12 2.2a9 9 0 1 1-4.3 16.9L3.4 20.6l1.5-4.2A9 9 0 0 1 12 2.2Z" fill="#FB1669" stroke="#FB1669" stroke-width="1.2" stroke-linejoin="round"/>
 <g fill="#FFF7FF"><circle class="td" style="--i:0" cx="8" cy="11.2" r="1.4"/><circle class="td" style="--i:1" cx="12" cy="11.2" r="1.4"/><circle class="td" style="--i:2" cx="16" cy="11.2" r="1.4"/></g></g>
 <g fill="#FFF7FF"><circle class="fk" cx="3" cy="4" r="0.7" style="--d:0s;--t:3.2s;--x:-2px;--y:-3px"/><circle class="fk" cx="21" cy="5" r="0.9" style="--d:0.9s;--t:2.8s;--x:2px;--y:-4px"/><circle class="fk" cx="22" cy="15" r="0.6" style="--d:1.7s;--t:3.4s;--x:3px;--y:-2px"/><circle class="fk" cx="2.5" cy="13" r="0.6" style="--d:2.3s;--t:3s;--x:-3px;--y:-2px"/><circle class="fk" cx="19" cy="22" r="0.7" style="--d:0.5s;--t:3.6s;--x:2px;--y:-4px"/><circle class="fk" cx="6" cy="1.5" r="0.5" style="--d:1.3s;--t:2.6s;--x:-1px;--y:-3px"/><circle class="fk" cx="15" cy="1" r="0.6" style="--d:2s;--t:3.1s;--x:1px;--y:-3px"/></g></svg></span>
 <div class="cant-txt"><b id="cantTitle">Cantada do dia</b><small id="cantSub">Uma cantada para derreter seu amor. 1 por dia grátis.</small></div>
-<div class="cant-btns"><button type="button" class="cant-btn" data-cantada="h">Ele fala</button><button type="button" class="cant-btn" data-cantada="m">Ela fala</button></div>
+<div class="cant-body" id="cantBody"></div>
 </section>
 <button type="button" class="secret-card" id="secretCard"><svg class="secret-art" viewBox="0 0 160 90" fill="none" aria-hidden="true"><rect x="30" y="22" width="100" height="60" rx="8" fill="rgba(251, 22, 105,.16)" stroke="#ff80bd" stroke-width="2"/><path d="M32 26l48 34 48-34" stroke="#ff80bd" stroke-width="2"/><path d="M80 78c-9-6-11-11-8-14 2-2 6-1 8 2 2-3 6-4 8-2 3 3 1 8-8 14Z" fill="#fb1669"/></svg><span class="secret-ico"><svg class="ax" width="48" height="48" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#axLock"/></svg></span><span class="secret-txt"><b id="secretTitle">Carta secreta do dia</b><small id="secretSub">Uma prévia do conteúdo Premium</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 <button type="button" class="btn btn--ghost btn--lg btn--block peek-btn" id="peekBtn" hidden><span class="peek-fan" aria-hidden="true"><i class="pf pf--eco"></i><i class="pf pf--rosa"></i><b class="pk-sp" style="left:6px;top:20px;--x:-4px;--y:-22px;--d:0s"></b><b class="pk-sp" style="left:60px;top:14px;--x:5px;--y:-20px;--d:1.1s"></b><b class="pk-sp" style="left:34px;top:6px;--x:-1px;--y:-18px;--d:2.2s"></b><b class="pk-sp" style="left:58px;top:34px;--x:2px;--y:-16px;--d:3s"></b></span><span id="peekLbl">Espiar outra carta premium</span></button>
@@ -841,6 +841,7 @@
             <div class="au-field"><label for="pfName">Como quer ser chamado(a)</label><div class="au-input"><input id="pfName" type="text" maxlength="40" autocomplete="given-name"></div></div>
             <div class="au-field"><label for="pfSpouse">Nome do(a) cônjuge</label><div class="au-input"><input id="pfSpouse" type="text" maxlength="16" autocomplete="off" placeholder="Opcional"></div><span class="au-hint">Aparece no termômetro do casal e já vem preenchido na hora de jogar. Guardamos só o nome que você escrever aqui.</span></div>
             <div class="au-field"><label id="pfDateLbl">Data especial do casal</label><div class="pf-seg pf-seg--4" id="pfDateLabel" role="radiogroup" aria-labelledby="pfDateLbl"></div><div class="au-input pf-date"><input id="pfSpecialDate" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" autocomplete="off" data-mask="date" aria-label="Data especial do casal"><button type="button" class="pf-cal-btn" id="pfCalBtn" aria-label="Abrir calendário" aria-haspopup="dialog" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4 M16 2v4 M3 10h18 M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></button><div class="cal-pop" id="calPop" role="dialog" aria-label="Escolher data" hidden></div></div><span class="au-hint">Opcional. Mostramos no Início há quanto tempo vocês estão juntos e quanto falta para o próximo aniversário.</span></div>
+            <div class="au-field"><label id="pfRelLbl">Situação do relacionamento</label><div class="pf-seg pf-seg--4" id="pfRel" role="radiogroup" aria-labelledby="pfRelLbl"></div><span class="au-hint">Opcional. Ajuda o Ponto a Dois a falar do jeito certo com vocês, como na Cantada do dia.</span></div>
             <div class="au-field"><label id="pfGenderLbl">Gênero</label><div class="pf-seg" id="pfGender" role="radiogroup" aria-labelledby="pfGenderLbl"></div><span class="au-hint">Opcional. Serve só para já preencher o seu nome em "Ele" ou "Ela" na hora de jogar.</span></div>
             <div class="au-field"><label for="pfEmail">E-mail</label><div class="au-input"><input id="pfEmail" type="email" disabled></div></div>
             <div class="au-field"><label for="pfBirth">Data de nascimento</label><div class="au-input"><input id="pfBirth" type="text" disabled></div><span class="au-hint">A data de nascimento e o e-mail não podem ser alterados aqui.</span></div>
@@ -1102,7 +1103,7 @@
               <span class="howto-num">1</span>
               <div>
                 <span class="howto-step-title">Escolham como jogar</span>
-                <p>No <b>Início</b>, vocês têm a <b>Conexão Rápida</b> (3 cartas leves, uns 5 minutos), a <b>Noite de Encontro</b> (sessão guiada de cerca de 20 minutos, que começa leve e vai esquentando) e o <b>Jogo livre</b>. No Jogo livre, escolham as categorias e a intensidade e confirmem os nomes de <b>Ele</b> e <b>Ela</b>, que são obrigatórios. No plano gratuito, todas as categorias estão abertas no nível <b>Leve</b>; os níveis <b>Picante</b> e <b>Intenso</b> são do Premium. A categoria <b>Posições</b> chega em breve. Também tem a <b>Roleta</b>, para deixar a sorte escolher.</p>
+                <p>No <b>Início</b>, vocês têm a <b>Conexão Rápida</b> (3 cartas leves, uns 5 minutos), a <b>Noite de Encontro</b> (sessão guiada de cerca de 20 minutos, que começa leve e vai esquentando) e o <b>Jogo livre</b>. No Jogo livre, escolham as categorias e a intensidade e confirmem os nomes de <b>Ele</b> e <b>Ela</b>, que são obrigatórios. No plano gratuito, todas as categorias estão abertas no nível <b>Leve</b>; os níveis <b>Picante</b> e <b>Intenso</b> são do Premium. A categoria <b>Posições</b> chega em breve. Também tem a <b>Roleta</b>, para deixar a sorte escolher, e a <b>Cantada do dia</b>, uma frase para dizer ao seu amor. Ela usa o seu gênero e a sua situação (namoro, noivado ou casamento) do Perfil; se faltar algo, o app pergunta na hora. No plano gratuito é uma cantada por dia; no Premium, quantas quiserem.</p>
               </div>
             </li>
             <li>
@@ -1142,6 +1143,7 @@
               <li><b>Termômetro do casal</b> cada jogo rende pontos de conexão e faz o termômetro subir, passando pelos níveis do casal.</li>
               <li><b>Moedas</b> o saldo aparece na barra de cima, ao lado da sequência. Toquem nele para ver como ganhar de graça: <b>5 moedas</b> no primeiro acesso de cada dia (se não entrarem, não ganham nada) e <b>10 moedas</b> na primeira Conexão Rápida do dia. Elas servem para comprar um <b>Bloqueio de ofensiva</b> (50 moedas), que protege a sequência num dia em que não der para jogar, ou para <b>espiar uma carta premium</b> (30 moedas).</li>
               <li><b>Conexão Rápida</b> três cartas leves, em uns 5 minutos, para se reconectarem quando o dia estiver corrido.</li>
+              <li><b>Perfil</b> em <b>Configurações &gt; seu perfil</b>, informem o gênero e a situação do relacionamento (namoro, noivado ou casamento, ou preferem não informar). Assim o app já fala do jeito certo com vocês.</li>
               <li><b>Data especial do casal</b> em <b>Configurações &gt; seu perfil</b>, digitem a data do namoro, do noivado ou do casamento. O Início passa a mostrar há quanto tempo vocês estão juntos e quanto falta para o próximo aniversário.</li>
               <li><b>Carta secreta do dia</b> uma carta surpresa de um nível acima, como prévia do Premium.</li>
             </ul>
@@ -1150,8 +1152,8 @@
           <div>
             <h3 class="howto-sub">Plano gratuito e Premium</h3>
             <ul class="howto-types">
-              <li><b>Gratuito</b> todas as categorias abertas no nível Leve (mais de 140 cartas), roletas prontas, sequência, pontos e moedas.</li>
-              <li><b>Premium</b> mais de 350 cartas, os níveis Picante e Intenso, a Noite de Encontro completa, roletas criadas por vocês e novas cartas toda semana. Posições chega em breve. Cada pessoa do casal assina o seu.</li>
+              <li><b>Gratuito</b> todas as categorias abertas no nível Leve (mais de 140 cartas), roletas prontas (menos a Noite picante), uma cantada por dia, sequência, pontos e moedas.</li>
+              <li><b>Premium</b> mais de 350 cartas, os níveis Picante e Intenso, a Noite de Encontro completa, roletas criadas por vocês, cantadas à vontade e novas cartas toda semana. Posições chega em breve. Cada pessoa do casal assina o seu.</li>
             </ul>
           </div>
 

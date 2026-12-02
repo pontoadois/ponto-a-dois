@@ -4845,6 +4845,26 @@ section[data-screen="plano"] .app.app--narrow { display: block; max-width: 1120p
 @media (prefers-reduced-motion: reduce) { .exp-ico .fk { animation: none; opacity: .7; } }
 
 
+.cant-body { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; }
+.cant-q { margin: 0; font-size: .95rem; color: rgba(255, 247, 255, .85); }
+.cant-btns--1 { grid-template-columns: 1fr; }
+.cant-btns--3 { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cant-btn--ghost { background: #2a0b1d; border: 1px solid rgba(251, 22, 105, .4); }
+.cant-btns--3 .cant-btn { min-height: 46px; }
+.cant-bub { position: relative; padding: 18px 20px; border-radius: 24px 24px 24px 6px; background: #fb1669; color: #fff7ff; font-size: 1.15rem; line-height: 1.4; font-weight: 600; animation: cantPop .4s cubic-bezier(.2, 1.2, .4, 1); }
+@keyframes cantPop { from { opacity: 0; transform: scale(.9) translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cant-bub { animation: none; } }
+.exp-ico.cant-ico { width: 48px; height: 48px; border-radius: 14px; }
+.exp-ico.cant-ico svg { width: 30px; height: 30px; }
+@media (min-width: 900px) { .cant-card { grid-template-columns: auto 1fr; } .cant-body { grid-column: 1 / -1; } .cant-btns { grid-template-columns: repeat(2, 150px); justify-content: start; } .cant-btns--1 { grid-template-columns: 200px; } .cant-btns--3 { grid-template-columns: repeat(3, 150px); } }
+
+
+.cant-link { border: 0; background: none; padding: 4px 2px; font: inherit; color: #ff6fa3; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+
+.cant-body:empty { display: none; }
+
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }

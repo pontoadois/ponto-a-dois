@@ -78,7 +78,7 @@
     if (!session) { profile = null; avatarUrl = null; onboard = undefined; return; }
     const { data } = await client
       .from("profiles")
-      .select("id, display_name, birth_date, terms_accepted_at, age_verified_at, gender, avatar_path, spouse_name, special_date, special_label")
+      .select("id, display_name, birth_date, terms_accepted_at, age_verified_at, gender, avatar_path, spouse_name, special_date, special_label, relationship")
       .eq("id", session.user.id)
       .maybeSingle();
     profile = data || null;
@@ -432,7 +432,8 @@
   }
 
   // Salva o nome e o gênero ("h", "m" ou "" para não informar)
-  async function saveProfile({ name, gender, spouse, specialDate, specialLabel }) {
+  async function saveProfile({ name, gender, spouse, specialDate, specialLabel, relationship }) {
+    const rel = ["namoro", "noivado", "casamento", "nao"].includes(relationship) ? relationship : null;
     const g = gender === "h" || gender === "m" ? gender : null;
     const sp = String(spouse || "").trim().slice(0, 16) || null;
     // Data especial do casal: precisa vir com o tipo (namoro, noivado, casamento ou outra)
@@ -440,7 +441,7 @@
     const okDate = /^\d{4}-\d{2}-\d{2}$/.test(specialDate || "");
     const sd = okDate && okLabel ? specialDate : null;
     const sl = sd ? specialLabel : null;
-    const { error } = await client.from("profiles").update({ display_name: name, gender: g, spouse_name: sp, special_date: sd, special_label: sl }).eq("id", session.user.id);
+    const { error } = await client.from("profiles").update({ display_name: name, gender: g, spouse_name: sp, special_date: sd, special_label: sl, relationship: rel }).eq("id", session.user.id);
     if (!error) { await loadProfile(); renderHomeUser(); }
     return !error;
   }
