@@ -5029,7 +5029,7 @@ html:not([data-theme="light"]) .screen[data-screen="inicio"] .free-panel .st-til
   .screen[data-screen="roleta"] .rt-stage { width: min(94vw, 400px, calc((100dvh - 430px) * 0.95)); min-width: 270px; }
 }
 @media (max-width: 899px) {
-  .screen[data-screen="roleta"] .rt-top, .screen[data-screen="roleta"] .rt-panel { border-color: transparent; }
+  .screen[data-screen="roleta"] .rt-top, .screen[data-screen="roleta"] .rt-panel { border: 0; }
 }
 
 
