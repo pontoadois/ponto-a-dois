@@ -1417,6 +1417,49 @@
       $("#supSubject").value = c.textContent.trim();
       supLinks();
     }));
+    // Avaliar e sugerir melhorias
+    (function () {
+      const LBL = ["Toque em uma estrela", "Precisa melhorar", "Pode melhorar", "Bom", "Muito bom", "Amei!"];
+      const stars = $$("#fbStars .fb-star"), txt = $("#fbRateTxt"), msg = $("#fbMsg"), send = $("#fbSend");
+      let rating = 0, kind = "sugestao", busy = false;
+      const paint = (n, pop) => {
+        stars.forEach((b, i) => {
+          b.classList.toggle("is-on", i < n); b.setAttribute("aria-checked", i + 1 === rating ? "true" : "false");
+          if (pop && i + 1 === n) { b.classList.remove("is-pop"); void b.offsetWidth; b.classList.add("is-pop"); }
+        });
+        txt.textContent = LBL[n]; txt.classList.toggle("is-set", n > 0);
+      };
+      const check = () => { send.disabled = busy || !(rating > 0 || msg.value.trim().length >= 5); };
+      stars.forEach((b, i) => {
+        b.addEventListener("click", () => { rating = i + 1; paint(rating, true); check(); });
+        b.addEventListener("mouseenter", () => { if (matchMedia("(hover: hover)").matches) paint(i + 1, false); });
+        b.addEventListener("mouseleave", () => paint(rating, false));
+      });
+      $$("#fbKinds .sup-chip").forEach((c) => c.addEventListener("click", () => {
+        $$("#fbKinds .sup-chip").forEach((x) => x.setAttribute("aria-checked", x === c ? "true" : "false"));
+        kind = c.dataset.k;
+      }));
+      msg.addEventListener("input", () => { $("#fbCount").textContent = msg.value.length + "/500"; check(); });
+      const reset = () => {
+        rating = 0; kind = "sugestao"; busy = false; msg.value = ""; $("#fbCount").textContent = "0/500";
+        paint(0, false); send.textContent = "Enviar";
+        $$("#fbKinds .sup-chip").forEach((x, i) => x.setAttribute("aria-checked", i === 0 ? "true" : "false"));
+        $("#fbForm").hidden = false; $("#fbDone").hidden = true; send.hidden = false; $("#fbClose").hidden = true; check();
+      };
+      $("#rowFeedback").addEventListener("click", reset);
+      send.addEventListener("click", async () => {
+        if (send.disabled) return;
+        busy = true; send.disabled = true; send.textContent = "Enviando…";
+        const r = await (window.EntreNosAuth.sendFeedback ? window.EntreNosAuth.sendFeedback({ rating, kind, message: msg.value.trim() }) : Promise.resolve({ ok: false }));
+        if (r && r.ok) {
+          $("#fbForm").hidden = true; $("#fbDone").hidden = false; send.hidden = true; $("#fbClose").hidden = false; $("#fbClose").focus();
+        } else {
+          busy = false; send.textContent = "Enviar"; check();
+          app().showToast(r && r.reason === "limit" ? "Você já enviou várias hoje. Tente de novo amanhã." : "Não foi possível enviar agora. Tente de novo.");
+        }
+      });
+      paint(0, false); check();
+    })();
     supLinks();
     $("#supCopy").addEventListener("click", async () => {
       const mail = "suporte@pontoadois.com.br";

@@ -593,8 +593,17 @@
     return true;
   }
 
+  async function sendFeedback({ rating, kind, message }) {
+    if (!client || !session) return { ok: false, reason: "auth" };
+    try {
+      const { data, error } = await client.rpc("send_feedback", { p_rating: rating || null, p_kind: kind, p_message: message || "" });
+      if (error) return { ok: false, reason: "error" };
+      return data && data.ok ? { ok: true } : { ok: false, reason: (data && data.reason) || "error" };
+    } catch (e) { return { ok: false, reason: "error" }; }
+  }
+
   window.EntreNosAuth = {
-    submitOnboarding, getOnboarding: () => onboard, proceed, changePassword, hasPassword, registerPlay, getStreak, getMonth, getPlan, startCheckout, openPortal, cancelSubscription, requestRefund, getBillingEvents, foundersLeft, getGame, completeQuick, completeGame, getSecret, completeSecret, peekCard, buyFreeze, saveName, saveProfile, uploadAvatar, uploadAvatarBlob, removeAvatar, deleteAccount,
+    sendFeedback, submitOnboarding, getOnboarding: () => onboard, proceed, changePassword, hasPassword, registerPlay, getStreak, getMonth, getPlan, startCheckout, openPortal, cancelSubscription, requestRefund, getBillingEvents, foundersLeft, getGame, completeQuick, completeGame, getSecret, completeSecret, peekCard, buyFreeze, saveName, saveProfile, uploadAvatar, uploadAvatarBlob, removeAvatar, deleteAccount,
     getAvatarUrl: () => avatarUrl,
     getSession: () => session,
     getProfile: () => profile,
