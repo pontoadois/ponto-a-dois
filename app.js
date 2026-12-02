@@ -135,7 +135,7 @@
     const nDays = ((streak && streak.week) || []).length;
     $("#weekLinkSub").textContent = nDays ? `${nDays} ${nDays === 1 ? "dia" : "dias"} de conexão nesta semana` : "Comece a sua sequência";
     $("#premiumHome").hidden = plan.premium;
-    if (!$("#cantaCard").classList.contains("is-open")) renderCantaIdle();
+    renderCantaIdle();
 
     // Plano e nomes: a seção "Jogo livre" mostra a coroa nas categorias premium e já traz o nome do perfil
     const p = auth().getProfile && auth().getProfile();
@@ -422,19 +422,6 @@
   const cantEl = (html) => { $("#cantBody").innerHTML = html; };
   const chips = (list, attr) => `<div class="cant-btns">${list.map(([v, t]) => `<button type="button" class="cant-btn" ${attr}="${v}">${t}</button>`).join("")}</div>`;
 
-  async function cantadaStart() {
-    cantKnown();
-    cant.shown = false;
-    $("#cantaCard").classList.remove("is-open");
-    if (!cant.gender) { cantEl(`<p class="cant-q">Quem vai falar a cantada hoje?</p>${chips([["h", "Ele fala"], ["m", "Ela fala"]], "data-cg")}`); bindCant(); return; }
-    if (!cant.rel) {
-      const f = PARTNER[cant.gender];
-      cantEl("");
-      $("#cantSub").innerHTML = `Para quem é a cantada? ${[["namoro", f.namoro], ["noivado", f.noivado], ["casamento", f.casamento]].map(([v, t]) => `<button type="button" class="cant-link" data-cr="${v}">${cap(t)}</button>`).join('<span aria-hidden="true"> · </span>')}`;
-      bindCant(); return;
-    }
-    await cantadaShow(0);
-  }
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
   async function cantadaShow(skip) {
@@ -459,27 +446,32 @@
       if (!app().isPremium()) { app().showToast("Mais cantadas no mesmo dia são do Premium."); setTimeout(() => app().goTo("plano"), 900); return; }
       cantExtra++; cantadaShow(cantExtra);
     });
-    $("#cantDone").addEventListener("click", () => { dayBump("cantada"); cantExtra = 0; app().showToast("Cantada dita! Voltem amanhã para outra."); cantaReset(); });
+    $("#cantDone").addEventListener("click", () => { dayBump("cantada"); cantExtra = 0; app().showToast("Cantada dita! Volte amanhã para outra."); cantaReset(); });
   }
   let cantExtra = 0;
 
-  function cantaReset() {
-    $("#cantaCard").classList.remove("is-open");
-    $("#cantTitle").textContent = "Cantada do dia";
-    renderCantaIdle();
-  }
+  // A cantada aparece direto no Início. Sem gênero ou sem situação do relacionamento no perfil, fica indisponível.
+  function cantaReset() { cantExtra = 0; renderCantaIdle(); }
   function renderCantaIdle() {
+    cantKnown();
     const prem = app().isPremium();
-    $("#cantSub").textContent = prem ? "Cantadas à vontade para derreter seu amor." : "Uma cantada para derreter seu amor. 1 por dia grátis.";
-    cantEl(`<div class="cant-btns cant-btns--1"><button type="button" class="cant-btn" id="cantGo">Ver a cantada de hoje</button></div>`);
-    $("#cantGo").addEventListener("click", () => {
-      if (!app().isPremium() && dayCount("cantada") >= 1) { app().showToast("A cantada grátis de hoje já foi dita. Mais cantadas são do Premium."); setTimeout(() => app().goTo("plano"), 900); return; }
-      cantadaStart();
-    });
-  }
-  function bindCant() {
-    document.querySelectorAll("[data-cg]").forEach((b) => b.addEventListener("click", () => { cant.gender = b.dataset.cg; cantadaStart(); }));
-    document.querySelectorAll("[data-cr]").forEach((b) => b.addEventListener("click", () => { cant.rel = b.dataset.cr; cantadaStart(); }));
+    const card = $("#cantaCard");
+    if (!cant.gender || !cant.rel) {
+      card.classList.remove("is-open");
+      $("#cantTitle").textContent = "Cantada do dia";
+      $("#cantSub").textContent = "Indisponível por enquanto. Preencha o seu gênero e a situação do relacionamento no perfil.";
+      cantEl(`<div class="cant-btns cant-btns--1"><button type="button" class="cant-btn cant-btn--ghost" id="cantProf">Ir para o perfil</button></div>`);
+      $("#cantProf").addEventListener("click", () => app().goTo("profile"));
+      return;
+    }
+    if (!prem && dayCount("cantada") >= 1) {
+      card.classList.remove("is-open");
+      $("#cantTitle").textContent = "Cantada do dia: dita";
+      $("#cantSub").textContent = "Volte amanhã para outra. Mais cantadas no mesmo dia são do Premium.";
+      cantEl("");
+      return;
+    }
+    cantadaShow(cantExtra);
   }
 
   async function openSecret() {
