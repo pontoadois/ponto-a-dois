@@ -1504,6 +1504,66 @@
     }
   })();
 
+  /* Página pública: mais animação (entrada ao rolar, números que sobem, faixa que corre) */
+  (function () {
+    const home = document.querySelector(".screen--home");
+    if (!home || !home.querySelector(".lpx")) return;
+    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) return;
+    home.classList.add("lpx-fx");
+    const tag = (sel, cls, step) => {
+      home.querySelectorAll(sel).forEach((el) => {
+        const i = [...el.parentElement.children].indexOf(el);
+        el.classList.add("lpx-rv"); if (cls) el.classList.add(cls);
+        el.style.setProperty("--d", Math.min(i * (step || 0.08), 0.6) + "s");
+      });
+    };
+    tag(".lp-stats > div", "", 0.1);
+    tag(".lpx-head");
+    tag(".lpx-pl", "");
+    tag(".lpx-rows li", "lpx-rv--l", 0.12);
+    tag(".lpx-pc", "lpx-rv--r");
+    tag(".lpx-pk", "", 0.12);
+    tag(".lpx-cat", "", 0.06);
+    tag(".lpx-cards article", "", 0.1);
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { root: home, threshold: 0.12 });
+    home.querySelectorAll(".lpx-rv").forEach((el) => io.observe(el));
+    // faixa "Conexão ✦ Carinho ✦ Cumplicidade" correndo sem parar
+    const tk = home.querySelector(".lpx-ticker > div");
+    if (tk) { const h = tk.innerHTML; tk.innerHTML = Array(6).fill("<span>" + h + "</span>").join(""); }
+    // números do topo sobem
+    const st = home.querySelector(".lp-stats");
+    if (st) {
+      const bs = [...st.querySelectorAll("b")].map((b) => { const m = b.textContent.match(/^(\d+)(.*)$/); return m ? { b, n: +m[1], suf: m[2] } : null; }).filter(Boolean);
+      bs.forEach((o) => { o.b.textContent = "0" + o.suf; });
+      const io2 = new IntersectionObserver((es) => {
+        if (!es[0].isIntersecting) return;
+        io2.disconnect();
+        const t0 = performance.now(), D = 1400;
+        const tick = (t) => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); bs.forEach((o) => { o.b.textContent = Math.round(o.n * e) + o.suf; }); if (k < 1) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+      }, { root: home, threshold: 0.5 });
+      io2.observe(st);
+    }
+    // onda ao clicar nos botões
+    home.addEventListener("pointerdown", (ev) => {
+      const b = ev.target.closest("#lpCta, .lp-cta2, .lp-hero-more, .lp-nav-link, .lp-nav a, .lpx-cat--cta button, .lpx-pk--ig a");
+      if (!b) return;
+      const r = b.getBoundingClientRect(), d = document.createElement("span");
+      d.className = "lpx-rip"; d.style.left = ev.clientX - r.left + "px"; d.style.top = ev.clientY - r.top + "px";
+      b.appendChild(d); setTimeout(() => d.remove(), 650);
+    });
+    const sk = document.getElementById("lpSticky");
+    if (sk) sk.addEventListener("pointerdown", (ev) => { const r = sk.getBoundingClientRect(), d = document.createElement("span"); d.className = "lpx-rip"; d.style.left = ev.clientX - r.left + "px"; d.style.top = ev.clientY - r.top + "px"; sk.appendChild(d); setTimeout(() => d.remove(), 650); });
+    // barra de progresso da rolagem
+    const bar = document.createElement("div"); bar.className = "lpx-prog"; bar.setAttribute("aria-hidden", "true"); home.appendChild(bar);
+    let tick2 = false;
+    home.addEventListener("scroll", () => {
+      if (tick2) return; tick2 = true;
+      requestAnimationFrame(() => { tick2 = false; const m = home.scrollHeight - home.clientHeight; bar.style.setProperty("--sp", m > 0 ? Math.min(1, home.scrollTop / m) : 0); });
+    }, { passive: true });
+  })();
+
   /* Termômetro de exemplo: números sobem quando aparece na tela */
   (function () {
     const box = document.getElementById("lpHeat");
