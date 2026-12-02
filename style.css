@@ -4776,7 +4776,7 @@ section[data-screen="plano"] .app.app--narrow { display: block; max-width: 1120p
 
 
 /* Pagina inicial: sem "elastico" do iPhone mostrando fundo escuro atras do topo claro */
-.screen--home { overscroll-behavior-y: none; background: linear-gradient(to bottom, #fff7ff 0, #fff7ff 50%, #160713 50%, #160713 100%); }
+.screen--home { overscroll-behavior-y: none; }
 
 
 /* Celular e tablet: sem a barra rosa com a marca no topo; botao fixo Comecar Jogo com altura normal */
@@ -4785,6 +4785,31 @@ section[data-screen="plano"] .app.app--narrow { display: block; max-width: 1120p
   .screen--home .lp-hero { padding-top: max(36px, calc(env(safe-area-inset-top, 0px) + 20px)); }
 }
 .lp-sticky.btn { min-height: 56px; padding: 0 28px; font-size: 1rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: #fb1669; color: #fff7ff; border: 0; box-shadow: 0 14px 30px rgba(251,22,105,.35); }
+
+
+/* Carta secreta ja feita: titulo e subtitulo em uma linha so */
+.secret-card.is-done .secret-txt { min-width: 0; }
+.secret-card.is-done .secret-txt b, .secret-card.is-done .secret-txt small { white-space: nowrap; }
+@media (max-width: 480px) { .secret-card.is-done .secret-txt b { font-size: clamp(.8rem, 4.1vw, 1.05rem); } .secret-card.is-done .secret-txt small { font-size: clamp(.72rem, 3.5vw, .875rem); } .secret-card.is-done { gap: 12px; padding-left: 16px; padding-right: 16px; } }
+
+
+/* Jogo livre: nomes (Ele / Ela) vem antes e o botao Iniciar jogo fica por ultimo */
+.free-panel[data-lay="a"] > .st-block:nth-child(4) { grid-column: 1; grid-row: 4; }
+.free-panel[data-lay="a"] > .st-cta { grid-row: 5; }
+.free-panel[data-lay="a"] > .st-recap { grid-row: 6; }
+
+
+/* Categoria "Em breve" (cadeado e correntes) e niveis bloqueados no plano gratuito */
+.st-tile.is-soon { position: relative; overflow: hidden; cursor: default; background: #39091f; border-color: rgba(251,22,105,.4); }
+.st-tile.is-soon > :not(.soon-ov):not(.st-check) { opacity: .28; }
+.st-tile.is-soon .st-check { display: none; }
+.soon-ov { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; pointer-events: none; }
+.soon-ov::before { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M-5 -5L105 105M105 -5L-5 105' stroke='%23fb1669' stroke-opacity='.4' stroke-width='6' stroke-linecap='round' stroke-dasharray='9 6' vector-effect='non-scaling-stroke' fill='none'/%3E%3C/svg%3E") center/100% 100% no-repeat; }
+.soon-lock { position: relative; display: grid; color: #ff5c96; filter: drop-shadow(0 0 8px rgba(251,22,105,.75)); }
+.soon-ov b { position: relative; font-size: 1rem; font-weight: 700; color: #fff7ff; }
+.st-opt.is-locked { opacity: .78; }
+.st-opt.is-locked .st-ck { display: none; }
+.st-opt .st-crown { top: 50%; right: 14px; transform: translateY(-50%); }
 
 
 /* ==== AUTO-LIGHT (gerado) ==== */
@@ -4880,3 +4905,4 @@ html[data-theme="light"] .screen[data-screen="roleta"] .rt-sub { color: #2b0a1f;
 html[data-theme="light"] .screen[data-screen="roleta"] .rt-top-sub { color: #6e3a57; }
 html[data-theme="light"] .screen[data-screen="roleta"] .rt-title { color: #2b0a1f; }
 html[data-theme="light"] .screen[data-screen="roleta"] .pf-h { color: #2b0a1f; }
+html[data-theme="light"] .soon-ov b { color: #2b0a1f; }

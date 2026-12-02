@@ -17,6 +17,7 @@
   const INTENSITIES = D.intensities;
   const INT_ORDER = ["leve", "picante", "intenso"];
   const PREMIUM_CATS = D.premiumCats || [];
+  const COMING_SOON = ["posicoes"]; // categorias que ainda não abriram: aparecem com cadeado e "Em breve"
 
   function formatLabel(value) {
     if (value === null || value === undefined) return "";
@@ -277,7 +278,7 @@
     const fe = curTrack() === "fe";
     const cats = state.settings.categories.filter(inTrack).map((id) => catById(id)).filter(Boolean);
     const levels = fe ? allowedDepths() : INT_ORDER.filter((i) => state.settings.intensities.includes(i));
-    const usable = cats.filter((c) => isPremium || !PREMIUM_CATS.includes(c.id)).map((c) => c.id);
+    const usable = cats.filter((c) => !COMING_SOON.includes(c.id)).map((c) => c.id);
     const total = ((D.cards) || []).filter((c) => usable.includes(c.cat) && levels.includes(c.int)).length;
     const lvNames = levels.map((id) => (fe ? DEPTHS : INTENSITIES).find((i) => i.id === id).name);
     const chips = cats.map((c) => `<span class="recap-chip">${c.icon}${c.name}</span>`).join("") || '<span class="recap-empty">Nenhuma categoria marcada</span>';
@@ -307,65 +308,78 @@
   const isDeep = (id) => DEEP_CATS.includes(id);
   const curTrack = () => (state.settings.track === "fe" ? "fe" : "casal");
   const inTrack = (id) => isDeep(id) === (curTrack() === "fe");
-  const trackCats = () => state.settings.categories.filter((c) => inTrack(c) && !prefHidden(c));
+  const trackCats = () => state.settings.categories.filter((c) => inTrack(c) && !prefHidden(c) && !COMING_SOON.includes(c));
   const DEPTHS = [
     { id: "leve", name: "Leve", desc: "Conversa simples e acolhedora" },
     { id: "picante", name: "Profundo", desc: "Mais pessoal e sincero" },
     { id: "intenso", name: "Muito profundo", desc: "De coração aberto, sem pressa" },
   ];
 
+  const LOCK_SVG = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15" r="1.2" fill="currentColor"/></svg>';
+
   function catTile(cat, locked) {
-    const on = state.settings.categories.includes(cat.id);
+    const soon = COMING_SOON.includes(cat.id);
+    const on = !soon && state.settings.categories.includes(cat.id);
     const art = (D.categoryArt || {})[cat.id] || "";
     const tile = document.createElement("button");
     tile.type = "button";
     tile.className = "st-tile" + (on ? " is-selected" : "");
     tile.dataset.cat = cat.id;
+    if (soon) { tile.classList.add("is-soon"); tile.setAttribute("aria-disabled", "true"); }
     tile.setAttribute("aria-pressed", on ? "true" : "false");
     tile.innerHTML = `<span class="st-check">${CHECK_SVG}</span>
       ${locked ? `<span class="st-crown" title="Parte do conteúdo é premium">${CROWN_SVG}</span>` : ""}
       <span class="st-tile-ico">${cat.icon}</span>
       <span class="st-tile-name">${cat.name}</span>
       <span class="st-tile-sub">${cat.sub || ""}</span>
-      ${art ? `<img class="tile-art" src="${art}" alt="" loading="lazy" decoding="async">` : ""}`;
+      ${art ? `<img class="tile-art" src="${art}" alt="" loading="lazy" decoding="async">` : ""}
+      ${soon ? `<span class="soon-ov"><span class="soon-lock">${LOCK_SVG}</span><b>Em breve</b></span>` : ""}`;
     if (art) tile.classList.add("has-art");
-    tile.addEventListener("click", () => toggleCategory(cat.id));
+    tile.addEventListener("click", () => { if (soon) { showToast("Posições chega em breve."); return; } toggleCategory(cat.id); });
     return tile;
   }
 
   // Escala de níveis (3 passos): usada na intensidade do casal e na profundidade de Fé e Família
   function buildScale(items, on, wrap, fillEl, helpEl, onToggle, prefix) {
+    const lockedIds = isPremium ? [] : PREMIUM_LEVELS;
     const idxs = on.map((i) => INT_ORDER.indexOf(i));
     const lo = Math.min(...idxs), hi = Math.max(...idxs);
     wrap.innerHTML = "";
     items.forEach((it, k) => {
       if (prefComfort() && it.id === "intenso") return;
       const sel = on.includes(it.id);
+      const lock = lockedIds.includes(it.id);
       const opt = document.createElement("button");
       opt.type = "button";
-      opt.className = "st-opt" + (sel ? " is-on" : "");
+      opt.className = "st-opt" + (sel ? " is-on" : "") + (lock ? " is-locked" : "");
       opt.dataset.int = it.id;
       opt.setAttribute("role", "checkbox");
       opt.setAttribute("aria-checked", sel ? "true" : "false");
       opt.innerHTML = `<span class="st-lv" aria-hidden="true">${[0, 1, 2].map((n) => `<i class="${n <= k ? "f" : ""}"></i>`).join("")}</span>
         <span class="st-ot"><b>${it.name}</b><small>${it.desc}</small></span>
         <span class="st-ck" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>`;
-      opt.addEventListener("click", () => onToggle(it.id));
+      if (lock) {
+        opt.insertAdjacentHTML("beforeend", `<span class="st-crown" title="Premium">${CROWN_SVG}</span>`);
+        opt.setAttribute("aria-label", it.name + " (Premium)");
+        opt.addEventListener("click", () => showToast("Picante e Intenso fazem parte do Premium."));
+      } else opt.addEventListener("click", () => onToggle(it.id));
       wrap.appendChild(opt);
     });
     wrap.style.gridTemplateColumns = prefComfort() ? "repeat(2, 1fr)" : "";
     if (fillEl) { fillEl.style.marginLeft = lo * 50 + "%"; fillEl.style.width = (hi - lo) * 50 + "%"; }
     const names = on.map((id) => items.find((i) => i.id === id).name);
-    helpEl.textContent = names.length === 1 ? `Só cartas ${names[0]}.` : `Mistura as cartas de ${names.slice(0, -1).join(", ")} e ${names[names.length - 1]}.`;
+    helpEl.textContent = names.length === 1 ? `Só cartas ${names[0]}.${lockedIds.length ? " Os outros níveis são do Premium." : ""}` : `Mistura as cartas de ${names.slice(0, -1).join(", ")} e ${names[names.length - 1]}.`;
   }
 
   function renderSetup() {
     const catWrap = $("#categoryChips");
     if (!catWrap) return;
+    if (!isPremium) { state.settings.intensities = ["leve"]; state.settings.depths = ["leve"]; }
+    state.settings.categories = state.settings.categories.filter((c) => !COMING_SOON.includes(c));
     // Categorias (a pessoa marca quantas quiser)
     catWrap.innerHTML = "";
     CATEGORIES.filter((cat) => !prefHidden(cat.id) && inTrack(cat.id)).forEach((cat) => {
-      const locked = !isPremium && PREMIUM_CATS.includes(cat.id);
+      const locked = false;
       catWrap.appendChild(catTile(cat, locked));
     });
     $$("#trackTabs [data-track]").forEach((b) => {
@@ -399,6 +413,7 @@
   });
 
   function toggleCategory(id) {
+    if (COMING_SOON.includes(id)) return;
     const list = state.settings.categories;
     const idx = list.indexOf(id);
     if (idx >= 0) {
@@ -526,13 +541,15 @@
      ============================================================ */
 
   // Níveis escolhidos pela pessoa (qualquer combinação)
+  // Plano gratuito: só o nível Leve. Picante e Intenso (e Profundo / Muito profundo) são do Premium.
+  const PREMIUM_LEVELS = ["picante", "intenso"];
   function allowedInts() {
-    const l = INT_ORDER.filter((i) => state.settings.intensities.includes(i) && !(prefComfort() && i === "intenso"));
+    const l = INT_ORDER.filter((i) => state.settings.intensities.includes(i) && !(prefComfort() && i === "intenso") && (isPremium || !PREMIUM_LEVELS.includes(i)));
     return l.length ? l : ["leve"];
   }
 
   function allowedDepths() {
-    const l = INT_ORDER.filter((i) => (state.settings.depths || ["leve", "picante"]).includes(i) && !(prefComfort() && i === "intenso"));
+    const l = INT_ORDER.filter((i) => (state.settings.depths || ["leve", "picante"]).includes(i) && !(prefComfort() && i === "intenso") && (isPremium || !PREMIUM_LEVELS.includes(i)));
     return l.length ? l : ["leve"];
   }
 
@@ -611,6 +628,7 @@
   }
 
   function cardPool(cats, ints) {
+    cats = cats.filter((c) => !COMING_SOON.includes(c));
     const depths = allowedDepths();
     let pool = D.cards.filter((c) => cats.includes(c.cat) && (isDeep(c.cat) ? depths : ints).includes(c.int));
     if (cats.includes("posicoes")) pool = pool.concat(positionCards(ints));

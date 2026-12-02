@@ -957,19 +957,21 @@
   /* ---------- Meu plano ---------- */
   // 1 = incluído, 0 = só no Premium
   const FREE_FEAT = [
-    [1, "70 cartas do nível Leve"],
-    [1, "Categorias Conexão, Diversão e Verdade"],
+    [1, "Mais de 140 cartas no nível Leve"],
+    [1, "Todas as categorias abertas no nível Leve"],
+    [1, "Roletas prontas para girar"],
     [1, "Sequência diária, pontos e moedas"],
     [0, "Níveis Picante e Intenso"],
-    [0, "Categorias Carinho, Intimidade e Posições"],
-    [0, "Noite de Encontro"],
+    [0, "Criar suas próprias roletas"],
+    [0, "Noite de Encontro completa"],
   ];
   const PAID_FEAT = [
-    [1, "Mais de 350 cartas em 11 categorias"],
+    [1, "Mais de 350 cartas nas categorias do jogo"],
     [1, "Todos os níveis: Leve, Picante e Intenso"],
-    [1, "Carinho, Intimidade e Posições (com ilustrações)"],
     [1, "Noite de Encontro completa"],
+    [1, "Crie suas próprias roletas"],
     [1, "Novas cartas toda semana"],
+    [1, "Posições, assim que forem lançadas"],
     [1, "Cada pessoa do casal assina o seu"],
   ];
 
