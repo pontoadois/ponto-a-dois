@@ -1531,20 +1531,6 @@
     // faixa "Conexão ✦ Carinho ✦ Cumplicidade" correndo sem parar
     const tk = home.querySelector(".lpx-ticker > div");
     if (tk) { const h = tk.innerHTML; tk.innerHTML = Array(6).fill("<span>" + h + "</span>").join(""); }
-    // números do topo sobem
-    const st = home.querySelector(".lp-stats");
-    if (st) {
-      const bs = [...st.querySelectorAll("b")].map((b) => { const m = b.textContent.match(/^(\d+)(.*)$/); return m ? { b, n: +m[1], suf: m[2] } : null; }).filter(Boolean);
-      bs.forEach((o) => { o.b.textContent = "0" + o.suf; });
-      const io2 = new IntersectionObserver((es) => {
-        if (!es[0].isIntersecting) return;
-        io2.disconnect();
-        const t0 = performance.now(), D = 1400;
-        const tick = (t) => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); bs.forEach((o) => { o.b.textContent = Math.round(o.n * e) + o.suf; }); if (k < 1) requestAnimationFrame(tick); };
-        requestAnimationFrame(tick);
-      }, { root: home, threshold: 0.5 });
-      io2.observe(st);
-    }
     // onda ao clicar nos botões
     home.addEventListener("pointerdown", (ev) => {
       const b = ev.target.closest("#lpCta, .lp-cta2, .lp-hero-more, .lp-nav-link, .lp-nav a, .lpx-cat--cta button, .lpx-pk--ig a");
