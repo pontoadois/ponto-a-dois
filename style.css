@@ -5033,6 +5033,15 @@ html:not([data-theme="light"]) .screen[data-screen="inicio"] .free-panel .st-til
 }
 
 
+/* Roleta no tablet: cartão centralizado e com cantos arredondados */
+@media (min-width: 600px) and (max-width: 899px) {
+  .screen--app[data-screen="roleta"]:not(.screen--plans) { padding-top: 16px; padding-bottom: 16px; }
+  .screen[data-screen="roleta"] .rt-app { margin-top: auto; margin-bottom: auto; }
+  .screen[data-screen="roleta"] .rt-top { margin: 0; border-radius: 30px 30px 0 0; }
+  .screen[data-screen="roleta"] .rt-panel { margin: 0; min-height: 0; padding-bottom: 20px; border-radius: 0 0 30px 30px; }
+}
+
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }
