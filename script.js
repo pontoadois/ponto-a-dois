@@ -1464,3 +1464,16 @@
     setTimeout(function () { box.classList.remove("is-open"); }, 3200);
   }, 6500);
 })();
+
+
+/* Roleta: flocos de brilho flutuando no fundo da pagina */
+(function () {
+  var bg = document.getElementById("rtBg");
+  if (!bg) return;
+  var html = "";
+  for (var i = 0; i < 34; i++) {
+    var s = 6 + Math.random() * 14;
+    html += '<i class="rt-spark" style="--x:' + (Math.random() * 100).toFixed(1) + '%;--y:' + (35 + Math.random() * 65).toFixed(1) + '%;--s:' + s.toFixed(1) + 'px;--t:' + (7 + Math.random() * 8).toFixed(1) + 's;--d:-' + (Math.random() * 14).toFixed(1) + 's;--dx:' + (Math.random() * 90 - 45).toFixed(0) + 'px"></i>';
+  }
+  bg.innerHTML = html;
+})();
