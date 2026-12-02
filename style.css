@@ -4885,10 +4885,24 @@ section[data-screen="plano"] .app.app--narrow { display: block; max-width: 1120p
 
 
 .screen[data-screen="inicio"] .heat-head { gap: 12px; }
-.screen[data-screen="inicio"] .heat-card .chip-st > svg { width: 38px; height: 38px; padding: 9px; box-sizing: border-box; border-radius: 12px; background: linear-gradient(155deg, #450221, #160713); border: 1px solid rgba(251, 22, 105, 0.35); }
+.screen[data-screen="inicio"] .heat-card .chip-st { background: linear-gradient(155deg, #450221, #160713); border: 1px solid rgba(251, 22, 105, 0.35); border-radius: 18px; box-shadow: none; }
 
 
 @media (max-width: 600px) { .screen[data-screen="inicio"] .heat-card .heat-lbl { margin-left: 68px; } }
+
+
+.pm-banner .pm-crown { width: 56px; height: 56px; align-items: center; justify-content: center; border-radius: 18px; background: linear-gradient(155deg, #450221, #160713); border: 1px solid rgba(251, 22, 105, 0.35); }
+.pm-banner .pm-crown svg { width: 38px; height: 38px; animation: expFloat 3.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .pm-banner .pm-crown svg { animation: none; } }
+
+
+.screen[data-screen="inicio"] .cant-card:not(.is-open), .screen[data-screen="inicio"] .secret-card, .screen[data-screen="inicio"] .peek-btn, .screen[data-screen="inicio"] .pm-banner { min-height: 108px; box-sizing: border-box; }
+.screen[data-screen="inicio"] .cant-card:not(.is-open) { align-content: center; }
+.screen[data-screen="inicio"] .peek-btn { border: 1px solid rgba(251, 22, 105, 0.4); }
+@media (min-width: 900px) { .screen[data-screen="inicio"] .cant-card:not(.is-open), .screen[data-screen="inicio"] .secret-card, .screen[data-screen="inicio"] .peek-btn, .screen[data-screen="inicio"] .pm-banner { height: 108px; } }
+
+
+.screen[data-screen="inicio"] .cant-card, .screen[data-screen="inicio"] .secret-card, .screen[data-screen="inicio"] .peek-btn, .screen[data-screen="inicio"] .pm-banner { margin-top: 0; margin-bottom: 0; }
 
 
 /* ==== AUTO-LIGHT (gerado) ==== */
