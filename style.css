@@ -5024,6 +5024,15 @@ html:not([data-theme="light"]) .screen[data-screen="inicio"] .free-panel .st-til
 .screen--home .lpx-cat:not(.lpx-cat--cta) { border: 1px solid rgba(251, 22, 105, 0.4); box-sizing: border-box; }
 
 
+/* Roleta no celular e no tablet: roda maior */
+@media (max-width: 899px) {
+  .screen[data-screen="roleta"] .rt-stage { width: min(94vw, 400px, calc((100dvh - 430px) * 0.95)); min-width: 270px; }
+}
+@media (max-width: 899px) {
+  .screen[data-screen="roleta"] .rt-top, .screen[data-screen="roleta"] .rt-panel { border-color: transparent; }
+}
+
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }

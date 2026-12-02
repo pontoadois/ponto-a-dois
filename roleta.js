@@ -63,10 +63,15 @@
       let fill = COLORS[i % COLORS.length];
       if (i === n - 1 && n > 1 && n % COLORS.length === 1) fill = COLORS[2];
       const ink = LIGHT[fill] ? "#450221" : "#FFF7FF";
-      const label = t.length > 11 ? t.slice(0, 10) + "…" : t;
-      const fs = n <= 6 ? 7.8 : 7;
+      const label = t.length > 14 ? t.slice(0, 13) + "…" : t;
+      const base = n <= 6 ? 7.8 : 7;
+      const fs = Math.max(5.4, Math.min(base, 46 / (0.62 * label.length))).toFixed(2);
+      // fatias da esquerda: texto de cabeça para cima (lê do aro para o centro)
+      const mid = (((i + 0.5) * seg) % 360 + 360) % 360, flip = mid > 180;
+      const tr = flip ? `rotate(${(mid + 90).toFixed(2)} 100 100)` : `rotate(${(mid - 90).toFixed(2)} 100 100)`;
+      const tx = flip ? 32 : 168, anc = flip ? "start" : "end";
       slices += `<path d="M100 100 L${x1.toFixed(2)} ${y1.toFixed(2)} A${R} ${R} 0 ${seg > 180 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}Z" fill="${fill}" stroke="#FFF7FF" stroke-opacity=".35" stroke-width=".8"/>` +
-        `<text transform="rotate(${((i + 0.5) * seg - 90).toFixed(2)} 100 100)" x="168" y="100" text-anchor="end" dominant-baseline="central" font-size="${fs}" font-weight="700" fill="${ink}" font-family="Poppins, system-ui, sans-serif">${esc(label)}</text>`;
+        `<text transform="${tr}" x="${tx}" y="100" text-anchor="${anc}" dominant-baseline="central" font-size="${fs}" font-weight="700" fill="${ink}" font-family="Poppins, system-ui, sans-serif">${esc(label)}</text>`;
     });
     let bulbs = "";
     for (let k = 0; k < 20; k++) {
