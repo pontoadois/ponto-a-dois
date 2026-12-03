@@ -577,7 +577,7 @@
     const btn = $("#buyFreeze");
     btn.disabled = true;
     const r = await auth().buyFreeze();
-    if (r && r.ok) app().showToast("Bloqueio de ofensiva comprado.");
+    if (r && r.ok) { app().showToast("Bloqueio de ofensiva comprado."); if (window.EntreNosSfx) window.EntreNosSfx.play("bloqueio"); }
     else app().showToast({ coins: `Você precisa de ${game.cfg.freeze_cost} moedas.`, max: "Você já tem o máximo de bloqueios." }[r && r.reason] || "Não foi possível comprar agora.");
     await load();
     renderStreak();
@@ -1289,7 +1289,10 @@
       $("#welNum").textContent = n;
       $("#welLbl").textContent = n === 1 ? "dia seguido" : "dias seguidos";
       $("#welWeek").innerHTML = weekHtml();
+      const wc = $("#modalWelcome .welcome-card");
+      if (wc) wc.classList.toggle("is-shield", sh > 0);
       app().openModal("welcome");
+      if (sh > 0 && window.EntreNosSfx) window.EntreNosSfx.play("bloqueio", { delay: 0.1 });
       const ok = $("#welOk");
       if (ok) ok.focus();
     };
@@ -1302,7 +1305,7 @@
   function playChest(coins, then) {
     const box = $("#chestBox"), btn = $("#chestBtn");
     if (!box || !btn) { if (then) then(); return; }
-    box.classList.remove("is-open");
+    box.classList.remove("is-open", "is-shaking");
     $("#chestNum").textContent = "0";
     $("#chestCount").hidden = true;
     $("#chSub").textContent = "Toque no baú para abrir.";
@@ -1316,21 +1319,33 @@
     if (!s || s.opened) return;
     s.opened = true;
     const box = $("#chestBox"), num = $("#chestNum"), btn = $("#chestBtn");
-    box.classList.add("is-open");
-    $("#chSub").textContent = "Você ganhou moedas por entrar hoje.";
-    $("#chestCount").hidden = false;
     const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) num.textContent = s.coins;
-    else {
-      const t0 = performance.now();
-      const tick = (t) => {
-        const k = Math.min(1, Math.max(0, (t - t0 - 350) / 900));
-        num.textContent = Math.round(s.coins * k);
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }
-    btn.textContent = "Continuar";
+    const reveal = () => {
+      if (chestState !== s) return; // fechou antes de abrir
+      box.classList.remove("is-shaking");
+      box.classList.add("is-open");
+      if (window.EntreNosSfx) window.EntreNosSfx.play("bau");
+      $("#chSub").textContent = "Você ganhou moedas por entrar hoje.";
+      $("#chestCount").hidden = false;
+      if (reduce) num.textContent = s.coins;
+      else {
+        const t0 = performance.now();
+        const tick = (t) => {
+          const k = Math.min(1, Math.max(0, (t - t0 - 350) / 900));
+          num.textContent = Math.round(s.coins * k);
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+      btn.textContent = "Continuar";
+      s.ready = true;
+    };
+    if (reduce) { reveal(); return; }
+    // Primeiro o baú trancado balança (som de tranca), depois a tampa abre
+    $("#chSub").textContent = "Abrindo…";
+    box.classList.add("is-shaking");
+    if (window.EntreNosSfx) window.EntreNosSfx.play("trancado");
+    setTimeout(reveal, 1080);
   }
   (function initPeekFan() {
     const B = window.CARD_BACKS;
@@ -1343,7 +1358,7 @@
     const m = $("#modalChest"), box = $("#chestBox"), btn = $("#chestBtn");
     if (!m || !box || !btn) return;
     box.addEventListener("click", openChest);
-    btn.addEventListener("click", () => { if (!chestState || !chestState.opened) openChest(); else app().closeModal(); });
+    btn.addEventListener("click", () => { if (!chestState || !chestState.opened) openChest(); else if (chestState.ready) app().closeModal(); });
     // Ao fechar o baú (botão, Esc...), segue para o aviso da ofensiva
     new MutationObserver(() => {
       const s = chestState;

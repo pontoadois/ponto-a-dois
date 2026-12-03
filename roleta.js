@@ -114,6 +114,7 @@
     const jitter = (Math.random() - 0.5) * seg * 0.6;
     const desired = (((360 - (idx + 0.5) * seg - jitter) % 360) + 360) % 360;
     const delta = ((desired - (rot % 360) + 360) % 360) + 360 * (reduce() ? 1 : 5);
+    if (window.EntreNosSfx && !reduce()) window.EntreNosSfx.spinTicks(n, rot, delta, 4.2);
     rot += delta;
     const g = $("#rtSpinG");
     $("#rtWheel").classList.add("is-spin");
@@ -128,7 +129,7 @@
       $("#rwWin").textContent = cur.opts[idx];
       $("#rwFrom").textContent = cur.name || "";
       if (window.EntreNosApp && window.EntreNosApp.openModal) window.EntreNosApp.openModal("rtwin");
-      if (window.EntreNosFx && window.EntreNosFx.chime) { try { window.EntreNosFx.chime(); } catch { /* ignore */ } }
+      if (window.EntreNosSfx) window.EntreNosSfx.play("roleta");
     };
     let fired = false;
     const once = () => { if (fired) return; fired = true; done(); };
