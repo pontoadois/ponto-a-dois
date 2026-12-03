@@ -1368,6 +1368,7 @@
       chestState = null;
       if (next) setTimeout(next, 220);
     }).observe(m, { attributes: true, attributeFilter: ["class"] });
+    try { const pre = new Image(); pre.src = "img/bau-aberto.webp"; } catch (e) {}
     window.EntreNosChest = { play: playChest };
   })();
 
