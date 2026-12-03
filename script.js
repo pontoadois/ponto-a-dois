@@ -1188,6 +1188,7 @@
     el.classList.remove("is-spin");
     void el.offsetWidth;
     el.classList.add("is-spin");
+    if (window.EntreNosSfx) window.EntreNosSfx.play("carta", { delay: 0.12 });
     renderCard._t1 = setTimeout(apply, 380);
     renderCard._t2 = setTimeout(() => el.classList.remove("is-spin"), 800);
   }

@@ -5083,6 +5083,92 @@ html:not([data-theme="light"]) .screen[data-screen="inicio"] .free-panel .st-til
 @media (prefers-reduced-motion: reduce) { .modal.is-open .rw-card, .modal.is-open .rw-ico svg { animation: none; } }
 
 
+
+.welcome-shield { display: none; position: relative; width: 118px; height: 136px; margin: 0 auto 2px; align-items: center; justify-content: center; }
+.welcome-card.is-shield .welcome-flame{display:none}
+.welcome-card.is-shield .welcome-shield{display:flex}
+.sh-svg{display:block;overflow:visible;filter:drop-shadow(0 6px 18px rgba(251,22,105,.45))}
+.welcome-shield::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #fb1669;opacity:0}
+.sh-spark path{opacity:0;transform-box:fill-box;transform-origin:center}
+.modal.is-open .welcome-card.is-shield .sh-svg{animation:shIn .75s cubic-bezier(.2,1.35,.4,1) both}
+.modal.is-open .welcome-card.is-shield .welcome-shield::before{animation:shRing .9s .38s ease-out both}
+.modal.is-open .welcome-card.is-shield .sh-sweep{animation:shSweep 1s .75s ease-in-out both}
+.modal.is-open .welcome-card.is-shield .sp1{animation:shSp .8s .5s ease-out both}
+.modal.is-open .welcome-card.is-shield .sp2{animation:shSp .8s .62s ease-out both}
+.modal.is-open .welcome-card.is-shield .sp3{animation:shSp .8s .72s ease-out both}
+@keyframes shIn{0%{opacity:0;transform:translateY(-26px) scale(.4) rotate(-10deg)}55%{opacity:1;transform:translateY(0) scale(1.1) rotate(2deg)}75%{transform:scale(.96) rotate(-1deg)}100%{opacity:1;transform:none}}
+@keyframes shRing{0%{opacity:.8;transform:scale(.55)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes shSweep{0%{transform:translateX(0) rotate(18deg)}100%{transform:translateX(180px) rotate(18deg)}}
+@keyframes shSp{0%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1.2) rotate(40deg)}100%{opacity:0;transform:scale(.6) rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){.modal.is-open .welcome-card.is-shield *{animation:none!important}.modal.is-open .welcome-card.is-shield .sp1,.modal.is-open .welcome-card.is-shield .sp2,.modal.is-open .welcome-card.is-shield .sp3{opacity:0}}
+
+/* ---- Baú novo (3D) e volumes ---- */
+.ch-hole { opacity: 0; }
+.chest-box.is-open .ch-hole { opacity: 1; transition: opacity 0.3s 0.1s; }
+.chest-box.is-open .ch-lock { opacity: 0.0; transition: opacity 0.2s 0.05s; }
+.ch-lock { transition: opacity 0.2s; }
+.vol-box { display: flex; flex-direction: column; gap: 4px; border-radius: 18px; border: 1px solid var(--glass-brd); background: var(--glass-bg); padding: 8px 14px 4px; }
+.vol-box.is-off { opacity: 0.45; pointer-events: none; }
+.vol-row { display: grid; grid-template-columns: minmax(96px, 38%) 1fr 42px; align-items: center; gap: 12px; min-height: 46px; }
+.vol-row--main { min-height: 52px; }
+.vol-lbl { font-size: 0.95rem; font-weight: 600; }
+.vol-row output { text-align: right; font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+input.vol { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer; --p: 100%; margin: 0; }
+input.vol::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(to right, #fb1669 var(--p), rgba(255, 247, 250, 0.18) var(--p)); }
+input.vol::-moz-range-track { height: 6px; border-radius: 6px; background: rgba(255, 247, 250, 0.18); }
+input.vol::-moz-range-progress { height: 6px; border-radius: 6px; background: #fb1669; }
+input.vol::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: #fb1669; border: 3px solid #fff7ff; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35); }
+input.vol::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fb1669; border: 3px solid #fff7ff; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35); }
+input.vol:focus-visible { outline: 2px solid #fb1669; outline-offset: 4px; border-radius: 8px; }
+input.vol:disabled { cursor: default; }
+.vol-det { border: 0; background: transparent; box-shadow: none; margin: 0 -14px; }
+.vol-det > summary { padding: 8px 14px; }
+.vol-list { padding: 0 14px 10px; display: flex; flex-direction: column; }
+.vol-reset { align-self: flex-start; margin-top: 8px; min-height: 40px; }
+@media (max-width: 420px) { .vol-row { grid-template-columns: 1fr 42px; row-gap: 0; } .vol-lbl { grid-column: 1 / -1; } input.vol { grid-column: 1; } }
+html[data-theme="light"] .vol-box { background: #fff; border-color: rgba(69, 2, 33, 0.14); }
+html[data-theme="light"] input.vol::-webkit-slider-runnable-track { background: linear-gradient(to right, #fb1669 var(--p), rgba(69, 2, 33, 0.14) var(--p)); }
+html[data-theme="light"] input.vol::-moz-range-track { background: rgba(69, 2, 33, 0.14); }
+html[data-theme="light"] input.vol::-webkit-slider-thumb { border-color: #fff; }
+html[data-theme="light"] input.vol::-moz-range-thumb { border-color: #fff; }
+
+
+.screen[data-screen="prefs"] .vol-box { background: var(--soft-card); border-color: transparent; border-radius: 26px; box-shadow: var(--soft-shadow); padding: 10px 18px 6px; }
+.screen[data-screen="prefs"] .vol-det, .screen[data-screen="prefs"] .vol-det[open] { background: transparent; border: 0; box-shadow: none; border-radius: 0; margin: 0 -18px; }
+.screen[data-screen="prefs"] .vol-det > summary { padding: 10px 18px; }
+.screen[data-screen="prefs"] .vol-list { padding: 0 18px 12px; }
+.vol-reset { padding: 0 20px; }
+
+
+
+/* ---- Baú: balança trancado, depois abre com movimento fluido ---- */
+@keyframes chRattle {
+  0%, 12% { transform: none; }
+  14% { transform: translateX(-2px) rotate(-4deg); } 20% { transform: translateX(2px) rotate(3deg); } 26% { transform: rotate(-1.6deg); } 32%, 41% { transform: none; }
+  43% { transform: translateX(2px) rotate(4.5deg); } 50% { transform: translateX(-2px) rotate(-3deg); } 56% { transform: rotate(1.4deg); } 62%, 65% { transform: none; }
+  67% { transform: translateX(-3px) rotate(-5deg); } 73% { transform: translateX(2px) rotate(3.6deg); } 78%, 80% { transform: none; }
+  82% { transform: translateX(3px) rotate(4.4deg); } 86% { transform: translateX(-2px) rotate(-3.4deg); } 90% { transform: rotate(1.6deg); }
+  94% { transform: scale(1.03, 0.95); } 100% { transform: scale(0.99, 1.02); }
+}
+@keyframes chPop { 0% { transform: scale(0.99, 1.02); } 22% { transform: scale(1.06, 0.93); } 52% { transform: scale(0.98, 1.03); } 78% { transform: scale(1.01, 0.995); } 100% { transform: none; } }
+@keyframes chLidOut { 0% { opacity: 1; transform: translateY(0) scaleY(1); } 30% { opacity: 1; transform: translateY(-9px) scaleY(0.97); } 100% { opacity: 0; transform: translateY(-6px) scaleY(0.08); } }
+@keyframes chLidIn { 0% { opacity: 0; transform: scaleY(0.05); } 25% { opacity: 1; } 100% { opacity: 1; transform: scaleY(1); } }
+@keyframes chLock { 0% { opacity: 1; transform: translateY(0) scale(1); } 40% { opacity: 1; transform: translateY(-8px) rotate(-8deg) scale(1.1); } 100% { opacity: 0; transform: translateY(10px) scale(0.8); } }
+@keyframes chPile { 0% { opacity: 0; transform: translateY(18px) scale(0.8); } 100% { opacity: 1; transform: none; } }
+@keyframes chPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+.chest-box.is-shaking .ch-svg { transform-origin: 50% 92%; animation: chRattle 1.08s linear both; }
+.chest-box.is-open .ch-svg { transform-origin: 50% 92%; animation: chPop 0.75s cubic-bezier(0.3, 0.6, 0.3, 1) both; }
+.chest-box.is-open .ch-lid { opacity: 0; transition: none; animation: chLidOut 0.45s ease-in-out both; }
+.chest-box.is-open .ch-lid-open { transition: none; opacity: 1; transform: scaleY(1); animation: chLidIn 0.8s cubic-bezier(0.25, 1.4, 0.45, 1) 0.12s both; }
+.chest-box.is-open .ch-lock { transition: none; opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; animation: chLock 0.4s ease-out both; }
+.chest-box.is-open .ch-pile { transition: none; opacity: 1; transform-box: fill-box; transform-origin: 50% 100%; animation: chPile 0.6s cubic-bezier(0.2, 1.3, 0.4, 1) 0.35s both; }
+.chest-box.is-open .ch-glow { animation: chPulse 2.4s ease-in-out 1s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .chest-box.is-shaking .ch-svg, .chest-box.is-open .ch-svg, .chest-box.is-open .ch-lid, .chest-box.is-open .ch-lid-open, .chest-box.is-open .ch-lock, .chest-box.is-open .ch-pile, .chest-box.is-open .ch-glow { animation: none; }
+  .chest-box.is-open .ch-lid { opacity: 0; }
+}
+
+
 /* ==== AUTO-LIGHT (gerado) ==== */
 html[data-theme="light"] .fan-card span { color: #6e3a57; }
 html[data-theme="light"] .fan-card--c span { color: #2b0a1f; }

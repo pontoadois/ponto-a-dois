@@ -9,12 +9,17 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const APP_SCREENS = ["inicio", "streak", "plano", "planos", "perfil", "profile", "prefs", "roleta"];
-  const defaults = { theme: "dark", fs: "md", comfort: false, hidden: [], sound: true };
+  const SND_IDS = ["carta", "roleta", "bau", "conexao", "bloqueio"];
+  const defaults = { theme: "dark", fs: "md", comfort: false, hidden: [], sound: true, vol: 100, vols: {} };
 
   let prefs = (function () {
     try { return Object.assign({}, defaults, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { return Object.assign({}, defaults); }
   })();
   if (!Array.isArray(prefs.hidden)) prefs.hidden = [];
+  if (!prefs.vols || typeof prefs.vols !== "object") prefs.vols = {};
+  const clamp = (n) => Math.max(0, Math.min(100, Math.round(Number(n)))) || 0;
+  // volume de um som (0 a 1) = geral x o do próprio som
+  const vol = (id) => (clamp(prefs.vol == null ? 100 : prefs.vol) / 100) * (clamp(prefs.vols[id] == null ? 100 : prefs.vols[id]) / 100);
 
   function save() { try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch { /* ignore */ } }
 
@@ -41,6 +46,10 @@
     $$("#segSize button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.v === prefs.fs)));
     const sw = $("#swComfort"); if (sw) sw.checked = !!prefs.comfort;
     const snd = $("#swSound"); if (snd) snd.checked = prefs.sound !== false;
+    const volBox = $("#volBox"); if (volBox) volBox.classList.toggle("is-off", prefs.sound === false);
+    const setR = (el, v) => { if (!el) return; el.value = v; el.style.setProperty("--p", v + "%"); el.disabled = prefs.sound === false; const o = el.parentElement.querySelector("output"); if (o) o.textContent = v + "%"; };
+    setR($("#volMaster"), clamp(prefs.vol == null ? 100 : prefs.vol));
+    SND_IDS.forEach((id) => setR($('[data-vol="' + id + '"]'), clamp(prefs.vols[id] == null ? 100 : prefs.vols[id])));
     const box = $("#prefCats");
     if (box) {
       box.innerHTML = "";
@@ -67,10 +76,24 @@
     $$("#segSize button").forEach((b) => b.addEventListener("click", () => set({ fs: b.dataset.v })));
     const sw = $("#swComfort"); if (sw) sw.addEventListener("change", () => set({ comfort: sw.checked }));
     const snd = $("#swSound"); if (snd) snd.addEventListener("change", () => set({ sound: snd.checked }));
+    // Volumes: mexe ao arrastar; ao soltar, toca o som para a pessoa ouvir como ficou
+    const preview = (id) => { const S = window.EntreNosSfx; if (S) S.play(id); };
+    const live = (el) => { el.style.setProperty("--p", el.value + "%"); const o = el.parentElement.querySelector("output"); if (o) o.textContent = el.value + "%"; };
+    const vm = $("#volMaster");
+    if (vm) {
+      vm.addEventListener("input", () => { live(vm); prefs.vol = clamp(vm.value); save(); });
+      vm.addEventListener("change", () => { set({ vol: clamp(vm.value) }); preview("conexao"); });
+    }
+    $$("[data-vol]").forEach((el) => {
+      const id = el.dataset.vol;
+      el.addEventListener("input", () => { live(el); prefs.vols[id] = clamp(el.value); save(); });
+      el.addEventListener("change", () => { set({ vols: Object.assign({}, prefs.vols, { [id]: clamp(el.value) }) }); preview(id); });
+    });
+    const rs = $("#volReset"); if (rs) rs.addEventListener("click", () => { set({ vol: 100, vols: {} }); preview("conexao"); });
     new MutationObserver(apply).observe(document.body, { attributes: true, attributeFilter: ["data-screen"] });
     render();
   });
 
   apply();
-  window.EntreNosPrefs = { get: () => prefs, set, hidden, comfort: () => !!prefs.comfort, sound: () => prefs.sound !== false };
+  window.EntreNosPrefs = { get: () => prefs, set, hidden, comfort: () => !!prefs.comfort, sound: () => prefs.sound !== false, vol };
 })();
