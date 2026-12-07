@@ -1276,8 +1276,16 @@
     const left = game && typeof game.freezes === "number" ? game.freezes : null;
     if (sh > 0) {
       $("#welTitle").textContent = "Sua ofensiva foi protegida!";
-      const quando = sh === 1 ? "ontem" : `em ${sh} dias`;
-      $("#welSub").textContent = `Você não jogou ${quando}, então um bloqueio de ofensiva foi usado e a sequência de ${n} ${n === 1 ? "dia" : "dias"} continua.` + (left !== null ? ` Restam ${left} ${left === 1 ? "bloqueio" : "bloqueios"}.` : "") + " Jogue hoje para mantê-la.";
+      const lost = (reg && reg.lost) || 0;
+      const resta = left !== null ? ` Restam ${left} ${left === 1 ? "bloqueio" : "bloqueios"}.` : "";
+      if (lost > 0) {
+        // não deu para cobrir todos os dias: o bloqueio foi gasto mesmo assim e a sequência recomeçou
+        $("#welTitle").textContent = "Você usou seus bloqueios";
+        $("#welSub").textContent = `Você ficou ${sh + lost} dias sem jogar. ${sh === 1 ? "Um bloqueio foi usado" : `${sh} bloqueios foram usados`}, mas não deu para cobrir todos os dias e a sequência recomeçou.` + resta + " Jogue hoje para começar de novo.";
+      } else {
+        const quando = sh === 1 ? "ontem" : `em ${sh} dias`;
+        $("#welSub").textContent = `Você não jogou ${quando}, então um bloqueio de ofensiva foi usado e a sequência de ${n} ${n === 1 ? "dia" : "dias"} continua.` + resta + " Jogue hoje para mantê-la.";
+      }
     } else if (playedToday) {
       $("#welTitle").textContent = n === 1 ? "Sequência iniciada!" : "Parabéns!";
       $("#welSub").textContent = n === 1 ? "Hoje é o primeiro dia. Volte amanhã para continuar." : "Mais um dia com o Ponto a Dois.";

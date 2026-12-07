@@ -5088,7 +5088,11 @@ html:not([data-theme="light"]) .screen[data-screen="inicio"] .free-panel .st-til
 .welcome-shield { display: none; position: relative; width: 118px; height: 136px; margin: 0 auto 2px; align-items: center; justify-content: center; }
 .welcome-card.is-shield .welcome-flame{display:none}
 .welcome-card.is-shield .welcome-shield{display:flex}
-.sh-svg{display:block;overflow:visible;filter:drop-shadow(0 6px 18px rgba(251,22,105,.45))}
+.sh-svg{display:block;overflow:visible;position:relative;z-index:1}
+/* luz redonda e suave (o drop-shadow no svg cortava num retângulo no iPhone) */
+.welcome-shield::after{content:"";position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-122px 0 0 -130px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle closest-side,rgba(251,22,105,.42) 0%,rgba(251,22,105,.26) 28%,rgba(251,22,105,.1) 58%,rgba(251,22,105,0) 100%)}
+.modal.is-open .welcome-card.is-shield .welcome-shield::after{animation:shGlow 3.2s ease-in-out infinite}
+@keyframes shGlow{0%,100%{opacity:.8;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
 .welcome-shield::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #fb1669;opacity:0}
 .sh-spark path{opacity:0;transform-box:fill-box;transform-origin:center}
 .modal.is-open .welcome-card.is-shield .sh-svg{animation:shIn .75s cubic-bezier(.2,1.35,.4,1) both}
@@ -5101,7 +5105,7 @@ html:not([data-theme="light"]) .screen[data-screen="inicio"] .free-panel .st-til
 @keyframes shRing{0%{opacity:.8;transform:scale(.55)}100%{opacity:0;transform:scale(1.7)}}
 @keyframes shSweep{0%{transform:translateX(0) rotate(18deg)}100%{transform:translateX(180px) rotate(18deg)}}
 @keyframes shSp{0%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1.2) rotate(40deg)}100%{opacity:0;transform:scale(.6) rotate(90deg)}}
-@media (prefers-reduced-motion:reduce){.modal.is-open .welcome-card.is-shield *{animation:none!important}.modal.is-open .welcome-card.is-shield .sp1,.modal.is-open .welcome-card.is-shield .sp2,.modal.is-open .welcome-card.is-shield .sp3{opacity:0}}
+@media (prefers-reduced-motion:reduce){.modal.is-open .welcome-card.is-shield *,.modal.is-open .welcome-card.is-shield .welcome-shield::after{animation:none!important}.modal.is-open .welcome-card.is-shield .sp1,.modal.is-open .welcome-card.is-shield .sp2,.modal.is-open .welcome-card.is-shield .sp3{opacity:0}}
 
 /* ---- Baú novo (3D) e volumes ---- */
 .ch-hole { opacity: 0; }
