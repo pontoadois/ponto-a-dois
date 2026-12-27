@@ -1067,7 +1067,6 @@
     [1, "Todos os níveis: Leve, Picante e Intenso"],
     [1, "Noite de Encontro completa"],
     [1, "Crie suas próprias roletas"],
-    [1, "Novas cartas toda semana"],
     [1, "Posições, assim que forem lançadas"],
     [1, "Cada pessoa do casal assina o seu"],
   ];
