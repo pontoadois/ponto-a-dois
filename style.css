@@ -3767,7 +3767,8 @@ html[data-theme="light"] { --soft-tint: rgba(251, 22, 105, 0.08); }
 
 
 @media screen {
-  .screen[data-screen="streak"] .streak-hero .streak-flame { background: rgba(57,9,31,0.69); border-radius: 30px; box-shadow: inset 0 0 0 1px rgba(255, 247, 255, 0.14); }
+  /* Sequência: cartão vinho com o fogo rosa em destaque, sem a caixa atrás do fogo */
+  .screen[data-screen="streak"] .streak-hero { background: linear-gradient(160deg, #450221, #160713); box-shadow: 0 14px 30px rgba(69, 2, 33, 0.35), inset 0 0 0 1px rgba(251, 22, 105, 0.28); }
 }
 
 
