@@ -145,21 +145,6 @@
     app().prefillPlayers(p && p.display_name ? p.display_name.split(" ")[0] : "", p && p.gender, p && p.spouse_name);
     renderHeat();
 
-    const recents = app().getRecent();
-    $("#recentWrap").hidden = false;
-    $("#recentEmpty").hidden = !!recents.length;
-    $("#recentList").hidden = !recents.length;
-    const list = $("#recentList");
-    list.innerHTML = "";
-    recents.forEach((r) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "recent-item";
-      b.innerHTML = `<span>${svg("heart", 22)}</span><span class="recent-name"></span>`;
-      $(".recent-name", b).textContent = r.label;
-      b.addEventListener("click", () => { app().applyPlay({ categories: r.cats, mode: r.mode }); app().play(r.mode); });
-      list.appendChild(b);
-    });
   }
 
   /* ---------- Termômetro, pontos e moedas ---------- */
