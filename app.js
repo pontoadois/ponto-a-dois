@@ -409,21 +409,43 @@
 
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
+  /* Nível da cantada: quem joga escolhe. Leve é grátis; Picante e Intenso são do Premium. Fica salvo no aparelho. */
+  const CANT_LV = [["leve", "Leve"], ["picante", "Picante"], ["intenso", "Intenso"]];
+  const CANT_CROWN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z M5 21h14"/></svg>';
+  const cantLevel = () => {
+    let v = "leve";
+    try { v = localStorage.getItem("pad-cant-level") || "leve"; } catch { /* ignore */ }
+    if (!CANT_LV.some(([k]) => k === v)) v = "leve";
+    return app().isPremium() ? v : "leve";
+  };
+  const cantLvHtml = (cur, prem) => `<div class="cant-lv" role="group" aria-label="Nível da cantada">${CANT_LV.map(([k, t]) => {
+    const locked = !prem && k !== "leve";
+    return `<button type="button" class="cant-lv-btn${k === cur ? " is-on" : ""}${locked ? " is-locked" : ""}" data-lv="${k}" aria-pressed="${k === cur}">${locked ? CANT_CROWN : ""}${t}</button>`;
+  }).join("")}</div>`;
+
   async function cantadaShow(skip) {
     const prem = app().isPremium();
     const a = auth();
     try { await a.loadContent(); } catch { app().showToast("Não foi possível carregar as cartas. Verifique a conexão."); return; }
-    const pool = D.cards.filter((c) => c.cat === "cantada" && c.forGender === cant.gender).sort((x, y) => (x.id < y.id ? -1 : 1));
+    const lv = cantLevel();
+    const pool = D.cards.filter((c) => c.cat === "cantada" && c.forGender === cant.gender && c.int === lv).sort((x, y) => (x.id < y.id ? -1 : 1));
     if (!pool.length) { app().showToast("Não há cantadas disponíveis agora."); return; }
     const n = dayCount("cantada") + (skip || 0);
-    const start = hash(dayKey() + "cantada" + cant.gender) % pool.length;
+    const start = hash(dayKey() + "cantada" + cant.gender + lv) % pool.length;
     cant.card = pool[(start + n * 7) % pool.length];
     const f = PARTNER[cant.gender][cant.rel];
     const art = cant.gender === "h" ? "a sua" : "o seu";
     $("#cantaCard").classList.add("is-open");
     $("#cantTitle").textContent = `Cantada do dia · ${cant.gender === "h" ? "Ele" : "Ela"} fala`;
     $("#cantSub").textContent = `Para dizer ${cant.gender === "h" ? "à sua" : "ao seu"} ${f}`;
-    cantEl(`<div class="cant-bub">${cant.card.text}</div><div class="cant-btns cant-btns--3"><button type="button" class="cant-btn cant-btn--ghost" id="cantCopy">Copiar</button><button type="button" class="cant-btn cant-btn--ghost" id="cantOther">Outra</button><button type="button" class="cant-btn" id="cantDone">Já disse!</button></div>`);
+    cantEl(`${cantLvHtml(lv, prem)}<div class="cant-bub">${cant.card.text}</div><div class="cant-btns cant-btns--3"><button type="button" class="cant-btn cant-btn--ghost" id="cantCopy">Copiar</button><button type="button" class="cant-btn cant-btn--ghost" id="cantOther">Outra</button><button type="button" class="cant-btn" id="cantDone">Já disse!</button></div>`);
+    document.querySelectorAll("#cantBody .cant-lv-btn").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.lv;
+      if (k === lv) return;
+      if (!app().isPremium() && k !== "leve") { app().showToast("As cantadas Picante e Intenso são do Premium."); setTimeout(() => app().goTo("plano"), 900); return; }
+      try { localStorage.setItem("pad-cant-level", k); } catch { /* ignore */ }
+      cantadaShow(cantExtra);
+    }));
     $("#cantCopy").addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(cant.card.text); app().showToast("Cantada copiada."); } catch { app().showToast("Não foi possível copiar. Selecione o texto."); }
     });

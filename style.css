@@ -5353,3 +5353,11 @@ html[data-theme="light"] .fb-done p { color: #6e3a57; }
 html[data-theme="light"] .rw-kicker { color: #6e3a57; }
 html[data-theme="light"] .rw-win { color: #2b0a1f; }
 html[data-theme="light"] .rw-from { color: #6e3a57; }
+
+/* Cantada do dia: escolha do nível */
+.cant-lv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cant-lv-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(251, 22, 105, .4); background: #2a0b1d; color: #fff7ff; font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; }
+.cant-lv-btn.is-on { background: #fb1669; border-color: #fb1669; }
+.cant-lv-btn.is-locked { color: rgba(255, 247, 255, .72); }
+.cant-lv-btn:active { transform: scale(0.98); }
+@media (min-width: 900px) { .cant-lv { grid-template-columns: repeat(3, 150px); } }
