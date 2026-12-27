@@ -136,6 +136,7 @@
   // Categorias só dos jogos do dia (não aparecem no Jogo livre)
   const EXTRA_CATS = {
     desafio: { id: "desafio", name: "Desafio do casal", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg>' },
+    nossas: { id: "nossas", name: "Nossas cartas", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="13" height="18" rx="2.5"/><path d="M14.5 13.5 20 8l1.5 1.5-5.5 5.5-2 .5z"/><path d="M8 8h5M8 11.5h3"/></svg>' },
     cantada: { id: "cantada", name: "Cantada do dia", icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C5 15.5 3 12 3 8.8A4.8 4.8 0 0 1 12 6.5a4.8 4.8 0 0 1 9 2.3c0 3.2-2 6.7-9 11.7Z"/></svg>' },
   };
   function catById(id) { return CATEGORIES.find((c) => c.id === id) || EXTRA_CATS[id]; }
@@ -176,7 +177,7 @@
     if (target === "setup") target = "inicio"; // a antiga tela "Monte o seu jogo" agora vive no Início
     // Quem já está logado nunca volta para a capa: o "Voltar" leva ao Início do app
     if (target === "home" && A && A.enabled && A.getSession && A.getSession() && !A.needs()) target = "inicio";
-    if (A && A.enabled && ["game", "inicio", "streak", "perfil", "profile", "prefs", "roleta", "plano", "planos"].includes(target)) {
+    if (A && A.enabled && ["game", "inicio", "streak", "perfil", "profile", "prefs", "roleta", "nossas", "plano", "planos"].includes(target)) {
       const need = A.needs();
       if (need) { A.setPending(target); goTo(need); return; }
     }

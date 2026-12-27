@@ -602,7 +602,28 @@
     } catch (e) { return { ok: false, reason: "error" }; }
   }
 
+  /* ---------- Nossas cartas: cartas criadas pelo casal (ficam na conta) ---------- */
+  async function listMyCards() {
+    if (!client || !session) return { ok: false, reason: "auth", cards: [] };
+    const { data, error } = await client.from("user_cards").select("id, fmt, body, options, seconds, truth, dare, dare_seconds, created_at").order("created_at", { ascending: true });
+    if (error) return { ok: false, reason: "error", cards: [] };
+    return { ok: true, cards: data || [] };
+  }
+  async function saveMyCard(row, id) {
+    if (!client || !session) return { ok: false, reason: "auth" };
+    const q = id ? client.from("user_cards").update(row).eq("id", id) : client.from("user_cards").insert(row);
+    const { error } = await q;
+    if (error) return { ok: false, reason: /limite_gratuito/.test(error.message || "") ? "limit" : "error" };
+    return { ok: true };
+  }
+  async function deleteMyCard(id) {
+    if (!client || !session) return { ok: false, reason: "auth" };
+    const { error } = await client.from("user_cards").delete().eq("id", id);
+    return error ? { ok: false, reason: "error" } : { ok: true };
+  }
+
   window.EntreNosAuth = {
+    listMyCards, saveMyCard, deleteMyCard,
     sendFeedback, submitOnboarding, getOnboarding: () => onboard, proceed, changePassword, hasPassword, registerPlay, getStreak, getMonth, getPlan, startCheckout, openPortal, cancelSubscription, requestRefund, getBillingEvents, foundersLeft, getGame, completeQuick, completeGame, getSecret, completeSecret, peekCard, buyFreeze, saveName, saveProfile, uploadAvatar, uploadAvatarBlob, removeAvatar, deleteAccount,
     getAvatarUrl: () => avatarUrl,
     getSession: () => session,
