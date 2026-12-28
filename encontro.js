@@ -1,6 +1,6 @@
 /* Nosso encontro: o casal monta o roteiro do encontro, parada por parada.
    O roteiro fica na conta (tabelas couple_dates e date_stops) e vai para o outro por um link.
-   Gratuito: 1 encontro planejado por vez. Premium: modo surpresa, roteiros prontos e álbum de fotos.
+   Gratuito: 1 encontro planejado por vez. Premium: encontros sem limite, modo surpresa e álbum de fotos. O casal monta cada roteiro do zero.
    As regras também são conferidas no servidor. */
 (function () {
   "use strict";
@@ -38,18 +38,6 @@
     lock: I('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', 16),
     gift: I('<path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/>', 18),
   };
-
-  // Roteiros prontos (Premium): o casal troca os nomes depois
-  const TEMPLATES = [
-    { id: "jantar", title: "Jantar romântico", desc: "Jantar, sobremesa e uma caminhada para fechar a noite.", stops: [
-      ["restaurante", "Jantar a dois", "20:00", "Escolham um lugar que vocês ainda não conhecem."], ["cafe", "Sobremesa ou um drink", "22:00", ""], ["passeio", "Caminhar de mãos dadas", "23:00", "Sem celular na mão."]] },
-    { id: "casa", title: "Noite em casa", desc: "Cozinhar juntos, filme e o jogo para terminar.", stops: [
-      ["casa", "Cozinhar juntos", "19:00", "Uma receita nova que nenhum dos dois fez."], ["casa", "Filme com pipoca", "21:00", "Quem não escolheu a receita escolhe o filme."], ["casa", "Jogar Ponto a Dois", "23:00", ""]] },
-    { id: "arlivre", title: "Dia ao ar livre", desc: "Café da manhã, piquenique e o pôr do sol.", stops: [
-      ["cafe", "Café da manhã", "09:00", ""], ["parque", "Piquenique", "11:00", "Levem uma toalha e as comidas preferidas de cada um."], ["passeio", "Ver o pôr do sol", "17:30", ""]] },
-    { id: "economico", title: "Encontro econômico", desc: "Caminhada, jantar caseiro e noite de jogos.", stops: [
-      ["parque", "Caminhada", "16:00", ""], ["casa", "Jantar caseiro", "19:00", "Cada um prepara um prato."], ["casa", "Noite de jogos", "21:00", ""]] },
-  ];
 
   const ERR = {
     limite_gratuito: "No plano gratuito é um encontro planejado por vez. Concluam ou apaguem o atual, ou passem para o Premium.",
@@ -115,8 +103,6 @@
         <span class="ed-item-ico">${ICO[(d.stops[0] && d.stops[0].kind) || "outro"]}</span>
         <span class="ed-item-txt"><b>${esc(d.title)}</b><small>${esc([fmtDay(d.day), stopsLine(d)].filter(Boolean).join(" · "))}</small>${d.surprise ? '<em class="ed-chip">Surpresa</em>' : ""}</span>
         <span class="ed-item-go">${I('<path d="m9 18 6-6-6-6"/>', 18)}</span></article>`).join("");
-    const lock = prem() ? "" : `<span class="ed-lock">${CROWN}Premium</span>`;
-    const tpls = TEMPLATES.map((t) => `<button type="button" class="ed-tpl${prem() ? "" : " is-locked"}" data-tpl="${t.id}"><span class="ed-tpl-ico">${ICO[t.stops[0][0]]}</span><span class="ed-tpl-txt"><b>${esc(t.title)}</b><small>${esc(t.desc)}</small></span>${prem() ? "" : `<span class="ed-tpl-lock">${CROWN}</span>`}</button>`).join("");
     const past = done.map((d) => `<article class="ed-past" data-open="${esc(d.id)}" role="button" tabindex="0"><span class="ed-past-top"><b>${esc(d.title)}</b><span class="ed-stars-sm" aria-label="Nota ${d.rating || 0} de 5">${[1, 2, 3, 4, 5].map((n) => `<i class="${n <= (d.rating || 0) ? "on" : ""}"></i>`).join("")}</span></span><small>${esc(fmtDay(d.day) || "")}</small>${d.memory ? `<q>${esc(d.memory)}</q>` : ""}</article>`).join("");
     const newBtn = canPlan()
       ? `<button type="button" class="btn btn--primary btn--lg btn--block" id="edNew">${IC.play.replace("M7 4v16l13-8z", "M12 5v14M5 12h14")}Planejar um encontro</button>`
@@ -124,7 +110,6 @@
     paint(`<div class="nc-head"><h2 class="rt-title">Os encontros de vocês</h2><p class="rt-sub">${sub}</p></div>
       ${items ? `<div class="ed-list">${items}</div>` : `<div class="nc-empty"><b>Nenhum encontro planejado</b><p>Montem o roteiro com os lugares, os horários e uma observação em cada parada. Depois é só mandar o link para o outro.</p></div>`}
       ${newBtn}
-      <div class="ed-sec"><h3 class="ed-h3">Roteiros prontos ${lock}</h3><p class="nc-help">Comecem de um roteiro e troquem os lugares pelos de vocês.</p><div class="ed-tpls">${tpls}</div></div>
       ${past ? `<div class="ed-sec"><h3 class="ed-h3">Encontros que vocês viveram</h3><div class="ed-pasts">${past}</div></div>` : ""}`);
   }
 
@@ -369,7 +354,6 @@
       if (!t || t.tagName === "A") return;
       if (t.dataset.open) { cur = dates.find((d) => d.id === t.dataset.open); askDel = null; if (cur) (cur.status === "concluido" ? renderPast() : renderPlan(true)); return; }
       if (t.id === "edNew") { if (!canPlan()) { toast(ERR.limite_gratuito); app().goTo("plano"); return; } createDate(null); return; }
-      if (t.dataset.tpl) { const tp = TEMPLATES.find((x) => x.id === t.dataset.tpl); if (!prem()) { toast(ERR.premium_roteiro); app().goTo("plano"); return; } createDate(tp); return; }
       if (t.id === "edAddStop") { await savePlanFields(); openStop(null); return; }
       if (t.dataset.sedit) { await savePlanFields(); openStop(cur.stops.find((s) => s.id === t.dataset.sedit)); return; }
       if (t.dataset.sdel) { askDel = t.dataset.sdel; await savePlanFields(); renderPlan(); return; }

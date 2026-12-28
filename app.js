@@ -1079,7 +1079,7 @@
     [1, "Noite de Encontro completa"],
     [1, "Crie suas próprias roletas"],
     [1, "Crie cartas de vocês sem limite"],
-    [1, "Encontros com modo surpresa e roteiros prontos"],
+    [1, "Encontros sem limite e modo surpresa"],
     [1, "Posições, assim que forem lançadas"],
     [1, "Cada pessoa do casal assina o seu"],
   ];
