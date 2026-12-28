@@ -3692,7 +3692,7 @@ html[data-theme="light"] { --soft-card: #ffffff; --soft-shadow: 0 10px 30px rgba
   .screen[data-screen="inicio"] .exp-card--night { background: linear-gradient(160deg, #6d0a37, #3a0420); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3); }
   .screen[data-screen="inicio"] .exp-card--wheel { background: linear-gradient(160deg, #fb1669, #c4104f); }
   /* Sem as bolinhas decorativas nos blocos das modalidades */
-  .screen[data-screen="inicio"] .exp-card:not(.exp-card--ours)::before, .screen[data-screen="inicio"] .exp-card::after { content: none; }
+  .screen[data-screen="inicio"] .exp-card:not(.exp-card--ours):not(.exp-card--wheel)::before, .screen[data-screen="inicio"] .exp-card::after { content: none; }
   .screen[data-screen="inicio"] .exp-top { flex: 1; flex-direction: column; justify-content: space-between; gap: 14px; }
   .screen[data-screen="inicio"] .exp-ico { background: rgba(255, 247, 255, 0.2); color: #fff7ff; }
   .screen[data-screen="inicio"] .exp-ico.rt-ico { background: none; }
@@ -5473,7 +5473,7 @@ html[data-theme="light"] .nc-err { color: #8f0f45; }
 
 /* Roleta: bloco especial no Início (roda grande girando devagar) */
 .screen[data-screen="inicio"] .exp-card--wheel { background: radial-gradient(120% 90% at 100% 0%, rgba(251, 22, 105, .38), rgba(251, 22, 105, 0) 55%), linear-gradient(165deg, #450221 0%, #160713 100%); box-shadow: 0 18px 38px -14px rgba(251, 22, 105, .5), 0 6px 18px -8px rgba(251, 22, 105, .25); isolation: isolate; overflow: hidden; }
-.screen[data-screen="inicio"] .exp-card--wheel::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.6px; background: conic-gradient(from var(--nc-a), #fb1669 0deg, rgba(251, 22, 105, 0) 70deg, rgba(255, 247, 255, .9) 120deg, rgba(251, 22, 105, 0) 170deg, #fb1669 250deg, rgba(251, 22, 105, 0) 320deg, #fb1669 360deg); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: ncSpin 6s linear infinite; pointer-events: none; z-index: 2; }
+.screen[data-screen="inicio"] .exp-card--wheel::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.6px; background: conic-gradient(from var(--nc-a), #fb1669 0deg, rgba(251, 22, 105, 0) 80deg, rgba(251, 22, 105, 0) 180deg, #fb1669 250deg, rgba(251, 22, 105, 0) 330deg, #fb1669 360deg); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: ncSpin 6s linear infinite; pointer-events: none; z-index: 2; }
 .exp-card--wheel .exp-ico { display: none !important; }
 .exp-card--wheel .exp-top, .exp-card--wheel .rw-cta { position: relative; z-index: 1; }
 .exp-card--wheel .exp-txt { max-width: 100%; }
