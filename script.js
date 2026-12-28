@@ -1504,7 +1504,12 @@
     // botão fixo depois da abertura
     const cta = document.getElementById("lpCta"), sticky = document.getElementById("lpSticky");
     if (cta && sticky && "IntersectionObserver" in window) {
-      new IntersectionObserver((es) => { const on = !es[0].isIntersecting; sticky.classList.toggle("is-on", on); sticky.tabIndex = on ? 0 : -1; sticky.setAttribute("aria-hidden", on ? "false" : "true"); }, { root: home, threshold: 0 }).observe(cta);
+      // aparece depois da abertura e some quando o rodapé (que já tem o botão) entra na tela
+      const foot = home.querySelector(".lp-footer");
+      const seen = new Map();
+      const upd = () => { const on = !seen.get(cta) && !seen.get(foot); sticky.classList.toggle("is-on", on); sticky.tabIndex = on ? 0 : -1; sticky.setAttribute("aria-hidden", on ? "false" : "true"); };
+      const io2 = new IntersectionObserver((es) => { es.forEach((e) => seen.set(e.target, e.isIntersecting)); upd(); }, { root: home, threshold: 0 });
+      io2.observe(cta); if (foot) io2.observe(foot);
     }
   })();
 
@@ -1530,6 +1535,10 @@
     tag(".lpx-pk", "", 0.12);
     tag(".lpx-cat", "", 0.06);
     tag(".lpx-cards article", "", 0.1);
+    tag(".lpz-step", "", 0.15);
+    tag(".lpz-tile", "", 0.1);
+    tag(".lpz-pr-row", "lpx-rv--r", 0.12);
+    tag(".lpz-pr-head", "lpx-rv--l");
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { root: home, threshold: 0.12 });
     home.querySelectorAll(".lpx-rv").forEach((el) => io.observe(el));
     // faixa "Conexão ✦ Carinho ✦ Cumplicidade" correndo sem parar
