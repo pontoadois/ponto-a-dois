@@ -420,8 +420,9 @@
   };
   const cantLvHtml = (cur, prem) => `<div class="cant-lv" role="group" aria-label="Nível da cantada">${CANT_LV.map(([k, t]) => {
     const locked = !prem && k !== "leve";
-    return `<button type="button" class="cant-lv-btn${k === cur ? " is-on" : ""}${locked ? " is-locked" : ""}" data-lv="${k}" aria-pressed="${k === cur}">${locked ? CANT_CROWN : ""}${t}</button>`;
-  }).join("")}</div>`;
+    const n = CANT_LV.findIndex(([x]) => x === k) + 1;
+    return `<button type="button" class="cant-lv-btn${k === cur ? " is-on" : ""}${locked ? " is-locked" : ""}" data-lv="${k}" aria-pressed="${k === cur}">${locked ? `<span class="cant-fl">${CANT_CROWN}</span>` : ""}${t}</button>`;
+  }).join("")}<i class="cant-lv-ind" style="--i:${Math.max(0, CANT_LV.findIndex(([x]) => x === cur))}" aria-hidden="true"></i></div>`;
 
   async function cantadaShow(skip) {
     const prem = app().isPremium();
@@ -438,7 +439,8 @@
     $("#cantaCard").classList.add("is-open");
     $("#cantTitle").textContent = `Cantada do dia · ${cant.gender === "h" ? "Ele" : "Ela"} fala`;
     $("#cantSub").textContent = `Para dizer ${cant.gender === "h" ? "à sua" : "ao seu"} ${f}`;
-    cantEl(`${cantLvHtml(lv, prem)}<div class="cant-bub">${cant.card.text}</div><div class="cant-btns cant-btns--3"><button type="button" class="cant-btn cant-btn--ghost" id="cantCopy">Copiar</button><button type="button" class="cant-btn cant-btn--ghost" id="cantOther">Outra</button><button type="button" class="cant-btn" id="cantDone">Já disse!</button></div>`);
+    const ICP = (p) => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+    cantEl(`${cantLvHtml(lv, prem)}<div class="cant-chat"><div class="cant-bub" data-k="${cant.card.id}"><i class="cant-typing" aria-hidden="true"><b></b><b></b><b></b></i><span class="cant-msg">${cant.card.text}</span></div></div><div class="cant-btns cant-btns--3"><button type="button" class="cant-btn cant-btn--ghost cant-btn--ico" id="cantCopy">${ICP('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>')}<span>Copiar</span></button><button type="button" class="cant-btn cant-btn--ghost cant-btn--ico" id="cantOther">${ICP('<path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/>')}<span>Outra</span></button><button type="button" class="cant-btn cant-btn--ico cant-btn--done" id="cantDone">${ICP('<path d="M20 6 9 17l-5-5"/>')}<span>Já disse!</span></button></div>`);
     document.querySelectorAll("#cantBody .cant-lv-btn").forEach((b) => b.addEventListener("click", () => {
       const k = b.dataset.lv;
       if (k === lv) return;

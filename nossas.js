@@ -14,11 +14,11 @@
   const ORDER = ["pergunta", "acao", "escolha", "vd", "frase", "adivinha", "juntos", "historia", "brincadeira", "missao"];
   const FIELD = {
     pergunta:    { lbl: "A pergunta", ph: "Ex.: Qual foi o dia mais feliz que vivemos juntos?" },
-    acao:        { lbl: "O que fazer", ph: "Ex.: Faça uma massagem nos ombros de [o outro].", timer: true },
+    acao:        { lbl: "O que fazer", ph: "Ex.: Faça uma massagem nos ombros do seu amor.", timer: true },
     escolha:     { lbl: "A pergunta", ph: "Ex.: Onde seria a nossa próxima viagem?" },
     vd:          { lbl: "", ph: "", timer: true, timerLbl: "Cronômetro do desafio" },
     frase:       { lbl: "O começo da frase", ph: "Ex.: Eu me sinto amado(a) quando você…" },
-    adivinha:    { lbl: "O que adivinhar", ph: "Ex.: Adivinhe qual é a comida preferida de [o outro]." },
+    adivinha:    { lbl: "O que adivinhar", ph: "Ex.: Adivinhe qual é a comida preferida do seu amor." },
     juntos:      { lbl: "O que fazer juntos", ph: "Ex.: No 3, digam ao mesmo tempo o nome do nosso primeiro filme.", timer: true },
     historia:    { lbl: "Sobre o que contar", ph: "Ex.: Conte como foi o nosso primeiro encontro." },
     brincadeira: { lbl: "A brincadeira", ph: "Ex.: Imitem um ao outro por 30 segundos.", timer: true },
