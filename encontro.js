@@ -74,19 +74,42 @@
   const planned = () => dates.filter((d) => d.status === "planejado");
   const canPlan = () => prem() || planned().length < 1;
 
-  /* ---------- Seletor de dia e de horário (mesmo calendário do perfil) ---------- */
+  /* ---------- Dia e horário: digitar ou escolher (calendário e roleta de horas) ---------- */
   const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
   const p2 = (n) => String(n).padStart(2, "0");
   const CAL_I = I('<path d="M8 2v4 M16 2v4 M3 10h18 M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>', 20);
   const CLK_I = I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 20);
-  const pickLabel = (kind, v) => (v ? (kind === "date" ? cap(fmtDay(v)) : v) : (kind === "date" ? "Escolher o dia" : "Escolher o horário"));
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-  function pickHtml(kind, id, v, lbl) {
-    return `<div class="ed-pick" data-kind="${kind}"><button type="button" class="ed-pick-btn${v ? "" : " is-empty"}" data-pick="${id}" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="${lbl} ${id}Txt">${kind === "date" ? CAL_I : CLK_I}<span id="${id}Txt">${esc(pickLabel(kind, v))}</span></button><input type="hidden" id="${id}" value="${esc(v)}"><div class="cal-pop ed-pop" role="dialog" aria-label="${kind === "date" ? "Escolher o dia" : "Escolher o horário"}" hidden></div></div>`;
+  const ROW = 44; // altura de cada linha da roleta
+  // valor guardado (AAAA-MM-DD ou HH:MM) -> texto do campo, e o contrário
+  const toTxt = (kind, v) => { if (!v) return ""; if (kind === "date") { const [y, m, d] = v.split("-"); return `${d}/${m}/${y}`; } return v; };
+  function fromTxt(kind, t) {
+    if (kind === "date") {
+      const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(t); if (!m) return null;
+      const d = +m[1], mo = +m[2], y = +m[3], dt = new Date(y, mo - 1, d);
+      return dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d && y >= 2000 && y <= 2100 ? `${m[3]}-${m[2]}-${m[1]}` : null;
+    }
+    const m = /^(\d{2}):(\d{2})$/.exec(t);
+    return m && +m[1] < 24 && +m[2] < 60 ? t : null;
   }
-  let pk = null; // { box, kind, vy, vm }
+  function mask(kind, raw) {
+    const d = raw.replace(/\D/g, "").slice(0, kind === "date" ? 8 : 4);
+    if (kind === "date") return d.length > 4 ? `${d.slice(0, 2)}/${d.slice(2, 4)}/${d.slice(4)}` : d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
+    return d.length > 2 ? `${d.slice(0, 2)}:${d.slice(2)}` : d;
+  }
+  const hintTxt = (kind, v) => (kind === "date" && v ? cap(fmtDay(v)) : "");
+  function pickHtml(kind, id, v, lbl) {
+    const isD = kind === "date";
+    return `<div class="ed-pick" data-kind="${kind}"><div class="ed-pick-field"><input class="ed-pick-in" type="text" inputmode="numeric" autocomplete="off" id="${id}Txt" maxlength="${isD ? 10 : 5}" placeholder="${isD ? "DD/MM/AAAA" : "HH:MM"}" value="${esc(toTxt(kind, v))}" aria-labelledby="${lbl}"><button type="button" class="ed-pick-btn" data-pick="${id}" aria-haspopup="dialog" aria-expanded="false" aria-label="${isD ? "Abrir o calendário" : "Escolher o horário na lista"}">${isD ? CAL_I : CLK_I}</button></div><input type="hidden" id="${id}" value="${esc(v)}"><small class="ed-pick-hint">${esc(hintTxt(kind, v))}</small><div class="cal-pop ed-pop" role="dialog" aria-label="${isD ? "Escolher o dia" : "Escolher o horário"}" hidden></div></div>`;
+  }
+  let pk = null; // { box, kind, vy, vm, h, m }
+  const boxVal = (box) => box.querySelector('input[type="hidden"]');
+  function wheel(cls, n, sel) {
+    let li = ""; for (let i = 0; i < n; i++) li += `<li data-v="${p2(i)}"${p2(i) === sel ? ' class="is-sel"' : ""}>${p2(i)}</li>`;
+    return `<ul class="ed-wheel ${cls}" tabindex="0" role="listbox">${li}</ul>`;
+  }
   function pickRender() {
-    const { box, kind } = pk, pop = box.querySelector(".ed-pop"), v = box.querySelector("input").value;
+    const { box, kind } = pk, pop = box.querySelector(".ed-pop"), v = boxVal(box).value;
     if (kind === "date") {
       const first = new Date(pk.vy, pk.vm, 1).getDay(), days = new Date(pk.vy, pk.vm + 1, 0).getDate(), n = new Date();
       const today = `${n.getFullYear()}-${p2(n.getMonth() + 1)}-${p2(n.getDate())}`;
@@ -94,28 +117,62 @@
       for (let i = 0; i < first; i++) cells += '<span class="cal-empty"></span>';
       for (let d = 1; d <= days; d++) { const iso = `${pk.vy}-${p2(pk.vm + 1)}-${p2(d)}`; cells += `<button type="button" class="cal-day${iso === v ? " is-sel" : ""}${iso === today ? " is-today" : ""}" data-iso="${iso}">${d}</button>`; }
       pop.innerHTML = `<div class="cal-head"><button type="button" class="cal-nav" data-step="-1" aria-label="Mês anterior">‹</button><b class="cal-title">${MESES[pk.vm]} ${pk.vy}</b><button type="button" class="cal-nav" data-step="1" aria-label="Próximo mês">›</button></div><div class="cal-week"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="cal-grid">${cells}</div><div class="cal-foot"><button type="button" class="cal-link" data-act="clear">Limpar</button><button type="button" class="cal-link" data-act="today">Hoje</button></div>`;
-    } else {
-      const [hh, mm] = (v || "").split(":");
-      let hs = ""; for (let h = 0; h < 24; h++) hs += `<button type="button" class="cal-day ed-hr${p2(h) === hh ? " is-sel" : ""}" data-h="${p2(h)}">${p2(h)}</button>`;
-      const ms = ["00", "15", "30", "45"].map((m) => `<button type="button" class="ed-mn${m === (mm || "00") && hh ? " is-sel" : ""}" data-m="${m}">:${m}</button>`).join("");
-      pop.innerHTML = `<div class="cal-head"><b class="cal-title">${v ? v : "Escolham a hora"}</b></div><div class="ed-hours">${hs}</div><div class="ed-mins">${ms}</div><div class="cal-foot"><button type="button" class="cal-link" data-act="clear">Limpar</button><button type="button" class="cal-link" data-act="ok">Pronto</button></div>`;
+      return;
     }
+    pop.innerHTML = `<div class="ed-wheels"><i class="ed-wheel-band" aria-hidden="true"></i>${wheel("ed-wheel--h", 24, pk.h)}<b class="ed-wheel-sep" aria-hidden="true">:</b>${wheel("ed-wheel--m", 60, pk.m)}</div><div class="cal-foot"><button type="button" class="cal-link" data-act="clear">Limpar</button><button type="button" class="cal-link" data-act="ok">Pronto</button></div>`;
+    pop.querySelectorAll(".ed-wheel").forEach((ul) => {
+      const isH = ul.classList.contains("ed-wheel--h");
+      ul.scrollTop = (+(isH ? pk.h : pk.m)) * ROW;
+      let tm = 0;
+      ul.addEventListener("scroll", () => {
+        clearTimeout(tm);
+        tm = setTimeout(() => {
+          if (!pk) return;
+          const i = Math.max(0, Math.min((isH ? 23 : 59), Math.round(ul.scrollTop / ROW)));
+          pk[isH ? "h" : "m"] = p2(i);
+          ul.querySelectorAll("li").forEach((li, k) => li.classList.toggle("is-sel", k === i));
+          setVal(pk.box, `${pk.h}:${pk.m}`, false);
+        }, 90);
+      }, { passive: true });
+      ul.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+        e.preventDefault(); ul.scrollBy({ top: e.key === "ArrowUp" ? -ROW : ROW, behavior: "smooth" });
+      });
+    });
   }
-  function pickClose() {
+  // guarda o valor e atualiza o campo; "fire" avisa quem precisa salvar
+  function setVal(box, v, fire) {
+    const kind = box.dataset.kind, hid = boxVal(box), txt = box.querySelector(".ed-pick-in");
+    const changed = hid.value !== v;
+    hid.value = v;
+    if (document.activeElement !== txt || !fire) txt.value = toTxt(kind, v);
+    txt.classList.remove("is-bad");
+    box.querySelector(".ed-pick-hint").textContent = hintTxt(kind, v);
+    if (fire && changed) hid.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  function pickClose(fire = true) {
     if (!pk) return;
-    pk.box.querySelector(".ed-pop").hidden = true;
-    pk.box.querySelector(".ed-pick-btn").setAttribute("aria-expanded", "false");
+    const { box } = pk;
+    box.querySelector(".ed-pop").hidden = true;
+    box.querySelector(".ed-pick-btn").setAttribute("aria-expanded", "false");
+    if (fire) boxVal(box).dispatchEvent(new Event("change", { bubbles: true }));
     pk = null;
   }
-  function pickSet(v, done) {
-    const box = pk.box, inp = box.querySelector("input"), kind = pk.kind;
-    inp.value = v;
-    const btn = box.querySelector(".ed-pick-btn");
-    btn.classList.toggle("is-empty", !v);
-    btn.querySelector("span").textContent = pickLabel(kind, v);
-    if (done) { pickClose(); inp.dispatchEvent(new Event("change", { bubbles: true })); } else pickRender();
-  }
   function bindPickers(root) {
+    root.addEventListener("input", (e) => {
+      const t = e.target; if (!t.classList || !t.classList.contains("ed-pick-in")) return;
+      const box = t.closest(".ed-pick"), kind = box.dataset.kind;
+      const m = mask(kind, t.value); if (m !== t.value) t.value = m;
+      if (!m) { setVal(box, "", true); return; }
+      const v = fromTxt(kind, m);
+      t.classList.toggle("is-bad", !v && m.length === (kind === "date" ? 10 : 5));
+      if (v) setVal(box, v, true);
+    });
+    root.addEventListener("focusout", (e) => {
+      const t = e.target; if (!t.classList || !t.classList.contains("ed-pick-in")) return;
+      const box = t.closest(".ed-pick");
+      if (t.value && !fromTxt(box.dataset.kind, t.value)) { t.value = toTxt(box.dataset.kind, boxVal(box).value); t.classList.remove("is-bad"); }
+    });
     root.addEventListener("click", (e) => {
       const b = e.target.closest(".ed-pick-btn");
       if (b) {
@@ -123,23 +180,26 @@
         const box = b.closest(".ed-pick");
         if (pk && pk.box === box) { pickClose(); return; }
         pickClose();
-        const v = box.querySelector("input").value, base = v && box.dataset.kind === "date" ? new Date(v + "T12:00:00") : new Date();
-        pk = { box, kind: box.dataset.kind, vy: base.getFullYear(), vm: base.getMonth() };
-        pickRender(); box.querySelector(".ed-pop").hidden = false; b.setAttribute("aria-expanded", "true");
+        const v = boxVal(box).value, kind = box.dataset.kind;
+        const base = v && kind === "date" ? new Date(v + "T12:00:00") : new Date();
+        const [h, m] = kind === "time" && v ? v.split(":") : ["20", "00"];
+        pk = { box, kind, vy: base.getFullYear(), vm: base.getMonth(), h, m };
+        box.querySelector(".ed-pop").hidden = false; b.setAttribute("aria-expanded", "true");
+        pickRender();
+        if (kind === "time" && !v) setVal(box, `${h}:${m}`, false);
         return;
       }
       const pop = e.target.closest(".ed-pop");
       if (!pop || !pk) return;
       e.stopPropagation();
+      const li = e.target.closest(".ed-wheel li");
+      if (li) { const ul = li.parentElement; ul.scrollTo({ top: [...ul.children].indexOf(li) * ROW, behavior: "smooth" }); return; }
       const t = e.target.closest("button"); if (!t) return;
-      const inp = pk.box.querySelector("input");
       if (t.dataset.step) { const n = pk.vm + (+t.dataset.step); pk.vy += Math.floor(n / 12); pk.vm = ((n % 12) + 12) % 12; pickRender(); }
-      else if (t.dataset.iso) pickSet(t.dataset.iso, true);
-      else if (t.dataset.h) { const m = (inp.value.split(":")[1]) || "00"; pickSet(`${t.dataset.h}:${m}`, false); }
-      else if (t.dataset.m) { const h = inp.value.split(":")[0]; if (!h) { pickSet(`20:${t.dataset.m}`, false); } else pickSet(`${h}:${t.dataset.m}`, true); }
-      else if (t.dataset.act === "clear") pickSet("", true);
-      else if (t.dataset.act === "today") { const n = new Date(); pickSet(`${n.getFullYear()}-${p2(n.getMonth() + 1)}-${p2(n.getDate())}`, true); }
-      else if (t.dataset.act === "ok") { pickClose(); inp.dispatchEvent(new Event("change", { bubbles: true })); }
+      else if (t.dataset.iso) { setVal(pk.box, t.dataset.iso, false); pickClose(); }
+      else if (t.dataset.act === "clear") { setVal(pk.box, "", false); pickClose(); }
+      else if (t.dataset.act === "today") { const n = new Date(); setVal(pk.box, `${n.getFullYear()}-${p2(n.getMonth() + 1)}-${p2(n.getDate())}`, false); pickClose(); }
+      else if (t.dataset.act === "ok") { setVal(pk.box, `${pk.h}:${pk.m}`, false); pickClose(); }
     }, true);
   }
   document.addEventListener("click", (e) => { if (pk && !pk.box.contains(e.target)) pickClose(); });

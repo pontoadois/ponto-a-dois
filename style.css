@@ -5858,18 +5858,27 @@ html[data-theme="light"] .screen[data-screen="inicio"] .cant-card.is-open { colo
 .ed-panel .nc-mini { min-height: 34px; font-size: .85rem; }
 /* seletor de dia e horário */
 .ed-pick { position: relative; }
-.ed-pick-btn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--bd); background: var(--surf-2); color: var(--text, #fff7ff); font: inherit; font-size: 1rem; text-align: left; cursor: pointer; }
-.ed-pick-btn svg { flex: 0 0 auto; color: #fb1669; }
-.ed-pick-btn.is-empty span { color: var(--muted, rgba(255, 247, 255, .6)); }
-.ed-pick-btn[aria-expanded="true"], .ed-pick-btn:focus-visible { outline: none; border-color: #fb1669; }
+.ed-pick-field { position: relative; }
+.ed-pick-in { width: 100%; min-height: 52px; padding: 0 56px 0 16px; border-radius: 14px; border: 1px solid var(--bd); background: var(--surf-2); color: var(--text, #fff7ff); font: inherit; font-size: 1rem; letter-spacing: .02em; }
+.ed-pick-in::placeholder { color: var(--muted, rgba(255, 247, 255, .6)); }
+.ed-pick-in:focus { outline: none; border-color: #fb1669; }
+.ed-pick-in.is-bad { border-color: #fb1669; box-shadow: 0 0 0 3px rgba(251, 22, 105, .25); }
+.ed-pick-btn { position: absolute; top: 6px; right: 6px; bottom: 6px; width: 44px; display: grid; place-items: center; border: 0; border-radius: 10px; background: rgba(251, 22, 105, .12); color: #fb1669; cursor: pointer; }
+.ed-pick-btn:hover, .ed-pick-btn[aria-expanded="true"] { background: rgba(251, 22, 105, .24); }
+.ed-pick-btn:focus-visible { outline: 2px solid #fb1669; outline-offset: 2px; }
+.ed-pick-hint { display: block; min-height: 0; margin-top: 6px; color: #fff7ff; opacity: .8; font-size: .85rem; }
+.ed-pick-hint:empty { display: none; }
+/* roleta de horas e minutos */
+.ed-wheels { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; height: 220px; }
+.ed-wheel { height: 220px; width: 84px; margin: 0; padding: 88px 0; list-style: none; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; -webkit-mask: linear-gradient(transparent, #000 30%, #000 70%, transparent); mask: linear-gradient(transparent, #000 30%, #000 70%, transparent); outline: none; position: relative; z-index: 1; }
+.ed-wheel::-webkit-scrollbar { display: none; }
+.ed-wheel li { height: 44px; display: grid; place-items: center; scroll-snap-align: center; font-size: 1.35rem; font-weight: 600; color: #fff7ff; opacity: .55; cursor: pointer; transition: opacity .15s, transform .15s; }
+.ed-wheel li.is-sel { opacity: 1; transform: scale(1.12); }
+.ed-wheel-band { position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); border-radius: 12px; background: rgba(251, 22, 105, .18); border: 1px solid rgba(251, 22, 105, .45); pointer-events: none; }
+.ed-wheel-sep { position: relative; z-index: 1; font-size: 1.35rem; color: #fff7ff; }
+.ed-wheel:focus-visible + .ed-wheel-sep, .ed-wheel:focus-visible { box-shadow: none; }
+html[data-theme="light"] .ed-wheel li, html[data-theme="light"] .ed-wheel-sep { color: #2b0a1f; }
 .ed-pop.cal-pop { left: 0; right: 0; width: auto; min-width: 0; }
-.ed-hours { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
-.ed-hours .ed-hr { aspect-ratio: auto; min-height: 38px; font-size: .9rem; }
-.ed-mins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
-.ed-mn { min-height: 38px; border-radius: 10px; border: 1px solid rgba(251, 22, 105, .35); background: none; color: #fff7ff; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
-.ed-mn:hover { background: rgba(251, 22, 105, .16); }
-.ed-mn.is-sel { background: #fb1669; border-color: #fb1669; }
-html[data-theme="light"] .ed-mn { color: #2b0a1f; }
 
 /* Apresentação: moedas de verdade caindo (a mesma moeda do app) */
 .lpz-coins .lpz-coin { width: 40px; height: 40px; padding: 3px; background: #450221; border: 0; border-radius: 50%; box-shadow: 0 6px 14px rgba(69, 2, 33, .45); }
