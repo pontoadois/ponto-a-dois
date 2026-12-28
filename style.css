@@ -5842,3 +5842,6 @@ html[data-theme="light"] .screen[data-screen="inicio"] .cant-card.is-open { colo
 .cant-fl { align-items: flex-end; }
 .cant-card.is-open .cant-lv-btn { gap: 8px; font-weight: 700; }
 .cant-card.is-open .cant-lv-btn:not(.is-on):hover { color: #fff7ff; }
+/* balão da cantada sem o "rabinho" (ficava com um degrau no canto) */
+.cant-card.is-open .cant-bub::after { content: none; }
+.cant-card.is-open .cant-bub { border-radius: 26px 26px 26px 8px; }
