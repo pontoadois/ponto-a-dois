@@ -5377,7 +5377,7 @@ html[data-theme="light"] .rw-from { color: #6e3a57; }
 /* Computador: mostra 3 blocos e rola para o lado para ver os outros */
 @media (min-width: 900px) {
   .screen[data-screen="inicio"] .exp-wrap { position: relative; }
-  .screen[data-screen="inicio"] .exp-row { display: flex !important; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 6px 2px 14px; margin: 0 -2px; }
+  .screen[data-screen="inicio"] .exp-row { display: flex !important; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 14px 28px 52px; margin: -8px -28px -38px; scroll-padding-left: 28px; } /* espaço para a luz dos blocos não ser cortada reta */
   .screen[data-screen="inicio"] .exp-row::-webkit-scrollbar { display: none; }
   .screen[data-screen="inicio"] .exp-row > .exp-card { flex: 0 0 calc((100% - 36px) / 3); scroll-snap-align: start; }
   .exp-nav { position: absolute; top: 50%; z-index: 3; width: 42px; height: 42px; margin-top: -21px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(251, 22, 105, .45); background: #2a0b1d; color: #fff7ff; box-shadow: 0 8px 20px rgba(0, 0, 0, .4); cursor: pointer; }
@@ -5432,7 +5432,7 @@ html[data-theme="light"] .nc-err { color: #8f0f45; }
 
 /* Nossas cartas: bloco especial no Início */
 @property --nc-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.screen[data-screen="inicio"] .exp-card--ours { background: radial-gradient(120% 90% at 100% 0%, rgba(251, 22, 105, .38), rgba(251, 22, 105, 0) 55%), linear-gradient(165deg, #450221 0%, #160713 100%); box-shadow: 0 16px 34px rgba(251, 22, 105, .30); isolation: isolate; }
+.screen[data-screen="inicio"] .exp-card--ours { background: radial-gradient(120% 90% at 100% 0%, rgba(251, 22, 105, .38), rgba(251, 22, 105, 0) 55%), linear-gradient(165deg, #450221 0%, #160713 100%); box-shadow: 0 18px 38px -14px rgba(251, 22, 105, .5), 0 6px 18px -8px rgba(251, 22, 105, .25); isolation: isolate; }
 .screen[data-screen="inicio"] .exp-card--ours::before { content: ""; position: absolute; inset: 0; width: auto; height: auto; border-radius: inherit; padding: 1.6px; background: conic-gradient(from var(--nc-a), #fb1669 0deg, rgba(251, 22, 105, 0) 70deg, rgba(255, 247, 255, .9) 120deg, rgba(251, 22, 105, 0) 170deg, #fb1669 250deg, rgba(251, 22, 105, 0) 320deg, #fb1669 360deg); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: ncSpin 5s linear infinite; z-index: 2; pointer-events: none; }
 .screen[data-screen="inicio"] .exp-card--ours::after { content: none; }
 @keyframes ncSpin { to { --nc-a: 360deg; } }
@@ -5470,3 +5470,29 @@ html[data-theme="light"] .nc-err { color: #8f0f45; }
   body[data-screen="nossas"] main, body[data-screen="roleta"] main { overflow: clip; }
   .screen[data-screen="nossas"] .nc-panel, .screen[data-screen="roleta"] .rt-app > .rt-panel { flex: 1 0 auto; min-height: 0; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* Roleta: bloco especial no Início (roda grande girando devagar) */
+.screen[data-screen="inicio"] .exp-card--wheel { background: radial-gradient(120% 90% at 100% 0%, rgba(251, 22, 105, .38), rgba(251, 22, 105, 0) 55%), linear-gradient(165deg, #450221 0%, #160713 100%); box-shadow: 0 18px 38px -14px rgba(251, 22, 105, .5), 0 6px 18px -8px rgba(251, 22, 105, .25); isolation: isolate; overflow: hidden; }
+.screen[data-screen="inicio"] .exp-card--wheel::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.6px; background: conic-gradient(from var(--nc-a), #fb1669 0deg, rgba(251, 22, 105, 0) 70deg, rgba(255, 247, 255, .9) 120deg, rgba(251, 22, 105, 0) 170deg, #fb1669 250deg, rgba(251, 22, 105, 0) 320deg, #fb1669 360deg); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: ncSpin 6s linear infinite; pointer-events: none; z-index: 2; }
+.exp-card--wheel .exp-ico { display: none !important; }
+.exp-card--wheel .exp-top, .exp-card--wheel .rw-cta { position: relative; z-index: 1; }
+.exp-card--wheel .exp-txt { max-width: 100%; }
+.exp-card--wheel .exp-top { padding-top: 78px; }
+.rw-art { position: absolute; top: 14px; right: 14px; width: 104px; height: 104px; pointer-events: none; z-index: 0; }
+.rw-wheel { width: 100%; height: 100%; filter: drop-shadow(0 10px 18px rgba(69, 2, 33, .45)); }
+.rw-spin { transform-box: fill-box; transform-origin: center; animation: rwSpin 18s linear infinite; }
+@keyframes rwSpin { to { transform: rotate(360deg); } }
+.rw-pin { position: absolute; left: 50%; top: -9px; width: 20px; height: 24px; transform: translateX(-50%); filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .35)); }
+.screen[data-screen="inicio"] .exp-card--wheel .rw-cta { align-self: flex-start; width: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 18px; border: 0; border-radius: 999px; background: #fb1669; color: #fff7ff; font-weight: 700; box-shadow: 0 8px 20px rgba(251, 22, 105, .35); margin-top: auto; }
+.screen[data-screen="inicio"] .exp-card--wheel .rw-cta svg:last-child { display: none; }
+@media (prefers-reduced-motion: reduce) { .screen[data-screen="inicio"] .exp-card--wheel::before, .rw-spin { animation: none; } }
+.rw-badge { position: absolute; top: 18px; left: 18px; z-index: 1; display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; background: #fb1669; color: #fff7ff; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 6px 14px rgba(69, 2, 33, .3); }
+.rw-halo { position: absolute; inset: -14px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 247, 255, .45) 0%, rgba(255, 247, 255, 0) 68%); animation: rwHalo 3.2s ease-in-out infinite; }
+@keyframes rwHalo { 0%, 100% { opacity: .45; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.04); } }
+.rw-wheel { position: relative; }
+.rw-b { animation: rwBulb 1.2s steps(1) infinite; }
+.rw-b--b { animation-delay: -.6s; }
+@keyframes rwBulb { 0% { fill: #fb1669; } 50% { fill: #450221; } }
+.rw-pin { transform-origin: 50% 10%; animation: rwTick 1.8s ease-in-out infinite; }
+@keyframes rwTick { 0%, 70%, 100% { transform: translateX(-50%) rotate(0); } 78% { transform: translateX(-50%) rotate(-14deg); } 86% { transform: translateX(-50%) rotate(8deg); } 93% { transform: translateX(-50%) rotate(-3deg); } }
+@media (prefers-reduced-motion: reduce) { .rw-halo, .rw-b, .rw-pin { animation: none; } 
