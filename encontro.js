@@ -74,7 +74,79 @@
   const planned = () => dates.filter((d) => d.status === "planejado");
   const canPlan = () => prem() || planned().length < 1;
 
+  /* ---------- Seletor de dia e de horário (mesmo calendário do perfil) ---------- */
+  const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  const p2 = (n) => String(n).padStart(2, "0");
+  const CAL_I = I('<path d="M8 2v4 M16 2v4 M3 10h18 M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>', 20);
+  const CLK_I = I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 20);
+  const pickLabel = (kind, v) => (v ? (kind === "date" ? cap(fmtDay(v)) : v) : (kind === "date" ? "Escolher o dia" : "Escolher o horário"));
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  function pickHtml(kind, id, v, lbl) {
+    return `<div class="ed-pick" data-kind="${kind}"><button type="button" class="ed-pick-btn${v ? "" : " is-empty"}" data-pick="${id}" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="${lbl} ${id}Txt">${kind === "date" ? CAL_I : CLK_I}<span id="${id}Txt">${esc(pickLabel(kind, v))}</span></button><input type="hidden" id="${id}" value="${esc(v)}"><div class="cal-pop ed-pop" role="dialog" aria-label="${kind === "date" ? "Escolher o dia" : "Escolher o horário"}" hidden></div></div>`;
+  }
+  let pk = null; // { box, kind, vy, vm }
+  function pickRender() {
+    const { box, kind } = pk, pop = box.querySelector(".ed-pop"), v = box.querySelector("input").value;
+    if (kind === "date") {
+      const first = new Date(pk.vy, pk.vm, 1).getDay(), days = new Date(pk.vy, pk.vm + 1, 0).getDate(), n = new Date();
+      const today = `${n.getFullYear()}-${p2(n.getMonth() + 1)}-${p2(n.getDate())}`;
+      let cells = "";
+      for (let i = 0; i < first; i++) cells += '<span class="cal-empty"></span>';
+      for (let d = 1; d <= days; d++) { const iso = `${pk.vy}-${p2(pk.vm + 1)}-${p2(d)}`; cells += `<button type="button" class="cal-day${iso === v ? " is-sel" : ""}${iso === today ? " is-today" : ""}" data-iso="${iso}">${d}</button>`; }
+      pop.innerHTML = `<div class="cal-head"><button type="button" class="cal-nav" data-step="-1" aria-label="Mês anterior">‹</button><b class="cal-title">${MESES[pk.vm]} ${pk.vy}</b><button type="button" class="cal-nav" data-step="1" aria-label="Próximo mês">›</button></div><div class="cal-week"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="cal-grid">${cells}</div><div class="cal-foot"><button type="button" class="cal-link" data-act="clear">Limpar</button><button type="button" class="cal-link" data-act="today">Hoje</button></div>`;
+    } else {
+      const [hh, mm] = (v || "").split(":");
+      let hs = ""; for (let h = 0; h < 24; h++) hs += `<button type="button" class="cal-day ed-hr${p2(h) === hh ? " is-sel" : ""}" data-h="${p2(h)}">${p2(h)}</button>`;
+      const ms = ["00", "15", "30", "45"].map((m) => `<button type="button" class="ed-mn${m === (mm || "00") && hh ? " is-sel" : ""}" data-m="${m}">:${m}</button>`).join("");
+      pop.innerHTML = `<div class="cal-head"><b class="cal-title">${v ? v : "Escolham a hora"}</b></div><div class="ed-hours">${hs}</div><div class="ed-mins">${ms}</div><div class="cal-foot"><button type="button" class="cal-link" data-act="clear">Limpar</button><button type="button" class="cal-link" data-act="ok">Pronto</button></div>`;
+    }
+  }
+  function pickClose() {
+    if (!pk) return;
+    pk.box.querySelector(".ed-pop").hidden = true;
+    pk.box.querySelector(".ed-pick-btn").setAttribute("aria-expanded", "false");
+    pk = null;
+  }
+  function pickSet(v, done) {
+    const box = pk.box, inp = box.querySelector("input"), kind = pk.kind;
+    inp.value = v;
+    const btn = box.querySelector(".ed-pick-btn");
+    btn.classList.toggle("is-empty", !v);
+    btn.querySelector("span").textContent = pickLabel(kind, v);
+    if (done) { pickClose(); inp.dispatchEvent(new Event("change", { bubbles: true })); } else pickRender();
+  }
+  function bindPickers(root) {
+    root.addEventListener("click", (e) => {
+      const b = e.target.closest(".ed-pick-btn");
+      if (b) {
+        e.stopPropagation();
+        const box = b.closest(".ed-pick");
+        if (pk && pk.box === box) { pickClose(); return; }
+        pickClose();
+        const v = box.querySelector("input").value, base = v && box.dataset.kind === "date" ? new Date(v + "T12:00:00") : new Date();
+        pk = { box, kind: box.dataset.kind, vy: base.getFullYear(), vm: base.getMonth() };
+        pickRender(); box.querySelector(".ed-pop").hidden = false; b.setAttribute("aria-expanded", "true");
+        return;
+      }
+      const pop = e.target.closest(".ed-pop");
+      if (!pop || !pk) return;
+      e.stopPropagation();
+      const t = e.target.closest("button"); if (!t) return;
+      const inp = pk.box.querySelector("input");
+      if (t.dataset.step) { const n = pk.vm + (+t.dataset.step); pk.vy += Math.floor(n / 12); pk.vm = ((n % 12) + 12) % 12; pickRender(); }
+      else if (t.dataset.iso) pickSet(t.dataset.iso, true);
+      else if (t.dataset.h) { const m = (inp.value.split(":")[1]) || "00"; pickSet(`${t.dataset.h}:${m}`, false); }
+      else if (t.dataset.m) { const h = inp.value.split(":")[0]; if (!h) { pickSet(`20:${t.dataset.m}`, false); } else pickSet(`${h}:${t.dataset.m}`, true); }
+      else if (t.dataset.act === "clear") pickSet("", true);
+      else if (t.dataset.act === "today") { const n = new Date(); pickSet(`${n.getFullYear()}-${p2(n.getMonth() + 1)}-${p2(n.getDate())}`, true); }
+      else if (t.dataset.act === "ok") { pickClose(); inp.dispatchEvent(new Event("change", { bubbles: true })); }
+    }, true);
+  }
+  document.addEventListener("click", (e) => { if (pk && !pk.box.contains(e.target)) pickClose(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && pk) { const b = pk.box.querySelector(".ed-pick-btn"); pickClose(); b.focus(); } });
+
   function paint(html) {
+    pk = null;
     const el = $("#edView");
     el.innerHTML = html;
     const sc = document.querySelector('.screen[data-screen="encontro"]');
@@ -152,7 +224,7 @@
     const sw = (id, on, lbl, help, locked) => `<label class="ed-sw${locked ? " is-locked" : ""}"><span class="ed-sw-txt"><b>${lbl}${locked ? ` <span class="ed-lock">${CROWN}Premium</span>` : ""}</b><small>${help}</small></span><input type="checkbox" class="sw" id="${id}" ${on ? "checked" : ""}></label>`;
     paint(`<div class="nc-head"><h2 class="rt-title">Roteiro do encontro</h2></div>
       <div class="nc-field"><label class="st-label" for="edTitle">Nome do encontro</label><input class="input" id="edTitle" maxlength="60" value="${esc(d.title)}" placeholder="Ex.: Nosso sábado"></div>
-      <div class="nc-field"><label class="st-label" for="edDay">Dia</label><input class="input" type="date" id="edDay" value="${esc(d.day || "")}"></div>
+      <div class="nc-field"><span class="st-label" id="edDayLbl">Dia</span>${pickHtml("date", "edDay", d.day || "", "edDayLbl")}</div>
       <div class="ed-sec"><h3 class="ed-h3">Paradas</h3>
         ${n ? `<div class="ed-stops">${d.stops.map((s, i) => stopHtml(s, i, n, { edit: true, move: true })).join("")}</div>` : `<div class="nc-empty"><b>Nenhuma parada ainda</b><p>Adicionem os lugares na ordem do encontro: onde começa, para onde vão depois e como termina.</p></div>`}
         <button type="button" class="btn btn--ghost btn--lg btn--block" id="edAddStop" ${n >= 12 ? "disabled" : ""}>+ Adicionar parada</button>
@@ -200,7 +272,7 @@
       <div class="nc-fmts ed-kinds" role="radiogroup" aria-label="Tipo de lugar">${KINDS.map(([k, t]) => `<button type="button" class="nc-fmt ed-kind${k === f.kind ? " is-on" : ""}" role="radio" aria-checked="${k === f.kind}" data-kind="${k}">${ICO[k].replace(/width="20" height="20"/, 'width="16" height="16"')}${t}</button>`).join("")}</div>
       <div class="nc-field"><label class="st-label" for="edSName">Nome do lugar</label><input class="input" id="edSName" maxlength="80" value="${esc(f.name)}" placeholder="${f.kind === "casa" ? "Ex.: Casa do meu amor" : "Ex.: Cantina da Praça"}"></div>
       <div class="nc-field" ${f.kind === "casa" ? "hidden" : ""}><label class="st-label" for="edSAddr">Endereço do lugar (opcional)</label><input class="input" id="edSAddr" maxlength="160" value="${esc(f.address)}" placeholder="Ex.: Rua das Flores, 120, Centro" autocomplete="off"><p class="nc-help">Com o endereço, aparecem os botões para abrir no Maps e no Waze.</p></div>
-      <div class="nc-field"><label class="st-label" for="edSTime">Horário (opcional)</label><input class="input" type="time" id="edSTime" value="${esc(hhmm(f.at_time))}"></div>
+      <div class="nc-field"><span class="st-label" id="edSTimeLbl">Horário (opcional)</span>${pickHtml("time", "edSTime", hhmm(f.at_time), "edSTimeLbl")}</div>
       <div class="nc-field"><label class="st-label" for="edSNote">Observação (opcional)</label><textarea class="input nc-ta" id="edSNote" maxlength="200" rows="2" placeholder="Ex.: Reservar mesa na varanda.">${esc(f.note)}</textarea></div>
       <div class="nc-field"><span class="st-label">Foto do lugar (opcional)</span>${pic}<label class="btn btn--ghost btn--block ed-photo-btn">${IC.cam}<span>${f.photo_path ? "Trocar foto" : "Escolher foto"}</span><input type="file" id="edSPhoto" accept="image/*" hidden></label></div>
       <p class="nc-err" id="edSErr" role="alert" hidden></p>
@@ -320,7 +392,29 @@
       ${askDel === "date" ? `<div class="nc-ask ed-ask-date"><span>Apagar este encontro? Não dá para desfazer.</span><button type="button" class="nc-mini nc-mini--danger" id="edDelYes">Apagar</button><button type="button" class="nc-mini" id="edDelNo">Cancelar</button></div>` : `<button type="button" class="ed-link-btn" id="edDel">Apagar encontro</button>`}`);
   }
 
+  // Encontro sem nenhuma parada é apagado sozinho ao sair, a não ser que o link já tenha sido enviado
+  // (o outro pode estar adicionando as paradas pelo link).
+  const SHARED_KEY = "pad-dates-shared";
+  const sharedIds = () => { try { return JSON.parse(localStorage.getItem(SHARED_KEY) || "[]"); } catch { return []; } };
+  const markShared = (id) => { try { const s = sharedIds(); if (!s.includes(id)) { s.push(id); localStorage.setItem(SHARED_KEY, JSON.stringify(s.slice(-50))); } } catch { /* ignore */ } };
+  const isEmpty = (d) => d && d.status === "planejado" && !d.stops.length && !sharedIds().includes(d.id);
+  async function dropEmpty(list) {
+    const ids = list.filter(isEmpty).map((d) => d.id);
+    if (!ids.length) return false;
+    await Promise.all(ids.map((id) => auth().deleteDate(id)));
+    dates = dates.filter((d) => !ids.includes(d.id));
+    return true;
+  }
+  async function leavePlan() {
+    const d = cur;
+    await savePlanFields();
+    cur = null;
+    if (d) await dropEmpty([d]);
+    renderHome();
+  }
+
   async function shareLink(d) {
+    markShared(d.id);
     await savePlanFields();
     const url = shareUrl(d);
     const text = `Preparei o roteiro do nosso encontro${d.day ? " de " + fmtDay(d.day) : ""} no Ponto a Dois:`;
@@ -335,13 +429,16 @@
     if (!loaded) paint('<p class="nc-loading">Carregando…</p>');
     else if (view === "home") renderHome();
     if (await load()) {
-      if (cur && view === "plan") renderPlan(); else { cur = null; renderHome(); }
+      if (cur && view === "plan") { renderPlan(); return; }
+      cur = null;
+      await dropEmpty(dates);
+      renderHome();
     }
   }
   function back() {
     if (view === "stop") { cancelStop(); return; }
     if (view === "run" || view === "finish") { renderPlan(true); return; }
-    if (view === "plan") { savePlanFields().then(() => { cur = null; renderHome(); }); return; }
+    if (view === "plan") { leavePlan(); return; }
     if (view === "past") { cur = null; renderHome(); return; }
     app().goTo("inicio");
   }
@@ -400,6 +497,7 @@
     root.addEventListener("keydown", (e) => { const t = e.target.closest("[data-open]"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); t.click(); } });
     root.addEventListener("change", async (e) => {
       const t = e.target;
+      if (t.id === "edDay") { savePlanFields(); return; }
       if (t.id === "edSuggest") { await savePlanFields(); setOpt({ suggest_cards: t.checked }); return; }
       if (t.id === "edSurprise") {
         if (!prem()) { t.checked = false; toast(ERR.premium_surpresa); app().goTo("plano"); return; }
@@ -420,7 +518,7 @@
       }
     });
     root.addEventListener("submit", (e) => { if (e.target.id === "edStopForm") { e.preventDefault(); saveStopForm(); } });
-    root.addEventListener("focusout", (e) => { if (view === "plan" && (e.target.id === "edTitle" || e.target.id === "edDay")) savePlanFields(); });
+    root.addEventListener("focusout", (e) => { if (view === "plan" && e.target.id === "edTitle") savePlanFields(); });
   }
 
   /* ---------- Pelo link (o outro, com ou sem conta) ---------- */
@@ -466,7 +564,7 @@
       <div class="nc-fmts ed-kinds" role="radiogroup" aria-label="Tipo de lugar">${KINDS.map(([k, t]) => `<button type="button" class="nc-fmt ed-kind${k === f.kind ? " is-on" : ""}" role="radio" aria-checked="${k === f.kind}" data-lkind="${k}">${ICO[k].replace(/width="20" height="20"/, 'width="16" height="16"')}${t}</button>`).join("")}</div>
       <div class="nc-field"><label class="st-label" for="elName">Nome do lugar</label><input class="input" id="elName" maxlength="80" value="${esc(f.name)}"></div>
       <div class="nc-field" ${f.kind === "casa" ? "hidden" : ""}><label class="st-label" for="elAddr">Endereço do lugar (opcional)</label><input class="input" id="elAddr" maxlength="160" value="${esc(f.address)}" autocomplete="off"></div>
-      <div class="nc-field"><label class="st-label" for="elTime">Horário (opcional)</label><input class="input" type="time" id="elTime" value="${esc(hhmm(f.at_time))}"></div>
+      <div class="nc-field"><span class="st-label" id="elTimeLbl">Horário (opcional)</span>${pickHtml("time", "elTime", hhmm(f.at_time), "elTimeLbl")}</div>
       <div class="nc-field"><label class="st-label" for="elNote">Observação (opcional)</label><textarea class="input nc-ta" id="elNote" maxlength="200" rows="2">${esc(f.note)}</textarea></div>
       <p class="nc-err" id="elErr" role="alert" hidden></p>
       <button type="submit" class="btn btn--primary btn--lg btn--block" id="elSave">Salvar parada</button>
@@ -504,6 +602,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    bindPickers($("#edView")); bindPickers($("#elView"));
     bindMain(); bindShared();
     const ob = $("#edOpen"); if (ob) ob.addEventListener("click", () => app().navigate ? app().navigate("encontro") : app().goTo("encontro"));
     $("#edBack").addEventListener("click", back);

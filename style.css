@@ -5845,3 +5845,31 @@ html[data-theme="light"] .screen[data-screen="inicio"] .cant-card.is-open { colo
 /* balão da cantada sem o "rabinho" (ficava com um degrau no canto) */
 .cant-card.is-open .cant-bub::after { content: none; }
 .cant-card.is-open .cant-bub { border-radius: 26px 26px 26px 8px; }
+
+/* Nosso encontro: botões, campos e escolhas no mesmo tamanho */
+.ed-panel .btn, .ed-panel .ed-photo-btn { min-height: 52px; height: auto; padding: 0 20px; border-radius: 999px; font-size: 1rem; font-weight: 700; }
+.ed-panel > .btn + .btn, .ed-panel form > .btn + .btn, .ed-panel .ed-sec > .btn { margin-top: 10px; }
+.ed-panel form > .btn:first-of-type { margin-top: 18px; }
+.ed-panel .input { min-height: 52px; font-size: 1rem; }
+.ed-panel textarea.input { min-height: 96px; }
+.ed-panel .ed-kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ed-panel .ed-kinds .ed-kind { min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: .9rem; font-weight: 600; gap: 6px; }
+.ed-panel .nc-timer .nc-tm { min-height: 40px; font-size: .9rem; }
+.ed-panel .nc-mini { min-height: 34px; font-size: .85rem; }
+/* seletor de dia e horário */
+.ed-pick { position: relative; }
+.ed-pick-btn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--bd); background: var(--surf-2); color: var(--text, #fff7ff); font: inherit; font-size: 1rem; text-align: left; cursor: pointer; }
+.ed-pick-btn svg { flex: 0 0 auto; color: #fb1669; }
+.ed-pick-btn.is-empty span { color: var(--muted, rgba(255, 247, 255, .6)); }
+.ed-pick-btn[aria-expanded="true"], .ed-pick-btn:focus-visible { outline: none; border-color: #fb1669; }
+.ed-pop.cal-pop { left: 0; right: 0; width: auto; min-width: 0; }
+.ed-hours { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.ed-hours .ed-hr { aspect-ratio: auto; min-height: 38px; font-size: .9rem; }
+.ed-mins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+.ed-mn { min-height: 38px; border-radius: 10px; border: 1px solid rgba(251, 22, 105, .35); background: none; color: #fff7ff; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
+.ed-mn:hover { background: rgba(251, 22, 105, .16); }
+.ed-mn.is-sel { background: #fb1669; border-color: #fb1669; }
+html[data-theme="light"] .ed-mn { color: #2b0a1f; }
+
+/* Apresentação: moedas de verdade caindo (a mesma moeda do app) */
+.lpz-coins .lpz-coin { width: 40px; height: 40px; padding: 3px; background: #450221; border: 0; border-radius: 50%; box-shadow: 0 6px 14px rgba(69, 2, 33, .45); }
