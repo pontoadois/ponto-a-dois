@@ -42,6 +42,8 @@
   let editing = null; // id da carta em edição
   let fmt = "pergunta";
   let secs = 0;
+  let who = "";       // "" = quem estiver na vez, "h" = ele, "m" = ela
+  const WHO = [["", "Quem estiver na vez"], ["h", "Ele"], ["m", "Ela"]];
   let askDel = null;  // id da carta com a pergunta "apagar?" aberta
 
   function show(view) {
@@ -79,10 +81,11 @@
       if (c.fmt === "escolha" && Array.isArray(c.options)) main += `<span class="nc-opts">${esc(c.options[0])} <em>ou</em> ${esc(c.options[1])}</span>`;
       const t = c.fmt === "vd" ? c.dare_seconds : c.seconds;
       const timer = t ? `<span class="nc-tag nc-tag--soft">${t >= 60 ? t / 60 + " min" : t + " s"}</span>` : "";
+      const forWho = c.for_gender ? `<span class="nc-tag nc-tag--soft">${c.for_gender === "h" ? "Ele faz" : "Ela faz"}</span>` : "";
       const del = askDel === c.id
         ? `<div class="nc-ask"><span>Apagar esta carta? Não dá para desfazer.</span><button type="button" class="nc-mini nc-mini--danger" data-del-yes="${esc(c.id)}">Apagar</button><button type="button" class="nc-mini" data-del-no>Cancelar</button></div>`
         : `<div class="nc-acts"><button type="button" class="nc-mini" data-edit="${esc(c.id)}">Editar</button><button type="button" class="nc-mini" data-del="${esc(c.id)}">Apagar</button></div>`;
-      return `<article class="nc-item"><div class="nc-item-top"><span class="nc-num">${i + 1}</span><span class="nc-tag">${esc(fmtLabel(c.fmt))}</span>${timer}</div>${main}${del}</article>`;
+      return `<article class="nc-item"><div class="nc-item-top"><span class="nc-num">${i + 1}</span><span class="nc-tag">${esc(fmtLabel(c.fmt))}</span>${forWho}${timer}</div>${main}${del}</article>`;
     }).join("");
   }
 
@@ -107,6 +110,10 @@
     $("#ncTimerWrap").hidden = !f.timer;
     $("#ncTimerLbl").textContent = f.timerLbl || "Cronômetro (opcional)";
     renderTimer();
+    renderWho();
+  }
+  function renderWho() {
+    $("#ncWho").innerHTML = WHO.map(([v, t]) => `<button type="button" class="nc-tm${v === who ? " is-on" : ""}" role="radio" aria-checked="${v === who}" data-who="${v}">${t}</button>`).join("");
   }
   function renderTimer() {
     $("#ncTimer").innerHTML = TIMERS.map(([v, t]) => `<button type="button" class="nc-tm${v === secs ? " is-on" : ""}" role="radio" aria-checked="${v === secs}" data-secs="${v}">${t}</button>`).join("");
@@ -117,6 +124,7 @@
     fmt = card ? card.fmt : "pergunta";
     secs = card ? (card.fmt === "vd" ? card.dare_seconds : card.seconds) || 0 : 0;
     if (!TIMERS.some(([v]) => v === secs)) secs = 0;
+    who = card && card.for_gender ? card.for_gender : "";
     $("#ncFormTitle").textContent = card ? "Editar carta" : "Nova carta";
     $("#ncText").value = card && card.fmt !== "vd" ? toUi(card.body) : "";
     $("#ncOptA").value = card && Array.isArray(card.options) ? card.options[0] : "";
@@ -133,7 +141,7 @@
   async function save(ev) {
     ev.preventDefault();
     const txt = fromUi($("#ncText").value);
-    const row = { fmt, body: txt, options: null, seconds: null, truth: null, dare: null, dare_seconds: null };
+    const row = { fmt, body: txt, options: null, seconds: null, truth: null, dare: null, dare_seconds: null, for_gender: who || null };
     if (fmt === "vd") {
       const tr = fromUi($("#ncTruth").value), da = fromUi($("#ncDare").value);
       if (!tr || !da) return fail("Escrevam a verdade e o desafio.");
@@ -171,12 +179,13 @@
       if (c.options) k.options = c.options;
       if (c.seconds) k.seconds = c.seconds;
       if (c.fmt === "vd") { k.truth = c.truth; k.dare = c.dare; if (c.dare_seconds) k.dareSeconds = c.dare_seconds; }
+      if (c.for_gender) { k.forGender = c.for_gender; if (k.who === "ambos") k.who = "vez"; }
       return k;
     });
     for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
     const A = auth();
     app().playPreset({
-      mode: "nossas", cards: deck, reserve: [],
+      mode: "nossas", cards: deck, reserve: [], keepAll: true,
       noOther: "Essas são as cartas de vocês. Toquem em Fizemos para seguir.",
       onEnd: () => (A && A.completeGame ? A.completeGame() : null),
       afterEnd: () => toast("Vocês jogaram todas as cartas de vocês!"),
@@ -213,6 +222,10 @@
     $("#ncFmts").addEventListener("click", (e) => {
       const b = e.target.closest("[data-fmt]"); if (!b) return;
       fmt = b.dataset.fmt; if (!FIELD[fmt].timer) secs = 0; $("#ncErr").hidden = true; renderFmts();
+    });
+    $("#ncWho").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-who]"); if (!b) return;
+      who = b.dataset.who || ""; renderWho();
     });
     $("#ncTimer").addEventListener("click", (e) => {
       const b = e.target.closest("[data-secs]"); if (!b) return;

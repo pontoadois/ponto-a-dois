@@ -605,7 +605,7 @@
   /* ---------- Nossas cartas: cartas criadas pelo casal (ficam na conta) ---------- */
   async function listMyCards() {
     if (!client || !session) return { ok: false, reason: "auth", cards: [] };
-    const { data, error } = await client.from("user_cards").select("id, fmt, body, options, seconds, truth, dare, dare_seconds, created_at").order("created_at", { ascending: true });
+    const { data, error } = await client.from("user_cards").select("id, fmt, body, options, seconds, truth, dare, dare_seconds, for_gender, created_at").order("created_at", { ascending: true });
     if (error) return { ok: false, reason: "error", cards: [] };
     return { ok: true, cards: data || [] };
   }
