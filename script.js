@@ -653,6 +653,8 @@
       if (genderOk(state.deck[i], g)) return state.deck[i];
       const j = state.deck.findIndex((x, idx) => idx > i && genderOk(x, g));
       if (j > -1) { [state.deck[i], state.deck[j]] = [state.deck[j], state.deck[i]]; continue; }
+      // Nossas cartas: nenhuma carta serve para esta vez, então a vez passa para quem pode fazer a carta
+      if (state.preset && state.preset.keepAll && genderOk(state.deck[i], genderOf(state.turn === 1 ? 2 : 1))) { state.turn = state.turn === 1 ? 2 : 1; return state.deck[i]; }
       state.deck.splice(i, 1); // nenhuma carta restante serve para esta vez
     }
     return null;

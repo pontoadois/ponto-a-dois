@@ -762,7 +762,6 @@
 
       <!-- ============ APP: ROLETA ============ -->
       <section class="screen screen--app" data-screen="roleta">
-        <div class="rt-bg" id="rtBg" aria-hidden="true"></div>
         <div class="app app--narrow rt-app">
           <div class="rt-top"><button type="button" class="icon-btn" id="rtBack" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7 M19 12H5"/></svg></button><div class="rt-top-txt"><h1 class="app-title" id="rtTitle">Roleta</h1><span class="rt-top-sub">Deixem a sorte escolher por vocês</span></div><span class="rt-top-mark" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span></div>
           <div class="rt-panel">
@@ -839,6 +838,11 @@
                 <textarea class="input nc-ta" id="ncTruth" maxlength="280" rows="2" placeholder="Ex.: Qual foi a primeira coisa que você reparou em mim?"></textarea>
                 <label class="st-label" for="ncDare">Desafio</label>
                 <textarea class="input nc-ta" id="ncDare" maxlength="280" rows="2" placeholder="Ex.: Dê três beijos no rosto de [o outro]."></textarea>
+              </div>
+              <div class="nc-field">
+                <span class="st-label" id="ncWhoLbl">Quem faz esta carta?</span>
+                <div class="nc-timer" id="ncWho" role="radiogroup" aria-labelledby="ncWhoLbl"></div>
+                <p class="nc-help">Escolha Ele ou Ela para a carta cair só na vez dessa pessoa.</p>
               </div>
               <div class="nc-field" id="ncTimerWrap" hidden>
                 <span class="st-label" id="ncTimerLbl">Cronômetro</span>
