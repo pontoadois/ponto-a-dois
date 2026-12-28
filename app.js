@@ -1066,6 +1066,7 @@
     [1, "Roletas prontas para girar (menos a Noite picante)"],
     [1, "Sequência diária, pontos e moedas"],
     [1, "Até 5 cartas criadas por vocês"],
+    [1, "Um encontro planejado por vez"],
     [0, "Níveis Picante e Intenso"],
     [0, "Criar suas próprias roletas"],
     [0, "Noite de Encontro completa"],
@@ -1076,6 +1077,7 @@
     [1, "Noite de Encontro completa"],
     [1, "Crie suas próprias roletas"],
     [1, "Crie cartas de vocês sem limite"],
+    [1, "Encontros com modo surpresa e roteiros prontos"],
     [1, "Posições, assim que forem lançadas"],
     [1, "Cada pessoa do casal assina o seu"],
   ];

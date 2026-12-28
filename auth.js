@@ -622,8 +622,106 @@
     return error ? { ok: false, reason: "error" } : { ok: true };
   }
 
+
+  /* ---------- Nosso encontro ---------- */
+  const DATE_ERR = ["limite_gratuito", "premium_surpresa", "premium_roteiro", "premium_album", "limite_paradas"];
+  const dateReason = (error) => DATE_ERR.find((k) => new RegExp(k).test((error && error.message) || "")) || "error";
+  async function listDates() {
+    if (!client || !session) return { ok: false, reason: "auth", dates: [] };
+    const { data, error } = await client.from("couple_dates")
+      .select("id, title, day, surprise, share_token, share_mode, suggest_cards, template, status, rating, memory, memory_photos, finished_at, created_at, date_stops(id, pos, kind, name, address, at_time, note, photo_path, revealed, created_at)")
+      .order("created_at", { ascending: false });
+    if (error) return { ok: false, reason: "error", dates: [] };
+    (data || []).forEach((d) => { d.stops = (d.date_stops || []).sort((a, b) => a.pos - b.pos || String(a.created_at).localeCompare(String(b.created_at))); delete d.date_stops; });
+    return { ok: true, dates: data || [] };
+  }
+  async function saveDate(row, id) {
+    if (!client || !session) return { ok: false, reason: "auth" };
+    const q = id ? client.from("couple_dates").update(row).eq("id", id).select("id").single() : client.from("couple_dates").insert(row).select("id").single();
+    const { data, error } = await q;
+    if (error) return { ok: false, reason: dateReason(error) };
+    return { ok: true, id: data.id };
+  }
+  async function deleteDate(id) {
+    if (!client || !session) return { ok: false, reason: "auth" };
+    const { error } = await client.from("couple_dates").delete().eq("id", id);
+    return error ? { ok: false, reason: "error" } : { ok: true };
+  }
+  async function saveStop(row, id) {
+    if (!client || !session) return { ok: false, reason: "auth" };
+    const q = id ? client.from("date_stops").update(row).eq("id", id) : client.from("date_stops").insert(row);
+    const { error } = await q;
+    return error ? { ok: false, reason: dateReason(error) } : { ok: true };
+  }
+  async function deleteStop(id) {
+    if (!client || !session) return { ok: false, reason: "auth" };
+    const { error } = await client.from("date_stops").delete().eq("id", id);
+    return error ? { ok: false, reason: "error" } : { ok: true };
+  }
+  // Foto do lugar: reduz para no máximo 1200 px em JPEG (isso também apaga a localização da foto)
+  function toPhotoBlob(file, max) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const k = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob((b) => (b ? resolve(b) : reject(new Error("blob"))), "image/jpeg", 0.82);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("img")); };
+      img.src = url;
+    });
+  }
+  async function uploadDatePhoto(file) {
+    if (!client || !session || !file || !/^image\//.test(file.type) || file.size > 15 * 1024 * 1024) return null;
+    try {
+      let blob = await toPhotoBlob(file, 1200);
+      if (blob.size > 1000 * 1024) blob = await toPhotoBlob(file, 900);
+      const rid = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+      const path = `${session.user.id}/${rid}.jpg`;
+      const up = await client.storage.from("date-photos").upload(path, blob, { contentType: "image/jpeg" });
+      return up.error ? null : path;
+    } catch { return null; }
+  }
+  async function removeDatePhotos(paths) {
+    const list = (paths || []).filter(Boolean);
+    if (!client || !session || !list.length) return true;
+    try { const r = await client.storage.from("date-photos").remove(list); return !r.error; } catch { return false; }
+  }
+  function datePhotoUrl(path) {
+    if (!client || !path) return "";
+    return client.storage.from("date-photos").getPublicUrl(path).data.publicUrl;
+  }
+  async function finishDate(id, rating, memory) {
+    if (!client || !session) return { ok: false, reason: "auth" };
+    const { data, error } = await client.rpc("finish_date", { p_id: id, p_rating: rating || null, p_memory: memory || "" });
+    if (error || !data) return { ok: false, reason: "error" };
+    return data;
+  }
+  async function getSharedDate(token) {
+    if (!client) return { ok: false, reason: "error" };
+    const { data, error } = await client.rpc("get_shared_date", { p_token: token });
+    if (error) return { ok: false, reason: "error" };
+    if (!data) return { ok: false, reason: "not_found" };
+    return { ok: true, date: data };
+  }
+  async function sharedSaveStop(token, stop) {
+    if (!client) return { ok: false, reason: "error" };
+    const { data, error } = await client.rpc("shared_save_stop", { p_token: token, p_stop: stop });
+    return error || !data ? { ok: false, reason: "error" } : data;
+  }
+  async function sharedDeleteStop(token, id) {
+    if (!client) return { ok: false, reason: "error" };
+    const { data, error } = await client.rpc("shared_delete_stop", { p_token: token, p_id: id });
+    return error || !data ? { ok: false, reason: "error" } : data;
+  }
   window.EntreNosAuth = {
     listMyCards, saveMyCard, deleteMyCard,
+    listDates, saveDate, deleteDate, saveStop, deleteStop, uploadDatePhoto, removeDatePhotos, datePhotoUrl, finishDate, getSharedDate, sharedSaveStop, sharedDeleteStop,
+    ready: () => !!client,
     sendFeedback, submitOnboarding, getOnboarding: () => onboard, proceed, changePassword, hasPassword, registerPlay, getStreak, getMonth, getPlan, startCheckout, openPortal, cancelSubscription, requestRefund, getBillingEvents, foundersLeft, getGame, completeQuick, completeGame, getSecret, completeSecret, peekCard, buyFreeze, saveName, saveProfile, uploadAvatar, uploadAvatarBlob, removeAvatar, deleteAccount,
     getAvatarUrl: () => avatarUrl,
     getSession: () => session,
