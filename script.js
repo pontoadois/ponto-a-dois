@@ -1345,7 +1345,7 @@
   let particlesRunning = false;
 
   function burstParticles() {
-    const colors = ["#fb1669", "#fb1669", "#ff5c9a", "#450221", "#fff7ff"];
+    const colors = ["#fb1669", "#fb1669", "#fb1669", "#450221", "#fff7ff"];
     const cx = window.innerWidth / 2;
     const cy = window.innerHeight / 2;
     for (let i = 0; i < 60; i++) {

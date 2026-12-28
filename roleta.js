@@ -12,8 +12,8 @@
     { id: "desafio", name: "Desafio leve", tag: "Leve", opts: ["10 minutos sem celular", "Foto a dois", "Dançar na sala", "Elogiar o outro por 1 minuto", "Escrever um bilhete um para o outro", "Preparar um lanche juntos"] },
     { id: "picante", name: "Noite picante", tag: "Picante", opts: ["Massagem com óleo por 10 minutos", "Beijo de 1 minuto, sem pressa", "Sussurrar o que mais gosta em você", "Banho a dois", "Dançar de luzes apagadas", "Escolher o look do outro", "Carinho nas costas", "Jantar à luz de velas e conversa a dois"] },
   ];
-  const COLORS = ["#FB1669", "#5A0A2E", "#FF80BD", "#8F0F45", "#FF4D8F", "#450221"];
-  const LIGHT = { "#FF80BD": 1, "#FF4D8F": 0 };
+  const COLORS = ["#FB1669", "#450221", "#FFF7FF", "#450221"]; // só cores da marca
+  const LIGHT = { "#FFF7FF": 1 };
   const prem = () => !!(window.EntreNosApp && window.EntreNosApp.isPremium && window.EntreNosApp.isPremium());
   const CROWN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z M5 21h14"/></svg>';
   const upsell = () => { toast("Criar roletas próprias faz parte do Premium."); if (window.EntreNosApp) setTimeout(() => window.EntreNosApp.goTo("plano"), 700); };
@@ -79,10 +79,10 @@
       bulbs += `<circle class="rt-bulb rt-bulb--${k % 2}" cx="${bx.toFixed(2)}" cy="${by.toFixed(2)}" r="2.3"/>`;
     }
     $("#rtWheel").innerHTML =
-      '<defs><linearGradient id="rtRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF7FF"/><stop offset="1" stop-color="#FF80BD"/></linearGradient>' +
-      '<radialGradient id="rtGloss" cx=".32" cy=".25" r=".8"><stop offset="0" stop-color="#FFF7FF" stop-opacity=".28"/><stop offset=".5" stop-color="#FFF7FF" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="rtHubG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6FA8"/><stop offset="1" stop-color="#FB1669"/></linearGradient>' +
-      '<linearGradient id="rtPinG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6FA8"/><stop offset="1" stop-color="#D90F57"/></linearGradient></defs>' +
+      '<defs><linearGradient id="rtRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FB1669"/><stop offset="1" stop-color="#FB1669"/></linearGradient>' +
+      '<radialGradient id="rtGloss" cx=".32" cy=".25" r=".8"><stop offset="0" stop-color="#FFF7FF" stop-opacity=".1"/><stop offset=".5" stop-color="#FFF7FF" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="rtHubG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FB1669"/><stop offset="1" stop-color="#FB1669"/></linearGradient>' +
+      '<linearGradient id="rtPinG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FB1669"/><stop offset="1" stop-color="#D90F57"/></linearGradient></defs>' +
       '<circle cx="100" cy="100" r="99" fill="url(#rtRim)"/><circle cx="100" cy="100" r="89.5" fill="#450221"/>' + bulbs +
       `<g id="rtSpinG" style="transform-box:fill-box;transform-origin:center;transform:rotate(${rot}deg)">${slices}</g>` +
       '<circle cx="100" cy="100" r="87" fill="url(#rtGloss)" pointer-events="none"/>' +
