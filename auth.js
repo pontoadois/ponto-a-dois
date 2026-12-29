@@ -588,7 +588,7 @@
   }
   async function getBillingEvents() {
     if (!client || !session) return [];
-    const { data, error } = await client.from("billing_events").select("kind, plan, amount_cents, reference, created_at").order("created_at", { ascending: false }).limit(30);
+    const { data, error } = await client.from("billing_events").select("kind, plan, amount_cents, currency, reference, created_at").order("created_at", { ascending: false }).limit(30);
     return error || !data ? [] : data;
   }
   async function foundersLeft() {

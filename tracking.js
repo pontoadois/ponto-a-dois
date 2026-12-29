@@ -87,8 +87,11 @@
       window.fbq("init", PIXEL_ID); // sem dados de correspondência avançada
       window.fbq("track", "PageView");
       ready = true;
-      stripAdParams(); // depois do primeiro evento, a URL fica só com o endereço
       queue.splice(0).forEach((a) => fire(...a));
+      // Tira o fbclid e os utm do endereço só depois que o pixel da Meta carregou e leu o clique do anúncio
+      let n = 0;
+      const later = () => { if (window.fbq && window.fbq.instance) setTimeout(stripAdParams, 800); else if (++n < 40) setTimeout(later, 250); else stripAdParams(); };
+      later();
     };
     wait();
   }
@@ -152,7 +155,7 @@
       ls.del(MARK);
       if (wasSent(id)) return;
       markSent(id);
-      fire("track", "Purchase", { value: Math.round(ev.amount_cents) / 100, currency: "BRL" }, id);
+      fire("track", "Purchase", { value: Math.round(ev.amount_cents) / 100, currency: String(ev.currency || "brl").toUpperCase() }, id); // a moeda em que foi pago (BRL)
     },
   };
 
