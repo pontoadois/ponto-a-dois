@@ -5933,3 +5933,6 @@ html[data-theme="light"] .au-intent { color: #2b0a1f; }
 @media (min-width: 900px) { .consent-bar { left: auto; right: 24px; bottom: 24px; transform: none; } }
 html[data-theme="light"] .consent-bar { background: #fff7ff; color: #2b0a1f; }
 .lpz-pm-copy h2 .nowrap { white-space: nowrap; }
+
+/* SEO: a frase do jogo dentro do título principal */
+.home-title .home-title-tag { display: block; margin-top: 14px; font-family: var(--font-body, "Poppins", system-ui, sans-serif); font-size: clamp(1.05rem, 4.4vw, 1.45rem); font-weight: 600; line-height: 1.3; letter-spacing: .01em; color: #fb1669 !important; -webkit-text-fill-color: #fb1669 !important; }
