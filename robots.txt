@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /*?encontro=
+
+Sitemap: https://www.pontoadois.com.br/sitemap.xml
