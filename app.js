@@ -1541,7 +1541,7 @@
     $$("[data-portal]").forEach((b) => b.addEventListener("click", () => goPortal(b)));
     afterCheckout();
     // Botões "Conhecer o Premium" e o link direto ?tela=planos abrem os planos, com ou sem conta
-    $$("[data-open-plans]").forEach((b) => b.addEventListener("click", () => app().navigate("planos")));
+    $$("[data-open-plans]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); app().navigate("planos"); }));
     (async () => { const r = await auth().foundersLeft(); if (r !== null && r <= 0) { foundersOpen = false; renderLandingFounders(); } })();
     try {
       const qs = new URLSearchParams(location.search);
