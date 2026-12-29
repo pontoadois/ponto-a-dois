@@ -414,7 +414,7 @@
     const album = prem()
       ? `<div class="ed-alb">${ph}${fin.photos.length < 6 ? `<label class="ed-alb-add">${IC.cam}<span>Foto</span><input type="file" id="edAlbIn" accept="image/*" hidden></label>` : ""}</div>`
       : `<button type="button" class="ed-alb-lock" id="edAlbLock"><span class="nc-lockico">${CROWN}</span>Álbum com fotos do encontro no Premium</button>`;
-    paint(`<div class="nc-head"><h2 class="rt-title">Como foi o encontro?</h2><p class="rt-sub">Guardem a lembrança e ganhem moedas no baú.</p></div>
+    paint(`<div class="nc-head"><h2 class="rt-title">Como foi o encontro?</h2><p class="rt-sub">Guardem a lembrança e ganhem moedas.</p></div>
       <div class="ed-stars" role="radiogroup" aria-label="Nota do encontro">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="ed-star" role="radio" aria-checked="${n === fin.rating}" aria-label="${n} de 5" data-star="${n}">${STAR(n <= fin.rating)}</button>`).join("")}</div>
       <div class="nc-field"><label class="st-label" for="edMem">Uma frase sobre o encontro (opcional)</label><textarea class="input nc-ta" id="edMem" maxlength="280" rows="3" placeholder="Ex.: A melhor parte foi o pôr do sol.">${esc(fin.memory)}</textarea></div>
       <div class="nc-field"><span class="st-label">Fotos do encontro</span>${album}</div>
@@ -433,7 +433,7 @@
     busy = false;
     if (!r.ok) { $("#edFinish").disabled = false; toast(r.reason === "ja_concluido" ? "Este encontro já foi concluído." : ERR.error); return; }
     const w = r.reward || {};
-    toast(w.granted ? `Encontro guardado! +${w.coins || 0} moedas no baú.` : "Encontro guardado!");
+    toast(w.granted ? `Encontro guardado! +${w.coins || 0} moedas.` : "Encontro guardado!");
     if (app().refreshHeader) app().refreshHeader();
     fin = { rating: 0, memory: "", photos: [] };
     await load(); cur = null; renderHome();
