@@ -9,4 +9,6 @@ window.EntreNosConfig = {
   supabaseKey: "sb_publishable_ViT_7zWpE17oQh2wK7Ja6w_00D1RVI4",
   // false = jogar sem login (útil para testar o visual localmente)
   requireLogin: true,
+  // Pixel da Meta: só o número (ID) do Gerenciador de Eventos. Vazio = pixel desligado e sem aviso de cookies.
+  metaPixelId: "",
 };

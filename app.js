@@ -67,6 +67,7 @@
     if (!a || !a.getSession || !a.getSession()) return;
     try {
       [streak, plan, game] = await Promise.all([a.getStreak(), a.getPlan(), a.getGame ? a.getGame() : null]);
+      if (plan && plan.premium && window.PADTrack) window.PADTrack.confirmPurchase();
     } catch { /* sem conexão: mostra o que tiver */ }
   }
 
@@ -1002,11 +1003,25 @@
   async function goCheckout() {
     const btn = $("#plansContinue");
     const sel = $(".plan-opt.is-selected");
+    const chosen = sel ? sel.dataset.plan : "anual";
+    // Sem conta: guarda o plano escolhido, pede o cadastro e depois volta aqui
+    if (!(auth().getSession && auth().getSession())) {
+      auth().setCheckoutIntent(chosen);
+      auth().setPending("planos");
+      const note = $("#signupIntent"); if (note) note.hidden = false;
+      app().goTo("signup");
+      return;
+    }
     const label = btn.textContent;
     btn.disabled = true;
     btn.textContent = "Abrindo o pagamento…";
-    const r = await auth().startCheckout(sel ? sel.dataset.plan : "anual");
-    if (r.ok) { window.location.href = r.url; return; }
+    const r = await auth().startCheckout(chosen);
+    if (r.ok) {
+      auth().setCheckoutIntent(null);
+      if (window.PADTrack) window.PADTrack.initiateCheckout(chosen, foundersOpen);
+      window.location.href = r.url;
+      return;
+    }
     btn.disabled = false;
     btn.textContent = label;
     app().showToast(BILLING_ERR[r.error] || "Não foi possível abrir o pagamento. Tente de novo.");
@@ -1043,17 +1058,36 @@
     app().showToast("O pagamento pode levar alguns minutos para aparecer. Atualize a página em instantes.");
   }
 
+  let foundersOpen = true;
   async function renderFounders() {
     const left = await auth().foundersLeft();
     if (left === null || left > 0) return; // sem resposta ou ainda há vagas: mantém o preço Fundadores
+    foundersOpen = false;
+    renderLandingFounders();
     $("#planBadge").hidden = true;
     $("#planYearPrice").textContent = "R$ 79,90 por ano";
     $("#planYearNote").textContent = "Equivale a R$ 6,66 por mês";
     $("#planYearOff").textContent = "-55%";
   }
 
+  // Apresentação: sem vagas de Fundadores, mostra o preço anual normal
+  function renderLandingFounders() {
+    const b = $("#lpzPmBadge"); if (!b) return;
+    b.hidden = true;
+    $("#lpzPmYear").textContent = "R$ 79,90";
+    $("#lpzPmYearSub").textContent = "por ano · equivale a R$ 6,66 por mês";
+    $("#lpzPmAfter").hidden = true;
+  }
+
   function renderPlanos() {
     renderFounders();
+    const logged = !!(auth().getSession && auth().getSession());
+    const close = $(".plans-close"); if (close) close.dataset.goto = logged ? "inicio" : "home";
+    // Voltou do cadastro: o plano escolhido já vem marcado
+    const intent = logged && auth().checkoutIntent ? auth().checkoutIntent() : null;
+    const ready = $("#plansIntent"); if (ready) ready.hidden = !intent;
+    if (intent) $$(".plan-opt").forEach((o) => { const on = o.dataset.plan === intent.plan; o.classList.toggle("is-selected", on); o.setAttribute("aria-checked", on ? "true" : "false"); });
+    if (window.PADTrack) window.PADTrack.viewPlans();
     const a = $(".plans-fan");
     if (a && !a.innerHTML) {
       const B = window.CARD_BACKS || {};
@@ -1421,7 +1455,7 @@
     prefs: async () => { markNav("perfil"); await load(); },
     roleta: async () => { markNav("inicio"); if (window.EntreNosRoleta) window.EntreNosRoleta.open(); },
     plano: hook("plano", renderPlano),
-    planos: hook("planos", renderPlanos),
+    planos: async () => { markNav("planos"); await load(); renderPlanos(); },
   };
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -1506,6 +1540,18 @@
     });
     $$("[data-portal]").forEach((b) => b.addEventListener("click", () => goPortal(b)));
     afterCheckout();
+    // Botões "Conhecer o Premium" e o link direto ?tela=planos abrem os planos, com ou sem conta
+    $$("[data-open-plans]").forEach((b) => b.addEventListener("click", () => app().navigate("planos")));
+    (async () => { const r = await auth().foundersLeft(); if (r !== null && r <= 0) { foundersOpen = false; renderLandingFounders(); } })();
+    try {
+      const qs = new URLSearchParams(location.search);
+      if (qs.get("tela") === "planos") {
+        qs.delete("tela");
+        const rest = qs.toString();
+        history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
+        app().goTo("planos");
+      }
+    } catch { /* ignore */ }
     $$("[data-soon]").forEach((b) => b.addEventListener("click", () => app().showToast("Disponível em breve, junto com o pagamento.")));
     $("#rowLogout").addEventListener("click", () => auth().signOut());
     $("#rowPassword").addEventListener("click", openPassword);
