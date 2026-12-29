@@ -139,12 +139,23 @@
     app().goTo("home");
   }
 
+  // Quem tocou em Continuar nos planos sem conta: depois do cadastro volta ao pagamento
+  const INTENT_KEY = "pad-checkout-intent";
+  function checkoutIntent() {
+    try {
+      const v = JSON.parse(localStorage.getItem(INTENT_KEY) || "null");
+      if (v && v.plan && Date.now() - v.t < 2 * 24 * 3600 * 1000) return v;
+      localStorage.removeItem(INTENT_KEY);
+    } catch { /* sem armazenamento */ }
+    return null;
+  }
+
   // Depois de entrar: completa o cadastro (se faltar) ou segue para o jogo
   function proceed() {
     const need = needs();
     if (need === "complete") { prefillComplete(); app().goTo("complete"); return; }
     if (need === "onboarding") { app().goTo("onboarding"); return; }
-    const target = pending || sessionStorage.getItem("en_next") || "inicio";
+    const target = pending || sessionStorage.getItem("en_next") || (checkoutIntent() ? "planos" : "inicio");
     pending = null;
     sessionStorage.removeItem("en_next");
     app().goTo(target);
@@ -161,7 +172,7 @@
     if (["login", "signup"].includes(screen) || (returningFromOAuth && screen === "home")) proceed();
     else if (event === "INITIAL" && screen === "home") {
       const n = needs();
-      if (!n) app().goTo("inicio"); // quem já está logado entra direto no app
+      if (!n) app().goTo(checkoutIntent() ? "planos" : "inicio"); // quem já está logado entra direto no app (ou volta ao pagamento)
       else if (n === "onboarding") app().goTo("onboarding"); // formulário inicial ainda pendente
     }
   }
@@ -292,9 +303,11 @@
     if (error) return showMsg(err, friendly(error));
     if (data.user && data.user.identities && data.user.identities.length === 0)
       return showMsg(err, "Já existe uma conta com esse e-mail. Tente entrar.");
+    if (window.PADTrack) window.PADTrack.registration();
     if (!data.session) {
       $("#signupForm").hidden = true;
       $("#signupDoneEmail").textContent = email;
+      { const n = $("#signupDoneIntent"); if (n) n.hidden = !checkoutIntent(); }
       $("#signupDone").hidden = false;
     }
   }
@@ -313,6 +326,7 @@
       .eq("id", session.user.id);
     busy(btn, false);
     if (error) return showMsg(err, "Não foi possível salvar. Confira a data de nascimento.");
+    if (window.PADTrack) window.PADTrack.registration(); // conta nova pelo Google
     await loadProfile();
     renderHomeUser();
     proceed();
@@ -578,7 +592,7 @@
     return error || !data ? [] : data;
   }
   async function foundersLeft() {
-    if (!client || !session) return null;
+    if (!client) return null;
     const { data, error } = await client.rpc("founders_left");
     return error ? null : data;
   }
@@ -729,6 +743,8 @@
     enabled,
     needs,
     setPending: (t) => { pending = t; },
+    checkoutIntent,
+    setCheckoutIntent: (plan) => { try { if (plan) localStorage.setItem(INTENT_KEY, JSON.stringify({ plan, t: Date.now() })); else localStorage.removeItem(INTENT_KEY); } catch { /* ignore */ } },
     loadContent,
     signOut,
   };
