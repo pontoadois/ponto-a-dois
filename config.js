@@ -10,5 +10,5 @@ window.EntreNosConfig = {
   // false = jogar sem login (útil para testar o visual localmente)
   requireLogin: true,
   // Pixel da Meta: só o número (ID) do Gerenciador de Eventos. Vazio = pixel desligado e sem aviso de cookies.
-  metaPixelId: "",
+  metaPixelId: "2382064312728923",
 };
