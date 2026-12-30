@@ -5938,3 +5938,20 @@ html[data-theme="light"] .consent-bar { background: #fff7ff; color: #2b0a1f; }
 .home-title .home-title-tag { display: block; margin-top: 14px; font-family: var(--font-body, "Poppins", system-ui, sans-serif); font-size: clamp(1.05rem, 4.4vw, 1.45rem); font-weight: 600; line-height: 1.3; letter-spacing: .01em; color: #fb1669 !important; -webkit-text-fill-color: #fb1669 !important; }
 button.lp-nav-brand { border: 0; background: none; padding-top: 0; padding-bottom: 0; cursor: pointer; line-height: inherit; }
 button.lp-nav-brand:focus-visible { outline: 2px solid #fff7ff; outline-offset: 4px; border-radius: 999px; }
+
+/* ---------- Meu plano: Seu par (plano do casal) ---------- */
+.pl-couple { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; padding: 22px 22px 20px; border-radius: 30px; background: linear-gradient(160deg, #450221, #2a0418); border: 1px solid rgba(251, 22, 105, .45); color: #fff7ff; }
+.pl-couple-top { display: flex; }
+.pl-couple-title { margin: 8px 0 2px; font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; line-height: 1.1; color: #fff7ff; }
+.pl-couple-txt { margin: 4px 0 0; font-size: .95rem; line-height: 1.5; color: #fff7ff; }
+.pl-couple-name { margin: 4px 0 0; font-size: 1.05rem; color: #fff7ff; }
+.pl-couple-name b { color: #fb1669; }
+.pl-couple-warn { margin: 8px 0 0; padding: 10px 14px; border-radius: 14px; background: #fff7ff; color: #450221; font-size: .9rem; line-height: 1.45; font-weight: 600; }
+.pl-couple-link { margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(22, 7, 19, .55); border: 1px dashed rgba(251, 22, 105, .55); font-size: .85rem; word-break: break-all; color: #fff7ff; user-select: all; }
+.pl-couple-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pl-couple .pl-btn { min-height: 50px; justify-content: center; padding: 0 18px; }
+.pl-couple .pl-btn--pink { justify-content: center; padding: 0 18px; }
+.pl-btn--ghost { background: none; border: 1px solid rgba(255, 247, 255, .45); color: #fff7ff; }
+.pl-btn--danger { background: #fff7ff; color: #450221; }
+.pl-link { align-self: flex-start; margin-top: 10px; padding: 4px 0; border: 0; background: none; font: inherit; font-size: .9rem; font-weight: 600; color: #fb1669; text-decoration: underline; cursor: pointer; }
+.pl-btn:disabled { opacity: .6; cursor: default; }

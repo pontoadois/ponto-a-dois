@@ -996,6 +996,7 @@
 
   const BILLING_ERR = {
     already_subscribed: "Você já tem uma assinatura ativa.",
+    partner_subscribed: "Seu par já assina: o Premium já vale para vocês dois.",
     billing_unavailable: "O pagamento ainda não está disponível. Tente mais tarde.",
     unauthorized: "Entre na sua conta para assinar.",
   };
@@ -1053,7 +1054,7 @@
       await new Promise((r) => setTimeout(r, 2500));
       if (!auth().getSession || !auth().getSession()) continue;
       await load();
-      if (plan.premium) { renderInicio(); app().showToast("Premium ativado. Aproveitem!"); return; }
+      if (plan.premium) { renderInicio(); app().showToast("Premium ativado! Convide seu par em Meu plano para liberar para os dois."); return; }
     }
     app().showToast("O pagamento pode levar alguns minutos para aparecer. Atualize a página em instantes.");
   }
@@ -1065,17 +1066,17 @@
     foundersOpen = false;
     renderLandingFounders();
     $("#planBadge").hidden = true;
-    $("#planYearPrice").textContent = "R$ 79,90 por ano";
-    $("#planYearNote").textContent = "Equivale a R$ 6,66 por mês";
-    $("#planYearOff").textContent = "-55%";
+    $("#planYearPrice").textContent = "R$ 119,90 por ano para os dois";
+    $("#planYearNote").textContent = "Equivale a R$ 9,99 por mês";
+    $("#planYearOff").textContent = "-50%";
   }
 
   // Apresentação: sem vagas de Fundadores, mostra o preço anual normal
   function renderLandingFounders() {
     const b = $("#lpzPmBadge"); if (!b) return;
     b.hidden = true;
-    $("#lpzPmYear").textContent = "R$ 79,90";
-    $("#lpzPmYearSub").textContent = "por ano · equivale a R$ 6,66 por mês";
+    $("#lpzPmYear").textContent = "R$ 119,90";
+    $("#lpzPmYearSub").textContent = "por ano para os dois · equivale a R$ 9,99 por mês";
     $("#lpzPmAfter").hidden = true;
   }
 
@@ -1088,6 +1089,8 @@
     const ready = $("#plansIntent"); if (ready) ready.hidden = !intent;
     if (intent) $$(".plan-opt").forEach((o) => { const on = o.dataset.plan === intent.plan; o.classList.toggle("is-selected", on); o.setAttribute("aria-checked", on ? "true" : "false"); });
     if (window.PADTrack) window.PADTrack.viewPlans();
+    // Quem já tem o Premium pelo par ligado não precisa assinar de novo
+    { const btn = $("#plansContinue"); if (btn) { const via = !!(plan && plan.viaPartner); btn.disabled = via; if (via) btn.dataset.label = btn.dataset.label || btn.textContent; btn.textContent = via ? "Seu par já assina: o Premium vale para vocês dois" : (btn.dataset.label || btn.textContent); } }
     const a = $(".plans-fan");
     if (a && !a.innerHTML) {
       const B = window.CARD_BACKS || {};
@@ -1117,7 +1120,7 @@
     [1, "Crie cartas de vocês sem limite"],
     [1, "Encontros sem limite e modo surpresa"],
     [1, "Posições, assim que forem lançadas"],
-    [1, "Cada pessoa do casal assina o seu"],
+    [1, "Uma assinatura libera o Premium para os dois"],
   ];
 
   // Desistência: até 7 dias corridos depois do último pagamento (o servidor confere de novo)
@@ -1278,10 +1281,14 @@
     $("#myPlanUpgrade").hidden = paid;
     $("#myPlanPromoFeat").innerHTML = PAID_FEAT.map(([, t]) => `<li>${t}</li>`).join("");
     $("#myPlanFree").hidden = paid;
-    $("#myPlanActions").hidden = !paid;
+    $("#myPlanActions").hidden = !paid || !plan.own;
+    renderCouple();
     const info = $("#myPlanInfo");
     info.hidden = !paid;
-    if (paid) {
+    if (paid && !plan.own) {
+      badge.textContent = "Pelo seu par";
+      info.innerHTML = `<div class="plan-kv"><span>Situação</span><b>Premium pela assinatura de ${esc(coupleName())}</b></div><p class="plan-card-note">Enquanto a assinatura do seu par estiver ativa e as contas estiverem ligadas, você tem tudo liberado sem pagar nada.</p>`;
+    } else if (paid) {
       const until = plan.until ? new Date(plan.until).toLocaleDateString("pt-BR") : "";
       info.innerHTML = `<div class="plan-kv"><span>Situação</span><b>${plan.cancels ? "Cancelada, sem renovação" : "Assinatura ativa"}</b></div>` +
         (until ? `<div class="plan-kv"><span>${plan.cancels ? "Seu Premium termina em" : "Próxima renovação"}</span><b>${until}</b></div>` : "") +
@@ -1293,6 +1300,112 @@
       const row = $("#planCancelRow");
       if (row) row.classList.toggle("menu-row--danger", !plan.cancels);
     }
+  }
+
+  /* ---------- Plano do casal: convite, aceite e desligar ---------- */
+  const coupleName = () => { const c = plan && plan.couple; return (c && c.partner_name ? String(c.partner_name).split(" ")[0] : "") || "seu par"; };
+  const inviteUrl = (t) => `${location.origin}/?par=${t}`;
+  let unlinkAsk = false;
+  function renderCouple() {
+    const box = $("#cpBody"); if (!box) return;
+    const c = (plan && plan.couple) || { status: "nenhum" };
+    if (c.status === "ligado") {
+      const who = esc(coupleName());
+      const pays = plan.own && c.partner_pays ? `<p class="pl-couple-warn">Vocês dois têm assinatura ativa. Basta uma: cancele uma delas em Meu plano para não pagarem duas vezes.</p>`
+        : plan.own ? `<p class="pl-couple-txt">A sua assinatura libera o Premium para ${who} também.</p>`
+        : c.partner_pays ? `<p class="pl-couple-txt">A assinatura de ${who} libera o Premium para você.</p>`
+        : `<p class="pl-couple-txt">Quando um de vocês assinar o Premium, ele vale para os dois.</p>`;
+      box.innerHTML = `<p class="pl-couple-name">Ligado com <b>${who}</b></p>${pays}` + (unlinkAsk
+        ? `<p class="pl-couple-txt">Desligar as contas? ${plan.own || c.partner_pays ? "Quem não assina volta para o plano gratuito na hora." : ""}</p><div class="pl-couple-btns"><button type="button" class="pl-btn pl-btn--ghost" data-cp="no">Voltar</button><button type="button" class="pl-btn pl-btn--danger" data-cp="unlink">Desligar</button></div>`
+        : `<button type="button" class="pl-link" data-cp="ask">Desligar contas</button>`);
+      return;
+    }
+    if (c.status === "pendente" && c.token) {
+      box.innerHTML = `<p class="pl-couple-txt">Convite pronto. Envie o link para o seu par abrir e aceitar com a conta dele.</p><div class="pl-couple-link"><span>${esc(inviteUrl(c.token))}</span></div><div class="pl-couple-btns"><button type="button" class="pl-btn pl-btn--pink" data-cp="share">Enviar link</button><button type="button" class="pl-btn pl-btn--ghost" data-cp="cancel">Cancelar convite</button></div>`;
+      return;
+    }
+    box.innerHTML = `<p class="pl-couple-txt">Ligue a sua conta à do seu par. Com uma assinatura, os dois jogam com tudo liberado.</p><button type="button" class="pl-btn pl-btn--pink" data-cp="invite">Convidar meu par</button>`;
+  }
+  async function shareInvite(token) {
+    const url = inviteUrl(token), text = "Vem jogar comigo no Ponto a Dois! Aceite o convite para ligarmos as nossas contas:";
+    try { if (navigator.share) { await navigator.share({ title: "Ponto a Dois", text, url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(url); app().showToast("Link copiado. Envie para o seu par."); } catch { app().showToast("Copie o link do convite e envie para o seu par."); }
+  }
+  function bindCouple() {
+    const box = $("#cpBody"); if (!box) return;
+    box.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-cp]"); if (!b) return;
+      const act = b.dataset.cp;
+      if (act === "ask") { unlinkAsk = true; renderCouple(); return; }
+      if (act === "no") { unlinkAsk = false; renderCouple(); return; }
+      b.disabled = true;
+      if (act === "invite") {
+        const r = await auth().coupleInvite();
+        if (!r.ok) { b.disabled = false; app().showToast(r.reason === "ja_ligado" ? "Sua conta já está ligada a um par." : "Não foi possível criar o convite. Tente de novo."); return; }
+        await load(); renderPlano(); shareInvite(r.token); return;
+      }
+      if (act === "share") { b.disabled = false; shareInvite(plan.couple.token); return; }
+      if (act === "cancel" || act === "unlink") {
+        const r = await auth().coupleUnlink();
+        unlinkAsk = false;
+        if (!r.ok) { b.disabled = false; app().showToast("Não foi possível agora. Tente de novo."); return; }
+        app().showToast(act === "cancel" ? "Convite cancelado." : "Contas desligadas.");
+        await load(); renderPlano(); renderInicio();
+      }
+    });
+  }
+  // Link ?par=TOKEN: guarda o convite e pergunta assim que a pessoa estiver logada
+  function readCoupleLink() {
+    try {
+      const qs = new URLSearchParams(location.search);
+      const t = qs.get("par");
+      if (!t) return;
+      qs.delete("par");
+      const rest = qs.toString();
+      history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
+      if (/^[a-f0-9]{32}$/.test(t)) auth().pendingCoupleToken.set(t);
+    } catch { /* ignore */ }
+  }
+  let coupleAsking = false;
+  async function maybeAskCouple() {
+    const a = auth();
+    if (coupleAsking || !a || !a.getSession || !a.getSession() || !a.pendingCoupleToken) return;
+    const t = a.pendingCoupleToken.get(); if (!t) return;
+    if (a.needs && a.needs()) return; // termina o cadastro primeiro
+    coupleAsking = true;
+    const info = await a.coupleInfo(t);
+    if (!info.ok) {
+      a.pendingCoupleToken.set("");
+      coupleAsking = false;
+      app().showToast(info.reason === "usado" ? "Esse convite já foi usado." : "Esse convite não vale mais. Peça um novo ao seu par.");
+      return;
+    }
+    $("#cpmText").textContent = `${info.name} convidou você para ligar as contas de vocês. Se um de vocês assinar o Premium, ele vale para os dois.`;
+    $("#cpmError").hidden = true;
+    app().openModal("couple");
+    coupleAsking = false;
+  }
+  function bindCoupleModal() {
+    const acc = $("#cpmAccept"), later = $("#cpmLater"); if (!acc) return;
+    later.addEventListener("click", () => { auth().pendingCoupleToken.set(""); app().closeModal(); });
+    acc.addEventListener("click", async () => {
+      acc.disabled = true;
+      const r = await auth().coupleAccept(auth().pendingCoupleToken.get());
+      acc.disabled = false;
+      const err = $("#cpmError");
+      if (!r.ok) {
+        const msg = { usado: "Esse convite já foi usado.", invalido: "Esse convite não vale mais. Peça um novo ao seu par.", proprio: "Esse é o seu próprio convite. Envie o link para o seu par.", ja_ligado: "Sua conta já está ligada a um par. Desligue em Meu plano para aceitar outro convite." }[r.reason] || "Não foi possível aceitar agora. Tente de novo.";
+        err.textContent = msg; err.hidden = false;
+        if (r.reason !== "erro") auth().pendingCoupleToken.set("");
+        return;
+      }
+      auth().pendingCoupleToken.set("");
+      app().closeModal();
+      await load();
+      if (window.EntreNosApp.setPremium) window.EntreNosApp.setPremium(!!plan.premium);
+      renderInicio();
+      app().showToast(r.both_pay ? `Contas ligadas com ${r.name}! Vocês dois têm assinatura: basta uma, cancele a outra em Meu plano.` : `Contas ligadas com ${r.name}!`);
+    });
   }
 
   /* ---------- Parabéns pelo dia (uma vez por dia, ao entrar) ---------- */
@@ -1448,7 +1561,7 @@
 
   window.EntreNosDates = { specialDateText }; // usado nos testes
   window.EntreNosHooks = {
-    inicio: async () => { markNav("inicio"); await load(); renderInicio(); maybeWelcome(); },
+    inicio: async () => { markNav("inicio"); await load(); renderInicio(); maybeWelcome(); maybeAskCouple(); },
     streak: hook("streak", renderStreak),
     perfil: hook("perfil", renderPerfil),
     profile: hook("profile", renderProfile),
@@ -1540,6 +1653,8 @@
     });
     $$("[data-portal]").forEach((b) => b.addEventListener("click", () => goPortal(b)));
     afterCheckout();
+    readCoupleLink(); bindCouple(); bindCoupleModal();
+    { let n = 0; const t = setInterval(() => { maybeAskCouple(); if (++n > 20 || !auth().pendingCoupleToken.get()) clearInterval(t); }, 1500); }
     // Logo do menu do topo: volta ao início da apresentação
     { const top = $("#lpNavTop"); if (top) top.addEventListener("click", () => {
       const smooth = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);

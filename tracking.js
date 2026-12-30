@@ -127,7 +127,7 @@
   }
 
   /* ---------- Eventos que o app chama ---------- */
-  const PRICES = { mensal: 14.9, anual: 79.9, fundadores: 49.9 };
+  const PRICES = { mensal: 19.9, anual: 119.9, fundadores: 69.9 };
   window.PADTrack = {
     reopen: showBanner,
     viewPlans() { fire("track", "ViewContent"); },

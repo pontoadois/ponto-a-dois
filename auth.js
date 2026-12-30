@@ -440,10 +440,47 @@
 
   async function getPlan() {
     if (!client || !session) return { premium: false };
-    const { data } = await client.from("subscriptions").select("status, current_period_start, current_period_end, cancel_at_period_end").eq("user_id", session.user.id).maybeSingle();
+    const [{ data }, couple] = await Promise.all([
+      client.from("subscriptions").select("status, current_period_start, current_period_end, cancel_at_period_end").eq("user_id", session.user.id).maybeSingle(),
+      coupleStatus(),
+    ]);
     const ok = data && ["active", "trialing"].includes(data.status) && (!data.current_period_end || new Date(data.current_period_end) > new Date());
-    return { premium: !!ok, status: data ? data.status : null, until: data ? data.current_period_end : null, cancels: !!(data && data.cancel_at_period_end), start: data ? data.current_period_start : null };
+    // Plano do casal: o Premium do par ligado vale para os dois
+    const viaPartner = !ok && !!(couple && couple.status === "ligado" && couple.partner_pays);
+    return { premium: !!ok || viaPartner, own: !!ok, viaPartner, couple, status: data ? data.status : null, until: data ? data.current_period_end : null, cancels: !!(data && data.cancel_at_period_end), start: data ? data.current_period_start : null };
   }
+
+  /* ---------- Casal ligado (uma assinatura libera os dois) ---------- */
+  const COUPLE_TOKEN = "pad-couple-token";
+  async function coupleStatus() {
+    if (!client || !session) return { status: "nenhum" };
+    const { data, error } = await client.rpc("couple_status");
+    return error || !data ? { status: "nenhum" } : data;
+  }
+  async function coupleInvite() {
+    if (!client || !session) return { ok: false, reason: "auth" };
+    const { data, error } = await client.rpc("couple_invite");
+    return error || !data ? { ok: false, reason: "erro" } : data;
+  }
+  async function coupleInfo(token) {
+    if (!client) return { ok: false, reason: "erro" };
+    const { data, error } = await client.rpc("couple_invite_info", { p_token: token });
+    return error || !data ? { ok: false, reason: "erro" } : data;
+  }
+  async function coupleAccept(token) {
+    if (!client || !session) return { ok: false, reason: "auth" };
+    const { data, error } = await client.rpc("couple_accept", { p_token: token });
+    return error || !data ? { ok: false, reason: "erro" } : data;
+  }
+  async function coupleUnlink() {
+    if (!client || !session) return { ok: false, reason: "auth" };
+    const { data, error } = await client.rpc("couple_unlink");
+    return error || !data ? { ok: false, reason: "erro" } : data;
+  }
+  const pendingCoupleToken = {
+    get() { try { return localStorage.getItem(COUPLE_TOKEN) || ""; } catch { return ""; } },
+    set(t) { try { if (t) localStorage.setItem(COUPLE_TOKEN, t); else localStorage.removeItem(COUPLE_TOKEN); } catch { /* ignore */ } },
+  };
 
   // Salva o nome e o gênero ("h", "m" ou "" para não informar)
   async function saveProfile({ name, gender, spouse, specialDate, specialLabel, relationship }) {
@@ -736,7 +773,7 @@
     listMyCards, saveMyCard, deleteMyCard,
     listDates, saveDate, deleteDate, saveStop, deleteStop, uploadDatePhoto, removeDatePhotos, datePhotoUrl, finishDate, getSharedDate, sharedSaveStop, sharedDeleteStop,
     ready: () => !!client,
-    sendFeedback, submitOnboarding, getOnboarding: () => onboard, proceed, changePassword, hasPassword, registerPlay, getStreak, getMonth, getPlan, startCheckout, openPortal, cancelSubscription, requestRefund, getBillingEvents, foundersLeft, getGame, completeQuick, completeGame, getSecret, completeSecret, peekCard, buyFreeze, saveName, saveProfile, uploadAvatar, uploadAvatarBlob, removeAvatar, deleteAccount,
+    sendFeedback, submitOnboarding, getOnboarding: () => onboard, proceed, changePassword, hasPassword, registerPlay, getStreak, getMonth, getPlan, coupleStatus, coupleInvite, coupleInfo, coupleAccept, coupleUnlink, pendingCoupleToken, startCheckout, openPortal, cancelSubscription, requestRefund, getBillingEvents, foundersLeft, getGame, completeQuick, completeGame, getSecret, completeSecret, peekCard, buyFreeze, saveName, saveProfile, uploadAvatar, uploadAvatarBlob, removeAvatar, deleteAccount,
     getAvatarUrl: () => avatarUrl,
     getSession: () => session,
     getProfile: () => profile,
